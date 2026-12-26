@@ -1,22 +1,20 @@
 {
   "packId": "yomira-novels",
   "displayName": "Yomira Novels Source Pack",
-  "sourceCount": 9,
+  "sourceCount": 2,
   "familyCounts": {
-    "NovelCool": 1,
-    "Selector": 7,
-    "SelectorJson": 1
+    "Selector": 2
   },
   "languageCounts": {
-    "en": 9
+    "en": 2
   },
-  "nsfwCount": 3,
+  "nsfwCount": 0,
   "appStoreSafe": true,
   "containsExecutableCode": false,
   "requiresExternalBridge": false,
   "sourcePackPath": "extensions/packs/yomira-novels/source-pack.json",
   "validationState": "Valid",
-  "installableCount": 9,
+  "installableCount": 2,
   "blockedCount": 0,
   "rejectedCount": 0,
   "warningCount": 0,

@@ -1,0 +1,66 @@
+{
+  "adultContent": false,
+  "baseUrl": "https://www.kazokuden.com",
+  "base_url": "https://www.kazokuden.com",
+  "connectorEngine": "madara",
+  "description": "Draft Madara source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Kazoku Den",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.es.kazokuden",
+  "language": "es",
+  "name": "Kazoku Den",
+  "nsfw": false,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".KazokuDen",
+    "originalFamily": "Madara",
+    "originalLanguage": "es",
+    "originalSourceName": "kazokuden",
+    "originalSourcePath": "src/es/kazokuden",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "es",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.es.kazokuden",
+  "sourceType": "madara",
+  "tags": [
+    "Curated",
+    "Manga"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

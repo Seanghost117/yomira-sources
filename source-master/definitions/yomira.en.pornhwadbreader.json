@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "yomira.en.pornhwadbreader",
+  "sourceId": "yomira.en.pornhwadbreader",
+  "name": "PornhwaDB Reader",
+  "displayName": "PornhwaDB Reader",
+  "version": "1.0.0",
+  "connectorEngine": "selector",
+  "sourceType": "selector",
+  "base_url": "https://pornhwareader.com",
+  "baseUrl": "https://pornhwareader.com",
+  "language": "en",
+  "region": "en",
+  "nsfw": true,
+  "adultContent": true,
+  "tags": [
+    "Curated",
+    "Manhwa",
+    "NSFW",
+    "Adult"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/browse?q={query}&page={page}",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/browse?sort=read&page={page}",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/browse?page={page}",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/series/{id}",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/series/{id}",
+      "method": "GET"
+    },
+    "pages": {
+      "url": "{chapter_url}",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": "article.cover-card",
+      "title": "h3.cover-title a@text",
+      "cover": "img@src",
+      "link": "h3.cover-title a@href"
+    },
+    "manga_details": {
+      "title": "h1#series-title@text",
+      "cover": ".series-cover img@src",
+      "description": ".synopsis p@text",
+      "authors": "p.credits a@text",
+      "genres": "ul[aria-label=Genres] a@text"
+    },
+    "chapter_list": {
+      "container": "ol.chapter-list > li",
+      "title": ".chapter-title@text",
+      "link": "a[data-edition]@href",
+      "date": "time@datetime"
+    },
+    "page_list": {
+      "container": ".yomira-json-page-fallback",
+      "image": "img@src"
+    }
+  }
+}

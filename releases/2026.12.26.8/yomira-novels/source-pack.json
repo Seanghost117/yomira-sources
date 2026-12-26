@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "yomira-novels",
+  "displayName": "Yomira Novels Source Pack",
+  "description": "Light novel and web novel source definitions for Yomira prose reading support.",
+  "packKind": "source_pack",
+  "version": "2026.12.26.8",
+  "releaseChannel": "stable",
+  "contractStatus": "passed",
+  "publishedAt": "2026-12-26T09:22:25Z",
+  "releaseNotes": [
+    "Verified catalog, search, chapter and reading support for the included sources.",
+    "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
+  ],
+  "languageScope": [
+    "en"
+  ],
+  "generatedFrom": [
+    "source-master/curation.json",
+    "source-master/definitions"
+  ],
+  "sourceCount": 2,
+  "definitions": [
+    {
+      "adultContent": false,
+      "appStoreSafe": true,
+      "baseUrl": "https://novelbuddy.com",
+      "base_url": "https://novelbuddy.com",
+      "browserVerificationRequired": true,
+      "connectorEngine": "selector",
+      "containsExecutableCode": false,
+      "contentKind": "light_novel",
+      "description": "English web novel source using NovelBuddy's server-rendered catalog and reader pages.",
+      "displayName": "NovelBuddy",
+      "endpoints": {
+        "chapters": {
+          "method": "GET",
+          "url": "{base}/{id}"
+        },
+        "details": {
+          "method": "GET",
+          "url": "{base}/{id}"
+        },
+        "latest": {
+          "method": "GET",
+          "url": "{base}/latest"
+        },
+        "pages": {
+          "method": "GET",
+          "url": "{chapter_url}"
+        },
+        "popular": {
+          "method": "GET",
+          "url": "{base}/popular"
+        },
+        "search": {
+          "method": "GET",
+          "url": "{base}/search?q={query}"
+        }
+      },
+      "filters": [
+        {
+          "filter_type": "select",
+          "name": "Status",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Ongoing",
+              "value": "ongoing"
+            },
+            {
+              "label": "Completed",
+              "value": "completed"
+            }
+          ],
+          "param": "status"
+        },
+        {
+          "filter_type": "select",
+          "name": "Genre",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Romance",
+              "value": "romance"
+            },
+            {
+              "label": "Fantasy",
+              "value": "fantasy"
+            },
+            {
+              "label": "Yaoi",
+              "value": "yaoi"
+            },
+            {
+              "label": "Adult",
+              "value": "adult"
+            }
+          ],
+          "param": "genre"
+        }
+      ],
+      "flags": {
+        "browserVerificationRequired": true,
+        "requires_js": false,
+        "uses_cloudflare": true
+      },
+      "id": "yomira.en.novelbuddy",
+      "language": "en",
+      "name": "NovelBuddy",
+      "nsfw": false,
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "listingIcons": {
+          "latest": "text.book.closed.fill",
+          "popular": "flame.fill"
+        },
+        "listingLabels": {
+          "latest": "Latest NovelBuddy Updates",
+          "popular": "Popular NovelBuddy Novels"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "carousel"
+        },
+        "listingSubtitles": {
+          "latest": "Freshly updated prose chapters from NovelBuddy",
+          "popular": "Popular web novels from NovelBuddy"
+        },
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular"
+        ]
+      },
+      "provenance": {
+        "analyzerBucket": "curated_light_novel_source",
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelBuddy"
+      },
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "rate_limit_ms": 1200,
+      "region": "en",
+      "requiresExternalBridge": false,
+      "schemaVersion": "1.0",
+      "selectors": {
+        "chapter_list": {
+          "container": "a[href*='/chapter-']",
+          "date": "time@datetime || time@text",
+          "link": "@href || a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)|([0-9]+(?:\\.[0-9]+)?)\\s*$",
+          "title": "@text || a@text"
+        },
+        "manga_details": {
+          "authors": "a[href*='/authors/']@text",
+          "cover": "img@src",
+          "description": "[class*='line-clamp']@text || .prose@text || .summary@text",
+          "genres": "a[href*='/genres/']@text || a[href*='/tags/']@text",
+          "status": "a[href*='/status/']@text || [class*='status']@text",
+          "title": "h1@text"
+        },
+        "manga_list": {
+          "container": ".group.flex.flex-col.h-full",
+          "cover": "img@src",
+          "link": "a[href]:not([href*='/chapter-'])@href",
+          "title": "a[href]:not([href*='/chapter-'])@title || a[href]:not([href*='/chapter-'])@text"
+        },
+        "page_list": {
+          "container": ".novel-reader-content || .novel-tts-content || article",
+          "html": ".novel-tts-content || .novel-reader-content || article",
+          "text": ".novel-tts-content p@text || .novel-reader-content p@text || article p@text || p@text",
+          "title": "h1@text || h2@text || title@text"
+        }
+      },
+      "sessionScopeDomain": "novelbuddy.com",
+      "sourceDefinitionKind": "curated_source_config",
+      "sourceId": "yomira.en.novelbuddy",
+      "sourceType": "selector",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel",
+        "Next.js"
+      ],
+      "verificationUrl": "https://novelbuddy.com",
+      "version": "1.0.0"
+    },
+    {
+      "adultContent": false,
+      "appStoreSafe": true,
+      "baseUrl": "https://novelfull.com",
+      "base_url": "https://novelfull.com",
+      "browserVerificationRequired": true,
+      "connectorEngine": "selector",
+      "containsExecutableCode": false,
+      "contentKind": "light_novel",
+      "description": "English web novel catalog. A browser session may be requested by the source.",
+      "displayName": "NovelFull",
+      "endpoints": {
+        "chapters": {
+          "method": "GET",
+          "url": "{base}/{id}"
+        },
+        "details": {
+          "method": "GET",
+          "url": "{base}/{id}"
+        },
+        "latest": {
+          "method": "GET",
+          "url": "{base}/latest-release-novel/"
+        },
+        "list": {
+          "method": "GET",
+          "url": "{base}/novel-list/"
+        },
+        "pages": {
+          "method": "GET",
+          "url": "{chapter_url}"
+        },
+        "popular": {
+          "method": "GET",
+          "url": "{base}/hot-novel/"
+        },
+        "search": {
+          "method": "GET",
+          "url": "{base}/search?keyword={query}"
+        }
+      },
+      "flags": {
+        "browserVerificationRequired": true,
+        "uses_cloudflare": true
+      },
+      "id": "yomira.en.novelfull",
+      "language": "en",
+      "name": "NovelFull",
+      "nsfw": false,
+      "presentation": {
+        "listingStyles": {
+          "latest": "list",
+          "list": "grid",
+          "popular": "carousel"
+        },
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular",
+          "list"
+        ]
+      },
+      "provenance": {
+        "analyzerBucket": "curated_light_novel_source",
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelFull"
+      },
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "rate_limit_ms": 1300,
+      "region": "en",
+      "requiresExternalBridge": false,
+      "schemaVersion": "1.0",
+      "selectors": {
+        "chapter_list": {
+          "container": ".list-chapter li || ul.list-chapter li || .chapter-list li",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)",
+          "title": "a@text"
+        },
+        "manga_details": {
+          "authors": ".info a[href*='/author/']@text || a[href*='/author/']@text",
+          "cover": ".book img@src || meta[property='og:image']@content",
+          "description": ".desc-text@text || .desc@text || meta[name='description']@content",
+          "genres": ".info a[href*='/genre/']@text || a[href*='/genre/']@text",
+          "status": ".text-primary@text || .info@text",
+          "title": ".truyen-title@text || h3.title@text || h1@text"
+        },
+        "manga_list": {
+          "container": "#list-page .list .row:has(.truyen-title) || .col-truyen-main .list .row || .list.list-novel .row:has(.truyen-title) || .list-truyen .row || .novel-item",
+          "cover": "img@data-src || img@data-original || img@data-lazy-src || img@srcset || img@src",
+          "link": ".truyen-title a@href || h3 a@href || a@href",
+          "title": ".truyen-title a@text || h3 a@text || a@title"
+        },
+        "page_list": {
+          "container": ".chapter-c || #chapter-content || .chapter-content",
+          "html": ".chapter-c || #chapter-content || .chapter-content",
+          "text": "p@text || div@text"
+        }
+      },
+      "sessionScopeDomain": "novelfull.com",
+      "sourceDefinitionKind": "curated_source_config",
+      "sourceId": "yomira.en.novelfull",
+      "sourceType": "selector",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel"
+      ],
+      "userAgentPolicy": "browser_session",
+      "verificationUrl": "https://novelfull.com",
+      "version": "1.0.2"
+    }
+  ],
+  "provenance": {
+    "ecosystem": "yomira",
+    "convertedDefinitionSets": [
+      "source-master/definitions"
+    ],
+    "familiesIncluded": [
+      "Selector"
+    ],
+    "readerRefresh": {
+      "baselineRevision": "b6a28f20293298bbd34674791f58b5a0caacd6da",
+      "priorityIndex": "source-master/everythingmoe-2026-12-26.json"
+    }
+  },
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "retainInstalledSourceIds": [
+    "yomira.en.lightnovelworld",
+    "yomira.en.lncrawler",
+    "yomira.en.novelarchive",
+    "yomira.en.novelbin",
+    "yomira.en.novelcool",
+    "yomira.en.novelfire",
+    "yomira.en.novelsonline"
+  ]
+}

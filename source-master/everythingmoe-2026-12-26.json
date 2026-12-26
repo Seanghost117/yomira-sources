@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-26",
+  "planningOnly": true,
+  "sections": {
+    "manga": "https://everythingmoe.com/section/manga",
+    "manhwa": "https://everythingmoe.com/section/manhwa"
+  },
+  "scope": "First 20 ranks including entries hidden by the adult filter. A sourceId maps to a candidate and does not establish live reader health.",
+  "manga": [
+    {
+      "rank": 1,
+      "name": "Comix",
+      "holdReason": "Reader challenges and image decoding remain unresolved."
+    },
+    {
+      "rank": 2,
+      "name": "Mangadot",
+      "holdReason": "The current React data format needs a new reader profile."
+    },
+    {
+      "rank": 3,
+      "name": "MangaFire",
+      "holdReason": "The redesigned site needs a fresh chapter and page check after earlier failures."
+    },
+    {
+      "rank": 4,
+      "name": "Atsumaru",
+      "sourceId": "keiyoushi.en.atsumaru"
+    },
+    {
+      "rank": 5,
+      "name": "Mangaball",
+      "heldSourceId": "keiyoushi.en.mangaball",
+      "holdReason": "Reader stopped at listing (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 6,
+      "name": "Toonkotsu",
+      "holdReason": "The built-in reader does not support the sliced page format."
+    },
+    {
+      "rank": 7,
+      "name": "Weeb Central",
+      "sourceId": "keiyoushi.en.weebcentral"
+    },
+    {
+      "rank": 8,
+      "name": "yaoi.me",
+      "holdReason": "The protected chapter feed has no supported public profile."
+    },
+    {
+      "rank": 9,
+      "name": "Mangago",
+      "holdReason": "The custom reader needs its own profile. Mangago.zone is a different site."
+    },
+    {
+      "rank": 10,
+      "name": "MKissa Manga",
+      "heldSourceId": "yomira.en.mkissa",
+      "holdReason": "Reader stopped at pages (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 11,
+      "name": "chikari.moe",
+      "heldSourceId": "yomira.en.chikari",
+      "holdReason": "Reader stopped at listing (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 12,
+      "name": "OniSaga",
+      "heldSourceId": "yomira.en.onisaga",
+      "holdReason": "Reader stopped at listing (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 13,
+      "name": "BookWalker",
+      "holdReason": "Licensed bookstore with no supported public chapter feed."
+    },
+    {
+      "rank": 14,
+      "name": "Rakuten Kobo",
+      "holdReason": "Licensed bookstore with no supported public chapter feed."
+    },
+    {
+      "rank": 15,
+      "name": "MangaK",
+      "heldSourceId": "keiyoushi.en.mangabuddy",
+      "holdReason": "Reader stopped at image (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 16,
+      "name": "XComic",
+      "heldSourceId": "keiyoushi.en.xcomic",
+      "holdReason": "Reader stopped at chapters (timeout)."
+    },
+    {
+      "rank": 17,
+      "name": "Webnex",
+      "holdReason": "The reader depends on a script session and dynamic page endpoint."
+    },
+    {
+      "rank": 18,
+      "name": "MangaTaro",
+      "sourceId": "yomira.en.mangataro"
+    },
+    {
+      "rank": 19,
+      "name": "MangaKatana",
+      "sourceId": "keiyoushi.en.mangakatana"
+    },
+    {
+      "rank": 20,
+      "name": "Cubari Proxy",
+      "holdReason": "Requires a user-supplied link and has no searchable catalog."
+    }
+  ],
+  "manhwa": [
+    {
+      "rank": 1,
+      "name": "BaeToon",
+      "heldSourceId": "yomira.en.baetoon",
+      "holdReason": "Reader stopped at image (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 2,
+      "name": "WEBTOON",
+      "sourceId": "yomira.en.webtoons"
+    },
+    {
+      "rank": 3,
+      "name": "Tapas",
+      "holdReason": "A public-only episode profile is needed to separate free and licensed episodes."
+    },
+    {
+      "rank": 4,
+      "name": "Tappytoon",
+      "holdReason": "No supported public-only episode feed."
+    },
+    {
+      "rank": 5,
+      "name": "Toomics",
+      "holdReason": "No supported public-only episode feed."
+    },
+    {
+      "rank": 6,
+      "name": "PornhwaDB Reader",
+      "sourceId": "yomira.en.pornhwadbreader"
+    },
+    {
+      "rank": 7,
+      "name": "HiperDEX",
+      "heldSourceId": "keiyoushi.en.hiperdex",
+      "holdReason": "Reader stopped at listing (empty listing result)."
+    },
+    {
+      "rank": 8,
+      "name": "MadaraDex",
+      "heldSourceId": "keiyoushi.en.madaradex",
+      "holdReason": "Reader stopped at listing (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "rank": 9,
+      "name": "TooniTube",
+      "holdReason": "The archived MadTheme profile timed out while loading its listing on 2026-12-26."
+    },
+    {
+      "rank": 10,
+      "name": "Hentai20.io",
+      "sourceId": "yomira.en.hentai20"
+    },
+    {
+      "rank": 11,
+      "name": "ComicLand",
+      "sourceId": "yomira.en.comicland"
+    },
+    {
+      "rank": 12,
+      "name": "HotComics",
+      "holdReason": "Dynamic viewer needs a dedicated reader profile."
+    },
+    {
+      "rank": 13,
+      "name": "Pornhwaz",
+      "sourceId": "yomira.en.pornhwaz"
+    },
+    {
+      "rank": 14,
+      "name": "Toon18x",
+      "holdReason": "No matching profile for this domain. Toon18.to is a separate site."
+    },
+    {
+      "rank": 15,
+      "name": "ToonVerse",
+      "sourceId": "yomira.en.toonverse"
+    },
+    {
+      "rank": 16,
+      "name": "Manhwatop",
+      "heldSourceId": "keiyoushi.en.manhwatop",
+      "holdReason": "Reader stopped at image (HTTP_521)."
+    },
+    {
+      "rank": 17,
+      "name": "Toonily",
+      "sourceId": "yomira.en.toonily"
+    },
+    {
+      "rank": 18,
+      "name": "KuraManga",
+      "sourceId": "keiyoushi.en.kuramanga"
+    },
+    {
+      "rank": 19,
+      "name": "Lunar - Manga",
+      "holdReason": "Chapter and image format unconfirmed."
+    },
+    {
+      "rank": 20,
+      "name": "HentHub",
+      "holdReason": "No confirmed reader profile for this domain."
+    }
+  ],
+  "manhuaMethod": "EverythingMoe has no standalone Manhua ranking. This unranked local review combines cross-listed and general catalogs with supplemental sources. Origins refer to the original list and rank.",
+  "manhuaReview": [
+    {
+      "name": "ManhuaPlus",
+      "sourceId": "keiyoushi.en.manhuaplus",
+      "origin": "manga/42"
+    },
+    {
+      "name": "Baozi Manhua",
+      "holdReason": "Original-language catalog needs a dedicated profile.",
+      "origin": "manga/73"
+    },
+    {
+      "name": "Twmanga",
+      "holdReason": "Original-language catalog needs a dedicated profile.",
+      "origin": "manga/74"
+    },
+    {
+      "name": "ManhuaBuddy",
+      "holdReason": "No confirmed reader profile for this domain.",
+      "origin": "manga/86"
+    },
+    {
+      "name": "Manhua Hot",
+      "origin": "manga/92",
+      "heldSourceId": "keiyoushi.en.manhuahot",
+      "holdReason": "Reader stopped at pages (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "name": "TopManhua",
+      "holdReason": "The reader identified as Top Manhua uses mangatop.org. Its match to this catalog entry is unconfirmed.",
+      "origin": "manhwa/23"
+    },
+    {
+      "name": "ManhuaRMTL",
+      "holdReason": "No confirmed reader profile for this domain.",
+      "origin": "manhwa/43"
+    },
+    {
+      "name": "Manhuaus",
+      "holdReason": "No matching profile for this host. The .club domain is separate.",
+      "origin": "manhwa/69"
+    },
+    {
+      "name": "MangaDex",
+      "sourceId": "yomira.en.mangadex",
+      "origin": "manga/48"
+    },
+    {
+      "name": "Atsumaru",
+      "sourceId": "keiyoushi.en.atsumaru",
+      "origin": "manga/4"
+    },
+    {
+      "name": "MKissa Manga",
+      "origin": "manga/10",
+      "heldSourceId": "yomira.en.mkissa",
+      "holdReason": "Reader stopped at pages (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "name": "MangaK",
+      "origin": "manga/15",
+      "heldSourceId": "keiyoushi.en.mangabuddy",
+      "holdReason": "Reader stopped at image (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "name": "LikeManga",
+      "origin": "manga/22",
+      "heldSourceId": "keiyoushi.en.likemangain",
+      "holdReason": "Reader stopped at listing (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "name": "MangaRead",
+      "sourceId": "keiyoushi.en.mangareadorg",
+      "origin": "manga/90"
+    },
+    {
+      "name": "MangaGG",
+      "origin": "manhwa/25",
+      "heldSourceId": "keiyoushi.en.mangagg",
+      "holdReason": "Reader stopped at search (expected title missing)."
+    },
+    {
+      "name": "Asura Scans",
+      "sourceId": "asurascans",
+      "origin": "manhwa/57"
+    },
+    {
+      "name": "Manhwatop",
+      "origin": "manhwa/16",
+      "heldSourceId": "keiyoushi.en.manhwatop",
+      "holdReason": "Reader stopped at image (HTTP_521)."
+    },
+    {
+      "name": "TopManhua.fan",
+      "origin": "supplemental",
+      "heldSourceId": "keiyoushi.en.topmanhuafan",
+      "holdReason": "Reader stopped at image (BROWSER_VERIFICATION_REQUIRED)."
+    },
+    {
+      "name": "ManhuaNext",
+      "sourceId": "keiyoushi.en.manhuanext",
+      "origin": "supplemental"
+    },
+    {
+      "name": "ManhuaUS (Unoriginal)",
+      "sourceId": "yomira.en.manhuausunoriginal",
+      "origin": "supplemental"
+    }
+  ]
+}

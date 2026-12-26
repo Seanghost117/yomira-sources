@@ -1,0 +1,68 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://www.petrotechsociety.org",
+  "base_url": "https://www.petrotechsociety.org",
+  "connectorEngine": "madara",
+  "description": "Draft Madara source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Petrotechsociety",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.en.petrotechsociety",
+  "language": "en",
+  "name": "Petrotechsociety",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".Petrotechsociety",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "petrotechsociety",
+    "originalSourcePath": "src/en/petrotechsociety",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "en",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.en.petrotechsociety",
+  "sourceType": "madara",
+  "tags": [
+    "Curated",
+    "Manga",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

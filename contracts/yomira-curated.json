@@ -2,12 +2,822 @@
   "schemaVersion": "1.0",
   "contracts": [
     {
+      "sourceId": "asurascans",
+      "searchQuery": "solo leveling",
+      "minimumResults": 1,
+      "minimumChapters": 190,
+      "minimumPages": 5,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "expectedTitleContains": "solo leveling",
+      "fixtureRemoteId": "solo-leveling-6f7fe6eb",
+      "minimumLatestChapterNumber": 200,
+      "minimumNumberedChapterCoveragePercent": 95,
+      "minimumCoverCoveragePercent": 90,
+      "verifyPagination": true,
+      "paginationQuery": "a",
+      "minimumPaginationResults": 10,
+      "requireExplicitCapabilities": true,
+      "allowBrowserVerification": false,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "pagination",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.akazascans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.arenascans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.asterscans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.athreascans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.atsumaru",
+      "searchQuery": "solo leveling",
+      "expectedTitleContains": "solo leveling",
+      "fixtureRemoteId": "oZOG5",
+      "paginationQuery": "a",
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumPaginationResults": 1,
+      "minimumChapters": 200,
+      "minimumLatestChapterNumber": 200,
+      "minimumPages": 1,
+      "minimumCoverCoveragePercent": 90,
+      "requireCover": true,
+      "verifyPagination": true,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "filters",
+        "pagination",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "minimumNumberedChapterCoveragePercent": 95
+    },
+    {
+      "sourceId": "keiyoushi.en.cocomic",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.decadencescans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.erosscans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.kensscan",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.kingofshojo",
+      "searchQuery": "kill the villainess",
+      "minimumResults": 1,
+      "minimumChapters": 100,
+      "minimumPages": 5,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "kill the villainess",
+      "fixtureRemoteId": "kill-the-villainess",
+      "verifyPagination": true,
+      "paginationQuery": "the",
+      "minimumPaginationResults": 1,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.kissmangain",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.ksgroupscans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.kuramanga",
+      "searchQuery": "the",
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 2,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "allowBrowserVerification": false,
+      "verifyPagination": true,
+      "paginationQuery": "the",
+      "minimumPaginationResults": 3,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.mangadistrict",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangakatana",
+      "searchQuery": "one piece",
+      "expectedTitleContains": "one piece",
+      "fixtureRemoteId": "one-piece.49",
+      "paginationQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 2,
+      "minimumPaginationResults": 3,
+      "minimumChapters": 1100,
+      "minimumLatestChapterNumber": 1100,
+      "minimumNumberedChapterCoveragePercent": 95,
+      "minimumPages": 1,
+      "minimumCoverCoveragePercent": 90,
+      "requireCover": true,
+      "verifyPagination": true,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "pagination",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaowlio",
+      "searchQuery": "PASSION [Octopusmanga]",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true,
+      "expectedTitleContains": "PASSION [Octopusmanga]"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangapill",
+      "searchQuery": "solo leveling",
+      "expectedTitleContains": "solo leveling",
+      "fixtureRemoteId": "8136/solo-leveling-novel",
+      "paginationQuery": null,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumPaginationResults": 0,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "minimumCoverCoveragePercent": 90,
+      "requireCover": true,
+      "verifyPagination": false,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangareadorg",
+      "searchQuery": "the",
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 2,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "allowBrowserVerification": false,
+      "verifyPagination": true,
+      "paginationQuery": "the",
+      "minimumPaginationResults": 1,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.mangasushi",
+      "searchQuery": "the",
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 2,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "allowBrowserVerification": false,
+      "verifyPagination": true,
+      "paginationQuery": "the",
+      "minimumPaginationResults": 1,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.manhuanext",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.manhuaplus",
+      "searchQuery": "martial peak",
+      "expectedTitleContains": "martial peak",
+      "fixtureRemoteId": "martial-peak",
+      "paginationQuery": null,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumPaginationResults": 0,
+      "minimumChapters": 3000,
+      "minimumPages": 1,
+      "minimumCoverCoveragePercent": 90,
+      "requireCover": true,
+      "verifyPagination": false,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "filters",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwaden",
+      "searchQuery": "the",
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 2,
+      "requireCover": true,
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
+      "allowBrowserVerification": false,
+      "verifyPagination": true,
+      "paginationQuery": "the",
+      "minimumPaginationResults": 1,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwareads",
+      "searchQuery": "Eleceed",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true,
+      "expectedTitleContains": "Eleceed"
+    },
+    {
+      "sourceId": "keiyoushi.en.novatoon",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.pmscans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.rokaricomics",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.sleepytranslations",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.toonizy",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.topmanhua",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.tritiniascans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.vymanga",
+      "searchQuery": "one piece",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumPaginationResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "minimumCoverCoveragePercent": 50,
+      "requireCover": true,
+      "verifyPagination": true,
+      "requireExplicitCapabilities": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "pagination",
+        "imagePages",
+        "browserVerification"
+      ],
+      "allowBrowserVerification": true,
+      "expectedTitleContains": "one piece",
+      "fixtureRemoteId": "one-piece-lqj66v1"
+    },
+    {
+      "sourceId": "keiyoushi.en.weebcentral",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.yakshacomics",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "yomira.en.lilymanga",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "yomira.en.linkmanga",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
       "sourceId": "yomira.en.mangadex",
-      "searchQuery": "Kaii-san and I",
+      "searchQuery": "Kaii-san",
       "expectedTitleContains": "Kaii-san and I",
       "fixtureRemoteId": "c53caf9a-95b6-4400-b41b-d1b09167ef7a",
       "paginationQuery": "the",
-      "browseListings": ["latest", "recent"],
+      "browseListings": [
+        "latest",
+        "recent"
+      ],
       "minimumResults": 3,
       "minimumPaginationResults": 3,
       "minimumChapters": 1,
@@ -28,78 +838,22 @@
       ]
     },
     {
-      "sourceId": "keiyoushi.en.mangakatana",
-      "searchQuery": "one piece",
-      "expectedTitleContains": "one piece",
-      "fixtureRemoteId": "one-piece.49",
-      "paginationQuery": "the",
-      "browseListings": ["latest"],
-      "minimumResults": 2,
-      "minimumPaginationResults": 3,
-      "minimumChapters": 1100,
-      "minimumLatestChapterNumber": 1100,
-      "minimumNumberedChapterCoveragePercent": 95,
-      "minimumPages": 1,
-      "minimumCoverCoveragePercent": 90,
-      "requireCover": true,
-      "verifyPagination": true,
-      "requireExplicitCapabilities": true,
-      "requiredCapabilities": [
-        "search",
-        "browse",
-        "details",
-        "chapters",
-        "pages",
-        "pagination",
-        "imagePages"
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.vymanga",
-      "searchQuery": "one piece",
-      "browseListings": ["latest"],
-      "minimumResults": 1,
-      "minimumPaginationResults": 1,
-      "minimumChapters": 1,
-      "minimumPages": 1,
-      "minimumCoverCoveragePercent": 50,
-      "requireCover": true,
-      "verifyPagination": true,
-      "requireExplicitCapabilities": true,
-      "requiredCapabilities": [
-        "search",
-        "browse",
-        "details",
-        "chapters",
-        "pages",
-        "pagination",
-        "imagePages",
-        "browserVerification"
+      "sourceId": "yomira.en.mangaeclipse",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
       ],
-      "allowBrowserVerification": true
-    },
-    {
-      "sourceId": "keiyoushi.en.mangagg",
-      "searchQuery": "one piece",
-      "paginationQuery": "the",
-      "browseListings": ["latest"],
       "minimumResults": 1,
-      "minimumPaginationResults": 1,
       "minimumChapters": 1,
       "minimumPages": 1,
-      "minimumCoverCoveragePercent": 50,
       "requireCover": true,
-      "verifyPagination": true,
-      "requireExplicitCapabilities": true,
       "requiredCapabilities": [
         "search",
         "browse",
         "details",
         "chapters",
         "pages",
-        "pagination",
-        "imagePages",
-        "browserVerification"
+        "imagePages"
       ],
       "allowBrowserVerification": true
     },
@@ -109,7 +863,10 @@
       "expectedTitleContains": "one piece",
       "fixtureRemoteId": "one-piece-color",
       "paginationQuery": "love",
-      "browseListings": ["latest", "popular"],
+      "browseListings": [
+        "latest",
+        "popular"
+      ],
       "minimumResults": 3,
       "minimumPaginationResults": 10,
       "minimumChapters": 1000,
@@ -131,70 +888,42 @@
       ]
     },
     {
-      "sourceId": "keiyoushi.en.atsumaru",
-      "searchQuery": "solo leveling",
-      "expectedTitleContains": "solo leveling",
-      "fixtureRemoteId": "oZOG5",
-      "paginationQuery": "a",
-      "browseListings": ["popular", "latest"],
+      "sourceId": "yomira.en.manhuausunoriginal",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
       "minimumResults": 1,
-      "minimumPaginationResults": 1,
-      "minimumChapters": 200,
-      "minimumLatestChapterNumber": 200,
-      "minimumPages": 1,
-      "minimumCoverCoveragePercent": 90,
-      "requireCover": true,
-      "verifyPagination": true,
-      "requireExplicitCapabilities": true,
-      "requiredCapabilities": ["search", "browse", "details", "chapters", "pages", "filters", "pagination", "imagePages"],
-      "allowBrowserVerification": false
-    },
-    {
-      "sourceId": "keiyoushi.en.mangapill",
-      "searchQuery": "solo leveling",
-      "expectedTitleContains": "solo leveling",
-      "fixtureRemoteId": "8136/solo-leveling-novel",
-      "paginationQuery": null,
-      "browseListings": ["popular", "latest"],
-      "minimumResults": 1,
-      "minimumPaginationResults": 0,
       "minimumChapters": 1,
       "minimumPages": 1,
-      "minimumCoverCoveragePercent": 90,
       "requireCover": true,
-      "verifyPagination": false,
-      "requireExplicitCapabilities": true,
-      "requiredCapabilities": ["search", "browse", "details", "chapters", "pages", "imagePages"],
-      "allowBrowserVerification": false
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
     },
     {
-      "sourceId": "keiyoushi.en.manhuaplus",
-      "searchQuery": "martial peak",
-      "expectedTitleContains": "martial peak",
-      "fixtureRemoteId": "martial-peak",
-      "paginationQuery": null,
-      "browseListings": ["popular", "latest"],
-      "minimumResults": 1,
-      "minimumPaginationResults": 0,
-      "minimumChapters": 3000,
-      "minimumPages": 1,
-      "minimumCoverCoveragePercent": 90,
-      "requireCover": true,
-      "verifyPagination": false,
-      "requireExplicitCapabilities": true,
-      "requiredCapabilities": ["search", "browse", "details", "chapters", "pages", "filters", "imagePages"],
-      "allowBrowserVerification": false
-    },
-    {
-      "sourceId": "yomira.en.onisaga",
-      "searchQuery": "one piece",
+      "sourceId": "yomira.en.toonverse",
+      "searchQuery": "necromancer",
+      "expectedTitleContains": "Necromancer, the Ultimate Scourge",
+      "fixtureRemoteId": "necromancer-the-ultimate-scourge",
       "paginationQuery": "the",
-      "browseListings": ["latest", "popular_week"],
+      "browseListings": [
+        "popular",
+        "latest"
+      ],
       "minimumResults": 1,
-      "minimumPaginationResults": 1,
-      "minimumChapters": 1,
-      "minimumPages": 1,
-      "minimumCoverCoveragePercent": 50,
+      "minimumPaginationResults": 3,
+      "minimumChapters": 315,
+      "minimumLatestChapterNumber": 314,
+      "minimumNumberedChapterCoveragePercent": 95,
+      "minimumPages": 2,
+      "minimumCoverCoveragePercent": 90,
       "requireCover": true,
       "verifyPagination": true,
       "requireExplicitCapabilities": true,
@@ -204,12 +933,852 @@
         "details",
         "chapters",
         "pages",
-        "filters",
         "pagination",
-        "imagePages",
-        "browserVerification"
+        "imagePages"
+      ]
+    },
+    {
+      "sourceId": "yomira.en.webtoons",
+      "searchQuery": "Tower of God",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
       ],
       "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.all.grabberzone",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.ar.mangalink",
+      "searchQuery": "ال",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.cerberusseries",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.hadesnofansub",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.inventariooculto",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.kazokuden",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.monopolyscan",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.nekoscans",
+      "searchQuery": "Cruzando los muros del",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Cruzando los muros del"
+    },
+    {
+      "sourceId": "keiyoushi.es.rakuentranslations",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.richtoscan",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.uchuujinprojects",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.undertranslations",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.fr.mangascantrad",
+      "searchQuery": "le",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.ngomik",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.noromax",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.rosyscans",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.it.animeshinigami",
+      "searchQuery": "il",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.it.shinobiscans",
+      "searchQuery": "il",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.ja.kmansin09",
+      "searchQuery": "の",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.doodmanga",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.mangaisekaithai",
+      "searchQuery": "Tsuihou Sareru Tabi ni",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Tsuihou Sareru Tabi ni"
+    },
+    {
+      "sourceId": "keiyoushi.th.mangakimi",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.mangalc",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.manganeko",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.mangastep",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.manhuabug",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.manhwabreakup",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.nanomanga",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.singmanga",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.sodsaime",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.toomtammanga",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.ghosthentai",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.koreliscans",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.ruyamanga",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.sereinscan",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.tarotscans",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.tonizutoon",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.tortugaceviri",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.turkcemangaoku",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.vi.ruahapchanhday",
+      "searchQuery": "tình",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.vi.truyentuoitho",
+      "searchQuery": "Tiểu Hòa Thượng Full",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Tiểu Hòa Thượng Full"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://hentaixdickgirl.com",
+  "base_url": "https://hentaixdickgirl.com",
+  "connectorEngine": "madara",
+  "connectorProfile": {
+    "connectorEngine": "madara",
+    "domains": {
+      "canonicalDomain": "hentaixdickgirl.com"
+    },
+    "profileVersion": "0.1",
+    "supportedFields": [
+      "domains"
+    ]
+  },
+  "description": "Draft Madara source definition with connector profile converted from Keiyoushi metadata. Review before use.",
+  "displayName": "HentaiXDickgirl",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.en.hentaixdickgirl",
+  "language": "en",
+  "name": "HentaiXDickgirl",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "profile_override_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".HentaiXDickgirl",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "hentaixdickgirl",
+    "originalSourcePath": "src/en/hentaixdickgirl",
+    "originalVersion": "0",
+    "profileOverride": true
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "en",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi_profile",
+  "sourceId": "keiyoushi.en.hentaixdickgirl",
+  "sourceType": "madara",
+  "tags": [
+    "Keiyoushi",
+    "Madara",
+    "Converted",
+    "Connector Profile"
+  ],
+  "version": "1.0.0"
+}

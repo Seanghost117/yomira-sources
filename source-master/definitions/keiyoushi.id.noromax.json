@@ -1,0 +1,66 @@
+{
+  "adultContent": false,
+  "baseUrl": "https://noromax02.my.id",
+  "base_url": "https://noromax02.my.id",
+  "connectorEngine": "manga_themesia",
+  "description": "Draft MangaThemesia source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Noromax",
+  "extends": "manga_themesia",
+  "flags": {
+    "isMadara": false
+  },
+  "id": "keiyoushi.id.noromax",
+  "language": "id",
+  "name": "Noromax",
+  "nsfw": false,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".Noromax",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "id",
+    "originalSourceName": "noromax",
+    "originalSourcePath": "src/id/noromax",
+    "originalVersion": "2"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "id",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.id.noromax",
+  "sourceType": "manga_themesia",
+  "tags": [
+    "Curated",
+    "Manga"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

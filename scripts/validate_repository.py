@@ -147,6 +147,20 @@ def git_json(base_ref: str, path: Path, root: Path) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
+def validate_retained_sources(held: Any, active: set[str], pack_id: str, errors: list[str]) -> None:
+    """Check the largest update, where the user saved every prior reader."""
+    if not isinstance(held, list) or not all(
+        isinstance(i, str) and re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,126}[a-z0-9]", i)
+        for i in held
+    ):
+        errors.append(f"{pack_id}: retainInstalledSourceIds must be a list of valid source IDs")
+        return
+    if len(set(held)) != len(held) or active.intersection(held):
+        errors.append(f"{pack_id}: retained source IDs must be unique and absent from the active pack")
+    if len(held) + len(active) > 500:
+        errors.append(f"{pack_id}: saving all retained readers would exceed the 500-source limit")
+
+
 def validate(root: Path, base_ref: str | None) -> list[str]:
     errors: list[str] = []
     repository_path = root / "repository.json"
@@ -283,6 +297,9 @@ def validate(root: Path, base_ref: str | None) -> list[str]:
                 errors.append(f"{label}: requiresExternalBridge must be false")
             validate_capabilities(value, label, errors)
             validate_download_policy(value, label, errors)
+
+        if "retainInstalledSourceIds" in pack:
+            validate_retained_sources(pack["retainInstalledSourceIds"], seen, pack_id, errors)
 
         if not base_ref:
             continue

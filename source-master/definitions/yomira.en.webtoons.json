@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "yomira.en.webtoons",
+  "sourceId": "yomira.en.webtoons",
+  "name": "WEBTOON",
+  "displayName": "WEBTOON",
+  "version": "1.0.0",
+  "connectorEngine": "selector",
+  "sourceType": "selector",
+  "base_url": "https://www.webtoons.com",
+  "baseUrl": "https://www.webtoons.com",
+  "language": "en",
+  "region": "en",
+  "nsfw": false,
+  "adultContent": false,
+  "tags": [
+    "Curated",
+    "Webtoon",
+    "Manhwa"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": false,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/en/search?keyword={query}",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/en/ranking/originals",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/en/originals?sortOrder=UPDATE",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/{id}",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/{id}",
+      "method": "GET"
+    },
+    "pages": {
+      "url": "{chapter_url}",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".webtoon_list li, .challenge_lst li",
+      "title": ".title@text || .subj@text",
+      "cover": "img@src || img@data-src",
+      "link": "a[href*=\"title_no=\"]@href"
+    },
+    "manga_details": {
+      "title": "h1.subj@text || h3.subj@text",
+      "cover": "meta[property=\"og:image\"]@content",
+      "description": "#_asideDetail .summary@text",
+      "authors": ".detail_header .author@text",
+      "genres": ".detail_header .genre@text"
+    },
+    "chapter_list": {
+      "container": "#_listUl li",
+      "title": ".subj@text",
+      "link": "a[href*=\"episode_no=\"]@href",
+      "date": ".date@text"
+    },
+    "page_list": {
+      "container": "#_imageList",
+      "image": "img@data-url"
+    }
+  }
+}

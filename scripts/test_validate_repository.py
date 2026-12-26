@@ -1,6 +1,21 @@
 import unittest
 
-from validate_repository import validate_download_policy
+from validate_repository import validate_download_policy, validate_retained_sources
+
+
+class RetainedSourceTests(unittest.TestCase):
+    def test_allows_separate_held_and_active_ids(self):
+        errors = []
+        validate_retained_sources(['reader.held'], {'reader.active'}, 'curated', errors)
+        self.assertEqual(errors, [])
+
+    def test_rejects_ambiguous_or_unusable_holds(self):
+        for held in (None, {}, 'reader.held', [None], [{}], ['a'], ['../bad'],
+                     ['reader.held'] * 2, ['reader.active'], [f'reader.{i}' for i in range(500)]):
+            with self.subTest(held=held):
+                errors = []
+                validate_retained_sources(held, {'reader.active'}, 'curated', errors)
+                self.assertTrue(errors)
 
 
 class DownloadPolicyValidationTests(unittest.TestCase):

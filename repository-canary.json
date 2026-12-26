@@ -2,15 +2,16 @@
   "schemaVersion": "1.0",
   "repositoryId": "yomira.sources.canary",
   "displayName": "Yomira Sources Canary",
-  "description": "Preview Source Packs for validating the EverythingMoe priority refresh before stable promotion.",
+  "description": "The canary feed follows the verified stable release while there is no newer preview.",
   "maintainerName": "Yomira",
   "maintainerUrl": "https://github.com/Seanghost117",
-  "homepageUrl": "https://github.com/Seanghost117/yomira-sources/tree/everythingmoe-source-refresh",
+  "homepageUrl": "https://github.com/Seanghost117/yomira-sources",
   "termsUrl": "https://github.com/Seanghost117/yomira-sources",
-  "updatedAt": "2026-08-19T00:11:03Z",
+  "updatedAt": "2026-12-26T09:22:25Z",
   "releasePolicy": {
     "channels": [
-      "canary"
+      "canary",
+      "stable"
     ],
     "defaultChannel": "canary",
     "stableRequiresContractStatus": "passed",
@@ -20,12 +21,12 @@
   },
   "sourcePacks": [
     {
-      "packId": "keiyoushi-core-expanded",
-      "displayName": "Keiyoushi Expanded Core Source Pack — Canary",
-      "description": "Expanded Yomira-compatible Source Definitions generated from supported Keiyoushi families.",
-      "version": "2026.08.18.4",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/everythingmoe-source-refresh/packs/keiyoushi-core-expanded/source-pack.json",
-      "checksum": "sha256:3d7848af0a0519dac65829be6e3640b0c3231b6533845e935e796248956b3c7b",
+      "packId": "yomira-curated",
+      "displayName": "Yomira Curated Source Pack",
+      "description": "Curated Yomira-compatible source definitions maintained separately from the app.",
+      "version": "2026.12.26.8",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-curated/source-pack.json",
+      "checksum": "sha256:cb1a13e461bf2cf5aa1653460ac18bc561226755a76a0d5c7ff4ff690221c702",
       "checksumAlgorithm": "sha256",
       "language": "multi",
       "region": "global",
@@ -36,29 +37,28 @@
         "self_hosted",
         "internal"
       ],
-      "sourceCount": 421,
+      "sourceCount": 83,
       "artifactKind": "source_pack",
-      "releaseChannel": "canary",
+      "releaseChannel": "stable",
       "contractTier": "live",
-      "contractStatus": "pending",
-      "publishedAt": "2026-08-18T08:00:00Z",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-26T09:22:25Z",
       "releaseNotes": [
-        "Added Atsumaru and MangaPill and promoted the curated Manhua Plus definition.",
-        "Canary publication remains gated from stable: VyManga's pre-existing live contract returns HTTP 522.",
-        "Recorded dated EverythingMoe host-mapping provenance; unverified cross-host mappings remain candidates."
+        "Verified catalog, search, chapter and reading support for the included sources.",
+        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
       ],
-      "updatedAt": "2026-08-19T00:11:03Z"
+      "updatedAt": "2026-12-26T09:22:25Z"
     },
     {
-      "packId": "yomira-curated",
-      "displayName": "Yomira Curated Source Pack — Canary",
-      "description": "Curated Yomira-compatible Source Definitions maintained separately from the app.",
-      "version": "2026.08.18.4",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/everythingmoe-source-refresh/packs/yomira-curated/source-pack.json",
-      "checksum": "sha256:5e1ddab48b990db3369eca24ca790cb32cb9136d873aac11bb22087da23b2d45",
+      "packId": "yomira-nsfw",
+      "displayName": "Yomira NSFW Source Pack",
+      "description": "Explicit adult source definitions split out from the main Yomira source packs for clearer user control.",
+      "version": "2026.12.26.8",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-nsfw/source-pack.json",
+      "checksum": "sha256:f7fd69212aa4a1c59f299ce5d4102abc4d90fda28b88a0ae50ac81019318f815",
       "checksumAlgorithm": "sha256",
-      "language": "en",
-      "region": "en",
+      "language": "multi",
+      "region": "global",
       "nsfw": true,
       "supportedPlatforms": [
         "ios_app_store",
@@ -66,18 +66,46 @@
         "self_hosted",
         "internal"
       ],
-      "sourceCount": 27,
+      "sourceCount": 53,
       "artifactKind": "source_pack",
-      "releaseChannel": "canary",
+      "releaseChannel": "stable",
       "contractTier": "live",
-      "contractStatus": "pending",
-      "publishedAt": "2026-08-18T08:00:00Z",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-26T09:22:25Z",
       "releaseNotes": [
-        "Added Atsumaru, MangaPill, and curated Manhua Plus coverage.",
-        "Canary publication remains gated from stable: VyManga's pre-existing live contract returns HTTP 522.",
-        "Recorded dated EverythingMoe host-mapping provenance; unverified cross-host mappings remain candidates."
+        "Verified catalog, search, chapter and reading support for the included sources.",
+        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
       ],
-      "updatedAt": "2026-08-19T00:11:03Z"
+      "updatedAt": "2026-12-26T09:22:25Z"
+    },
+    {
+      "packId": "yomira-novels",
+      "displayName": "Yomira Novels Source Pack",
+      "description": "Light novel and web novel source definitions for Yomira prose reading support.",
+      "version": "2026.12.26.8",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-novels/source-pack.json",
+      "checksum": "sha256:164d2f2624742d5ff828fa58c2cf12bfab36bc0c3f6ae0d0a1242e1fd1ba6e9f",
+      "checksumAlgorithm": "sha256",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "supportedPlatforms": [
+        "ios_app_store",
+        "desktop",
+        "self_hosted",
+        "internal"
+      ],
+      "sourceCount": 2,
+      "artifactKind": "source_pack",
+      "releaseChannel": "stable",
+      "contractTier": "live",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-26T09:22:25Z",
+      "releaseNotes": [
+        "Verified catalog, search, chapter and reading support for the included sources.",
+        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
+      ],
+      "updatedAt": "2026-12-26T09:22:25Z"
     }
   ]
 }

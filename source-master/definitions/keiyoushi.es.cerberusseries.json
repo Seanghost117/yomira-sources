@@ -1,0 +1,66 @@
+{
+  "adultContent": false,
+  "baseUrl": "https://legionscans.com/wp",
+  "base_url": "https://legionscans.com/wp",
+  "connectorEngine": "manga_themesia",
+  "description": "Draft MangaThemesia source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Cerberus Series",
+  "extends": "manga_themesia",
+  "flags": {
+    "isMadara": false
+  },
+  "id": "keiyoushi.es.cerberusseries",
+  "language": "es",
+  "name": "Cerberus Series",
+  "nsfw": false,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".CerberusSeries",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "es",
+    "originalSourceName": "cerberusseries",
+    "originalSourcePath": "src/es/cerberusseries",
+    "originalVersion": "2"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "es",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.es.cerberusseries",
+  "sourceType": "manga_themesia",
+  "tags": [
+    "Curated",
+    "Manga"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

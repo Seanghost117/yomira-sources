@@ -1,0 +1,178 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://mihentai.net",
+  "base_url": "https://mihentai.net",
+  "connectorEngine": "manga_themesia",
+  "connectorProfile": {
+    "connectorEngine": "manga_themesia",
+    "domains": {
+      "canonicalDomain": "mihentai.net"
+    },
+    "filters": [
+      {
+        "id": "filter-all",
+        "kind": "select",
+        "label": "All"
+      },
+      {
+        "id": "filter-default",
+        "kind": "select",
+        "label": "Default"
+      },
+      {
+        "id": "filter-doujin",
+        "kind": "select",
+        "label": "Doujin"
+      },
+      {
+        "id": "filter-dropped",
+        "kind": "select",
+        "label": "Dropped"
+      },
+      {
+        "id": "filter-finished",
+        "kind": "select",
+        "label": "Finished"
+      },
+      {
+        "id": "filter-manga",
+        "kind": "select",
+        "label": "Manga"
+      },
+      {
+        "id": "filter-manhua",
+        "kind": "select",
+        "label": "Manhua"
+      },
+      {
+        "id": "filter-manhwa",
+        "kind": "select",
+        "label": "Manhwa"
+      },
+      {
+        "id": "filter-mihentai",
+        "kind": "select",
+        "label": "Mihentai"
+      },
+      {
+        "id": "filter-one-shot",
+        "kind": "select",
+        "label": "One-Shot"
+      },
+      {
+        "id": "filter-publishing",
+        "kind": "select",
+        "label": "Publishing"
+      },
+      {
+        "id": "filter-status",
+        "kind": "select",
+        "label": "Status"
+      },
+      {
+        "id": "filter-type",
+        "kind": "select",
+        "label": "Type"
+      },
+      {
+        "id": "filter-webtoon",
+        "kind": "select",
+        "label": "Webtoon"
+      },
+      {
+        "id": "filter-drop",
+        "kind": "select",
+        "label": "drop"
+      },
+      {
+        "id": "filter-genre-filter-title",
+        "kind": "select",
+        "label": "genre_filter_title"
+      },
+      {
+        "id": "filter-id",
+        "kind": "select",
+        "label": "id"
+      },
+      {
+        "id": "filter-order-by-filter-title",
+        "kind": "select",
+        "label": "order_by_filter_title"
+      }
+    ],
+    "profileVersion": "0.1",
+    "supportedFields": [
+      "domains",
+      "filters"
+    ]
+  },
+  "description": "Draft MangaThemesia source definition with connector profile converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Mihentai",
+  "extends": "manga_themesia",
+  "flags": {
+    "isMadara": false
+  },
+  "id": "keiyoushi.id.mihentai",
+  "language": "id",
+  "name": "Mihentai",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "profile_override_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".Mihentai",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "id",
+    "originalSourceName": "mihentai",
+    "originalSourcePath": "src/id/mihentai",
+    "originalVersion": "3",
+    "profileOverride": true
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "id",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi_profile",
+  "sourceId": "keiyoushi.id.mihentai",
+  "sourceType": "manga_themesia",
+  "tags": [
+    "Keiyoushi",
+    "MangaThemesia",
+    "Converted",
+    "Connector Profile"
+  ],
+  "version": "1.0.1",
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manga/?order=popular",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".listupd .bsx, .listo .bsx, .utao .uta .imgu, .listupd .bs:not(:has(.bsx)), .listupd .series, .listupd .bixbox .bs",
+      "title": "a@title || .tt@text || h3 a@text || img@alt",
+      "cover": "img@data-src || img@data-lazy-src || img@src",
+      "link": "a@href"
+    }
+  }
+}

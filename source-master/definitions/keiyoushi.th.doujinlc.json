@@ -1,0 +1,85 @@
+{
+  "adultContent": true,
+  "appStoreSafe": true,
+  "baseUrl": "https://doujin-lc.net",
+  "base_url": "https://doujin-lc.net",
+  "connectorEngine": "madara",
+  "description": "Draft Madara source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Doujin-Lc",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.th.doujinlc",
+  "language": "th",
+  "name": "Doujin-Lc",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "direct_multisrc_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".DoujinLc",
+    "originalFamily": "Madara",
+    "originalLanguage": "th",
+    "originalSourceName": "doujinlc",
+    "originalSourcePath": "src/th/doujinlc",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "th",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi",
+  "sourceId": "keiyoushi.th.doujinlc",
+  "sourceType": "madara",
+  "tags": [
+    "Keiyoushi",
+    "Madara",
+    "Converted",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}&post_type=wp-manga",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/doujin/?m_orderby=views",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".page-item-detail, .c-tabs-item__content, .c-blog_item, .manga-item, .manga-card, .ember-card, .manga-list-item",
+      "title": ".post-title a@text || h3 a@text || h4 a@text || a[title]@title || img@alt",
+      "link": ".post-title a@href || h3 a@href || h4 a@href || .item-thumb a@href || a@href",
+      "cover": "img@data-src || img@data-lazy-src || img@src"
+    },
+    "chapter_list": {
+      "container": "li.wp-manga-chapter, div.wp-manga-chapter, .chapter-list .chapter-item",
+      "title": "a@text",
+      "link": "a@href"
+    },
+    "page_list": {
+      "container": ".reading-content, #readerarea, .chapter-content, .reader-area",
+      "image": "img@data-src || img@data-lazy-src || img@data-cfsrc || img@data-original || img@src"
+    }
+  }
+}

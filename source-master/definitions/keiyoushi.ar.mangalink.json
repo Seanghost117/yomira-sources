@@ -1,0 +1,97 @@
+{
+  "adultContent": false,
+  "baseUrl": "https://link-manga.net",
+  "base_url": "https://link-manga.net",
+  "connectorEngine": "madara",
+  "connectorProfile": {
+    "connectorEngine": "madara",
+    "dateFormats": {
+      "chapterDate": "MMMM dd, yyyy"
+    },
+    "domains": {
+      "canonicalDomain": "link-manga.net"
+    },
+    "profileOptions": [
+      {
+        "affects": [
+          "domain",
+          "baseUrl"
+        ],
+        "allowedValues": [
+          "link-manga.net"
+        ],
+        "defaultValue": "link-manga.net",
+        "key": "source-domain",
+        "label": "Source Domain",
+        "type": "select"
+      }
+    ],
+    "profileVersion": "0.1",
+    "supportedFields": [
+      "dateFormats",
+      "domains",
+      "profileOptions"
+    ]
+  },
+  "description": "Draft Madara source definition with connector profile converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Mangalink",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.ar.mangalink",
+  "language": "ar",
+  "name": "Mangalink",
+  "nsfw": false,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".Mangalink",
+    "originalFamily": "Madara",
+    "originalLanguage": "ar",
+    "originalSourceName": "mangalink",
+    "originalSourcePath": "src/ar/mangalink",
+    "originalVersion": "5",
+    "profileOverride": true
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "ar",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.ar.mangalink",
+  "sourceType": "madara",
+  "tags": [
+    "Curated",
+    "Manga"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

@@ -14,31 +14,22 @@ https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/repository.js
 Canary repository index for the EverythingMoe priority refresh:
 
 ```text
-https://raw.githubusercontent.com/Seanghost117/yomira-sources/everythingmoe-source-refresh/repository-canary.json
+https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/repository-canary.json
 ```
 
-The canary index has a separate repository identity and publishes only the
-expanded and curated preview Source Packs. It can be trusted alongside the
-stable repository without changing the stable repository URL.
+The canary index follows stable when there is no newer preview.
+Update Yomira before applying these packs. The matching Built-in Connector
+Engine preserves saved sources on hold for migration. New imports omit them.
 
 Internal reader beta candidate: see [release notes and acceptance status](releases/2026.09.07.1/README.md).
 `repository-beta.json` uses a separate repository identity and versioned pack
 paths. It delivers only the 23-source `yomira-reader-beta` pack in the canary channel.
-The dedicated pack has passing bounded live evidence; the larger pending packs
-are excluded. Device acceptance remains separate.
+Device acceptance for the internal beta remains separate.
 
-The default `repository.json` on both `main` and `release/internal-reader-beta`
-publishes the updated Curated and Expanded packs as version `2026.10.17.1`.
-Existing installations can check and apply these updates without changing their
-repository link or importing the separate reader beta pack. Existing Source IDs
-and My Sources selections are preserved. The larger packs retain pending canary
-validation status; the 23-source beta evidence does not verify every source in them.
-
-Expanded Source Pack:
-
-```text
-https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/packs/keiyoushi-core-expanded/source-pack.json
-```
+Use the repository index for updates. Expanded is retired from discovery.
+The last [versioned Expanded manifest](releases/2026.10.17.1/keiyoushi-core-expanded/source-pack.json)
+remains available for recovery. Keep existing installations and reading data
+until any titles still using those IDs have been migrated.
 
 Curated Source Pack:
 
@@ -70,10 +61,9 @@ extensions/
 
 ## Current Packs
 
-- `keiyoushi-core-expanded`: 427 generated and curated Source Definitions from currently supported connector families
-- `yomira-curated`: 42 hand-curated Source Definitions used for focused source iteration
-- `yomira-nsfw`: 28 explicit adult Source Definitions split out from the main packs
-- `yomira-novels`: 9 light novel Source Definitions for prose reader support
+- `yomira-curated` contains 83 definitions, including individually flagged mature sources.
+- `yomira-nsfw` contains 53 explicit adult definitions.
+- `yomira-novels` contains 2 light novel definitions.
 
 ## Adding a Source
 

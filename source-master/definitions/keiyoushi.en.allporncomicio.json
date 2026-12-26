@@ -1,0 +1,46 @@
+{
+  "adultContent": true,
+  "appStoreSafe": true,
+  "baseUrl": "https://allporncomic.io",
+  "base_url": "https://allporncomic.io",
+  "connectorEngine": "madara",
+  "description": "Draft Madara source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "AllPornComic.io",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.en.allporncomicio",
+  "language": "en",
+  "name": "AllPornComic.io",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "direct_multisrc_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".AllPornComicIo",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "allporncomicio",
+    "originalSourcePath": "src/en/allporncomicio",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "en",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi",
+  "sourceId": "keiyoushi.en.allporncomicio",
+  "sourceType": "madara",
+  "tags": [
+    "Keiyoushi",
+    "Madara",
+    "Converted",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.0"
+}

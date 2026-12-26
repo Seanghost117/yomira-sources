@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "yomira.en.toonily",
+  "sourceId": "yomira.en.toonily",
+  "name": "Toonily",
+  "displayName": "Toonily",
+  "version": "1.0.0",
+  "connectorEngine": "madara",
+  "sourceType": "madara",
+  "base_url": "https://toonily.com",
+  "baseUrl": "https://toonily.com",
+  "language": "en",
+  "region": "en",
+  "nsfw": true,
+  "adultContent": true,
+  "tags": [
+    "Curated",
+    "Manga",
+    "Manhwa",
+    "NSFW",
+    "Adult"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "extends": "madara",
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": false,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/en/toonily",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "toonily",
+    "originalVersion": "19",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}&post_type=wp-manga",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/serie/page/{page}/?m_orderby=views",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/serie/page/{page}/?m_orderby=latest",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    }
+  }
+}

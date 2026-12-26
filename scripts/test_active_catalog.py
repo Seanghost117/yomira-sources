@@ -1,0 +1,110 @@
+"""Exercise the public feeds as a client would see them."""
+import json
+from pathlib import Path
+import unittest
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ACTIVE = {'yomira-curated', 'yomira-nsfw', 'yomira-novels'}
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text())
+
+
+class ActiveCatalogTests(unittest.TestCase):
+    def test_active_feeds_do_not_advertise_the_archive(self):
+        entries = read('repository.json')['sourcePacks']
+        self.assertCountEqual([p['packId'] for p in entries], ACTIVE)
+        previews = read('repository-canary.json')['sourcePacks']
+        candidates = [p for p in entries if p['releaseChannel'] == 'canary']
+        # A repository with no entries is invalid in the app. Between previews,
+        # the canary index must mirror the exact stable bytes and URLs.
+        self.assertEqual(previews, candidates or entries)
+        if not candidates:
+            self.assertIn('stable', read('repository-canary.json')['releasePolicy']['channels'])
+            self.assertTrue(all(p['releaseChannel'] == 'stable' and p['contractStatus'] == 'passed'
+                                for p in entries))
+        self.assertEqual({p.parent.name for p in ROOT.glob('packs/*/source-pack.json')}, ACTIVE)
+
+    def test_each_active_source_has_a_reader_contract(self):
+        ids = set()
+        hosts = set()
+        for pack in sorted(ACTIVE):
+            with self.subTest(pack=pack):
+                defs = read(f'packs/{pack}/source-pack.json')['definitions']
+                for source in defs:
+                    host = urlsplit(source['baseUrl']).hostname.removeprefix('www.')
+                    self.assertNotIn(host, hosts, source['sourceId'])
+                    hosts.add(host)
+                for filename in ['pack-summary', 'validation-report']:
+                    metadata = read(f'packs/{pack}/{filename}.json')
+                    self.assertEqual(metadata['sourceCount'], len(defs))
+                    self.assertEqual(metadata['installableCount'], len(defs))
+                path = f'contracts/{pack}.json'
+                self.assertTrue((ROOT / path).exists(), path)
+                cases = read(path)['contracts']
+                self.assertCountEqual([c['sourceId'] for c in cases], [d['sourceId'] for d in defs])
+                for case in cases:
+                    self.assertNotIn(case['sourceId'], ids)
+                    ids.add(case['sourceId'])
+                    self.assertTrue(case['searchQuery'].strip())
+                    expected = {'search', 'details', 'chapters', 'pages',
+                                'textPages' if pack == 'yomira-novels' else 'imagePages'}
+                    self.assertFalse(expected - set(case['requiredCapabilities']), case['sourceId'])
+
+    def test_pending_overlays_are_published_only_as_previews(self):
+        packs = {p: read(f'packs/{p}/source-pack.json') for p in ACTIVE}
+        master = read('source-master/curation.json')
+        ids = [d['sourceId'] for p in packs.values() for d in p['definitions']]
+        self.assertCountEqual([d['sourceId'] for d in master['readyDefinitions']], ids)
+        holds = read(master['readerHolds'])['sources']
+        self.assertEqual(len(holds), len({h['sourceId'] for h in holds}))
+        for hold in holds:
+            self.assertNotIn(hold['sourceId'], ids)
+            if hold['retainIfSaved']:
+                prior = read(hold['previousManifest'])
+                self.assertEqual(hold['packId'], prior['packId'])
+                self.assertIn(hold['sourceId'], {d['sourceId'] for d in prior['definitions']})
+            else:
+                path = 'source-master/definitions/' + hold['sourceId'] + '.json'
+                self.assertEqual(hold['definitionPath'], path)
+                self.assertEqual(read(path)['sourceId'], hold['sourceId'])
+            self.assertNotIn(hold['lastStep'], ('', 'read'))
+            self.assertNotIn(hold['diagnostic'], ('', 'passed'))
+        for entry in master['readyDefinitions']:
+            with self.subTest(source=entry['sourceId']):
+                pack = packs[entry['packId']]
+                if entry['status'] == 'verified':
+                    self.assertEqual(pack['releaseChannel'], 'stable')
+                    self.assertEqual(pack['contractStatus'], 'passed')
+                else:
+                    self.assertEqual(entry['status'], 'pending_live_validation')
+                    self.assertEqual(pack['releaseChannel'], 'canary')
+                    self.assertEqual(pack['contractStatus'], 'pending')
+                overlay = read(entry['definitionPath'].removeprefix('extensions/'))
+                self.assertEqual(overlay['sourceId'], entry['sourceId'])
+                self.assertIn(overlay, pack['definitions'])
+
+    def test_priority_index_tracks_matches_and_holds(self):
+        index = read(read('source-master/curation.json')['priorityIndex'])
+        ids = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions']}
+        for section in ['manga', 'manhwa', 'manhuaReview']:
+            rows = index[section]
+            self.assertEqual(len({r['name'] for r in rows}), 20)
+            if section != 'manhuaReview':
+                self.assertEqual([r['rank'] for r in rows], list(range(1, 21)))
+            else:
+                self.assertFalse(any('rank' in r for r in rows))
+            for row in rows:
+                self.assertNotEqual('sourceId' in row, 'holdReason' in row)
+                if 'sourceId' in row:
+                    self.assertIn(row['sourceId'], ids)
+                else:
+                    self.assertTrue(row['holdReason'].strip())
+
+    def test_explicit_sources_are_labeled_including_legacy_ids(self):
+        adult = read('packs/yomira-nsfw/source-pack.json')['definitions']
+        curated = read('packs/yomira-curated/source-pack.json')['definitions']
+        for d in adult + [d for d in curated if d['sourceId'] == 'keiyoushi.en.hiperdex']:
+            self.assertTrue(d.get('nsfw') and d.get('adultContent'), d['sourceId'])

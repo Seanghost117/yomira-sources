@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "yomira.en.manhuausunoriginal",
+  "sourceId": "yomira.en.manhuausunoriginal",
+  "name": "ManhuaUS (Unoriginal)",
+  "displayName": "ManhuaUS (Unoriginal)",
+  "version": "1.0.0",
+  "connectorEngine": "madara",
+  "sourceType": "madara",
+  "base_url": "https://manhuaus.club",
+  "baseUrl": "https://manhuaus.club",
+  "language": "en",
+  "region": "en",
+  "nsfw": false,
+  "adultContent": false,
+  "tags": [
+    "Curated",
+    "Manhua"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "extends": "madara",
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/en/manhuausunoriginal",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "manhuausunoriginal",
+    "originalVersion": "0",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manga/page/{page}/?m_orderby=views",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/manga/page/{page}/?m_orderby=latest",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": "a.acard, .c-tabs-item__content",
+      "title": ".ac-t@text || .post-title a@text",
+      "link": "a.acard@href || .post-title a@href",
+      "cover": "img@data-src || img@src"
+    },
+    "manga_details": {
+      "title": "h1.htitle@text",
+      "cover": ".hposter img@src",
+      "description": "#syn@text",
+      "genres": ".hchips a.chip@text"
+    }
+  }
+}

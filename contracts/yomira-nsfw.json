@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": "1.0",
+  "contracts": [
+    {
+      "sourceId": "keiyoushi.en.allporncomicio",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.apcomics",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.hentai1io",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaideck",
+      "searchQuery": "My Brother’s Slipped Inside",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "My Brother’s Slipped Inside"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaidesi",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaixcomic",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaixdickgirl",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.hm2d",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaforfreecom",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangamaniacs",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaparktv",
+      "searchQuery": "Thrive in Catastrophe",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Thrive in Catastrophe"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwahubto",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.orchisasia",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.en.paritehaber",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.petrotechsociety",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.en.webtoonscan",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "yomira.en.comicland",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "yomira.en.hentai20",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "yomira.en.pornhwadbreader",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "yomira.en.pornhwaz",
+      "searchQuery": "Alumni",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true,
+      "expectedTitleContains": "Alumni"
+    },
+    {
+      "sourceId": "yomira.en.toonily",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.all.allporncomicsco",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.all.manhwaclubnet",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.all.nhentaiyaoi",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.ar.arabtaku",
+      "searchQuery": "ال",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.ar.arbxcomix",
+      "searchQuery": "ال",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.asialotus",
+      "searchQuery": "Mi ratoncito es un",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Mi ratoncito es un"
+    },
+    {
+      "sourceId": "keiyoushi.es.bymichiscan",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.es.doujinshell",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.id.dojingnet",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.kanzenin",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.komikindo",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.komikmu",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.komiktap",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.mangasusu",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.mihentai",
+      "searchQuery": "aku",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.id.sasangeyou",
+      "searchQuery": "Tiny Evil (Original) Bahasa",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Tiny Evil (Original) Bahasa"
+    },
+    {
+      "sourceId": "keiyoushi.ko.manga24",
+      "searchQuery": "의",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.cat300",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.doujin69",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinlc",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinmoon",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinxh",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinza",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.th.ecchidoujin",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.th.goddoujin",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.godhman",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.ntrmanga",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.one08read",
+      "searchQuery": "รัก",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.th.toonhunter",
+      "searchQuery": "As Written In the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "As Written In the"
+    },
+    {
+      "sourceId": "keiyoushi.tr.outcatsscans",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.strayfansub",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.vi.truyentranhdammy",
+      "searchQuery": "tình",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    }
+  ]
+}

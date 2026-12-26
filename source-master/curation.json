@@ -3,642 +3,1108 @@
   "description": "Curated source-master input for the next Yomira source pack compilation. Files under definitions/ are source-pack-ready overlays; other entries document HTTP targets that need connector/profile work before they should be advertised as installable.",
   "readyDefinitions": [
     {
-      "sourceId": "keiyoushi.en.harimanga",
-      "displayName": "HariManga",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.harimanga.json",
-      "status": "ready",
-      "notes": [
-        "Existing hand-authored config worked in testing.",
-        "Keiyoushi metadata confirms a simple Madara source at https://harimanga.me.",
-        "Keiyoushi marks this source NSFW, so the normalized definition does too."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.kunmanga",
-      "displayName": "Kun Manga",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kunmanga.json",
-      "status": "ready",
-      "notes": [
-        "Already present in the generated expanded pack.",
-        "Tracked here as a curated overlay so future master compilation preserves current Keiyoushi metadata and NSFW handling."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangakakalot",
-      "displayName": "Mangakakalot",
+      "sourceId": "asurascans",
+      "displayName": "Asura Scans",
       "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangakakalot.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Keiyoushi metadata confirms MangaBox lineage at https://www.mangakakalot.gg.",
-        "Normalized as an inline selector Source Definition so it does not require an external bridge.",
-        "Browser Verification is declared because the existing hand-authored config marked the source as Cloudflare-sensitive."
-      ]
+      "definitionPath": "extensions/source-master/definitions/asurascans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.manganelo",
-      "displayName": "Manganato",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manganelo.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Keiyoushi tracks this source under src/en/manganelo with user-facing name Manganato.",
-        "The source base URL was updated from the stale hand-authored value to https://www.natomanga.com.",
-        "Normalized as an inline selector Source Definition so it does not require an external bridge."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangakatana",
-      "displayName": "MangaKatana",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangakatana.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Keiyoushi confirms a custom HttpSource at https://mangakatana.com with NSFW enabled.",
-        "Normalized as an inline selector Source Definition and paired with native static script image-array parsing.",
-        "No external bridge or executable runtime is required."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.hiperdex",
-      "displayName": "Hiperdex",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hiperdex.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Keiyoushi metadata confirms Hiperdex at https://hiperdex.com.",
-        "Normalized as a Madara Source Definition with a curated search card selector override.",
-        "Browser Verification is declared as a possible recovery path, but normal requests are attempted first."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangabuddy",
-      "displayName": "MangaK",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangabuddy.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "The previously generated profile treated MangaBuddy as a theme connector, but the live site now resolves as a MangaK/Next.js reader flow.",
-        "Normalized as an inline selector Source Definition with static Next.js data fallback for chapter and page lists.",
-        "No external bridge or executable runtime is required."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangacloud",
-      "displayName": "MangaCloud",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangacloud.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a Cloudflare-protected JSON API Source Definition at https://mangacloud.org.",
-        "Uses MangaCloud's catalog API for most viewed, latest updates, detail, chapter, and page image payloads.",
-        "Browser Verification and Source Session Recovery are declared because direct API checks return a Cloudflare challenge."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.vymanga",
-      "displayName": "VyManga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.vymanga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added from the current https://vymanga.net HTML flow and Keiyoushi selector hints.",
-        "Normalized as an inline selector Source Definition with Cloudflare-aware recovery metadata.",
-        "No external bridge or executable runtime is required."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.yaoiscan",
-      "displayName": "YaoiScan",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.yaoiscan.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted from the expanded Keiyoushi pack so the source is visible to source health checks and curated rebuilds.",
-        "The live https://yaoiscan.com endpoint returns Cloudflare 403 to native HTTP, so Browser Verification is required before browsing.",
-        "No external bridge or executable runtime is required."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.fr.yaoiscan",
-      "displayName": "YaoiScan",
+      "sourceId": "keiyoushi.en.akazascans",
+      "displayName": "Akaza Scans",
       "connectorEngine": "manga_themesia",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.fr.yaoiscan.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted from the expanded Keiyoushi pack so the French YaoiScan variant is visible to source health checks and curated rebuilds.",
-        "The live https://yaoiscan.fr endpoint currently responds to native HTTP and follows MangaThemesia markup.",
-        "No external bridge or executable runtime is required."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.akazascans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "yomira.en.mangadex",
-      "displayName": "MangaDex",
-      "connectorEngine": "mangadex",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.mangadex.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the source master list rather than as an always-loaded bundled app source.",
-        "Runtime calls are handled by Yomira's built-in MangaDex connector engine only after the Source Definition is installed.",
-        "No external bridge or executable runtime is required."
-      ]
+      "sourceId": "keiyoushi.en.arenascans",
+      "displayName": "Arena Scans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.arenascans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "yomira.en.hentai20",
-      "displayName": "Hentai20",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.hentai20.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Normalized from the existing Hentai20 selector config.",
-        "Routed through the Yomira NSFW Source Pack instead of the general curated pack.",
-        "Marked 18+ and app-store-safe because it is declarative and contains no executable bridge code.",
-        "Browser Verification is declared as a possible recovery path, but normal requests are attempted first."
-      ]
+      "sourceId": "keiyoushi.en.asterscans",
+      "displayName": "Aster Scans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.asterscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "yomira.en.novelfire",
-      "displayName": "NovelFire",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelfire.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as the first light novel Source Definition and routed exclusively through the Yomira Novels Source Pack.",
-        "Uses declarative list/detail/chapter selectors and text page extraction for prose chapters.",
-        "Browser Verification is declared because direct HTTP checks return a Cloudflare challenge."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelarchive",
-      "displayName": "NovelArchive",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelarchive.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Uses conventional JSON list/detail/chapter-content endpoints through Yomira's built-in selector engine.",
-        "Browser Verification is declared because the site is Cloudflare-backed, but direct API checks currently return catalog data."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelbuddy",
-      "displayName": "NovelBuddy",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelbuddy.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Uses server-rendered NovelBuddy catalog pages with Next.js fallback support for chapter lists.",
-        "Browser Verification is declared because the site is Cloudflare-backed."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.weebcentral",
-      "displayName": "Weeb Central",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.weebcentral.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Keiyoushi metadata confirms a custom HttpSource at https://weebcentral.com with NSFW enabled.",
-        "Normalized as an inline selector Source Definition using the current search/detail/chapter/image endpoint hints.",
-        "Browser Verification and Source Session Recovery are declared up front because the previous hand-authored source was Cloudflare-sensitive."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.madaradex",
-      "displayName": "MadaraDex",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.madaradex.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Existing local source config was present but not part of the curated pack.",
-        "Keiyoushi metadata confirms a Madara source at https://madaradex.org with custom browser-like handling.",
-        "Browser Verification and Source Session Recovery are declared because direct requests currently return a Cloudflare challenge."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangagg",
-      "displayName": "MangaGG",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangagg.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Previously only covered by the generated pack; now tracked as a curated overlay because live requests currently require Browser Verification.",
-        "Keiyoushi metadata confirms a direct Madara source at https://mangagg.com.",
-        "The shared Madara base was updated to find current AJAX chapter holder markup."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.kuramanga",
-      "displayName": "KuraManga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kuramanga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Existing local source config incorrectly treated KuraManga as Madara.",
-        "Keiyoushi metadata confirms a custom HttpSource at https://kuramanga.com.",
-        "Normalized as an inline selector Source Definition with JSON search and HTML detail/chapter/page selectors."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.manhwaden",
-      "displayName": "ManhwaDen",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwaden.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Already present in the generated expanded pack, but now tracked as a curated overlay for current AJAX chapter markup.",
-        "Keiyoushi metadata confirms a direct Madara source at https://www.manhwaden.com.",
-        "Live testing confirmed its chapter list loads through the per-detail /ajax/chapters route."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.lightnovelworld",
-      "displayName": "LightNovelWorld",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.lightnovelworld.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Live HTTP checks returned accessible catalog pages for ranking and updates.",
-        "Uses declarative prose selectors for detail, chapter list, and text extraction."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelsonline",
-      "displayName": "NovelsOnline",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelsonline.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Live HTTP checks confirmed top/latest pages and chapter text pages are accessible.",
-        "Marked mature because its public category list includes adult-oriented genres."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelcool",
-      "displayName": "NovelCool",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelcool.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Keiyoushi metadata confirms NovelCool endpoint and selector hints.",
-        "Chapter pages may include image/PDF-like content on some titles, so device validation should check prose and non-prose chapters."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelfull",
-      "displayName": "NovelFull",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelfull.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Browser Verification is declared because direct HTTP currently returns Cloudflare.",
-        "Uses conventional NovelFull list/detail/chapter text selectors."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.novelbin",
-      "displayName": "NovelBin",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.novelbin.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Browser Verification is declared because direct HTTP currently returns Cloudflare.",
-        "Uses conventional NovelBin list/detail/chapter text selectors."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.lncrawler",
-      "displayName": "LNCrawler",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.lncrawler.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira Novels Source Pack only.",
-        "Uses LNCrawler's public JSON API and stores novel/source slugs together for deterministic chapter loading.",
-        "Core JSON fallback was expanded to read nested preferred-source metadata."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.mangataro",
-      "displayName": "MangaTaro",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.mangataro.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a curated Source Definition with popular, latest, followed, high-score, and collection section metadata.",
-        "Live HTTP checks confirmed MangaTaro home and collection markup is accessible.",
-        "Collections are advertised with collection_cards style for the app to render as medium cards."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangaball",
-      "displayName": "MangaBall",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangaball.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira NSFW Source Pack because local Keiyoushi metadata marks it NSFW.",
-        "Keiyoushi API hints were used for search, advanced title search, chapter listing, and detail selectors.",
-        "Browser Verification is declared because direct HTTP currently returns Cloudflare."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.onisaga",
-      "displayName": "OniSaga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.onisaga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a curated Source Definition with latest, popular day/week/month/year, fan favorites, and top rated section metadata.",
-        "Browser Verification is declared because direct HTTP currently returns a Cloudflare challenge.",
-        "Includes initial adaptive filter metadata for type, status, and genre."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.scansgg",
-      "displayName": "Scans.gg",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.scansgg.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a basic curated Source Definition.",
-        "Browser Verification is declared because direct HTTP currently returns a Cloudflare challenge.",
-        "Uses broad series/detail/chapter/page selectors for device validation."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.all.ninemanga",
-      "displayName": "NineManga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.all.ninemanga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added to the Yomira NSFW Source Pack because local Keiyoushi metadata marks NineManga NSFW.",
-        "Keiyoushi selector hints were used for list/detail/chapter/page extraction.",
-        "Browser Verification is declared because direct HTTP currently returns Cloudflare."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.allmanga",
-      "displayName": "AllManga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.allmanga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a curated GraphQL Source Definition based on the local Keiyoushi AllManga implementation.",
-        "Search, popular, latest, details, and chapter metadata use AllAnime's native GraphQL API.",
-        "Chapter page images require the built-in Browser Verification rendered-page snapshot path, matching Keiyoushi's WebView capture strategy without executable source-pack code."
-      ]
-    },
-    {
-      "sourceId": "yomira.en.mkissa",
-      "displayName": "MKissa",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.mkissa.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Added as a curated GraphQL Source Definition using the same AllAnime API profile as AllManga.",
-        "Search, popular, latest, details, and chapter metadata use AllAnime's native GraphQL API.",
-        "Chapter page images require the built-in Browser Verification rendered-page snapshot path, matching Keiyoushi's WebView capture strategy without executable source-pack code."
-      ]
+      "sourceId": "keiyoushi.en.athreascans",
+      "displayName": "Athrea Scans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.athreascans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
       "sourceId": "keiyoushi.en.atsumaru",
       "displayName": "Atsumaru",
       "connectorEngine": "selector",
       "definitionPath": "extensions/source-master/definitions/keiyoushi.en.atsumaru.json",
-      "status": "ready",
-      "notes": [
-        "Public safe Typesense search, two-page Typesense pagination, and JSON catalog/detail/chapter/page responses were verified on 2026-08-18 with the Built-in Connector Engine contract tool.",
-        "The Source Definition is declarative and consumed only by the Built-in Connector Engine."
-      ]
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.mangapill",
-      "displayName": "MangaPill",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangapill.json",
-      "status": "ready",
-      "notes": [
-        "Corrected stale popular/latest routes and /chapters listing selectors; the public Built-in Connector Engine contract passed on 2026-08-18.",
-        "Listing pagination is not declared because the public search/listing flow did not provide a verified second page."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.manhuaplus",
-      "displayName": "Manhua Plus",
+      "sourceId": "keiyoushi.en.cocomic",
+      "displayName": "Cocomic",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhuaplus.json",
-      "status": "ready",
-      "notes": [
-        "Promoted from generated-only input to a curated overlay with explicit capabilities and a passing public Built-in Connector Engine contract on 2026-08-18.",
-        "Listing pagination is not declared because the public Madara page-two form could not be verified without Browser Verification."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.cocomic.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.manhwatop",
-      "displayName": "Manhwatop",
+      "sourceId": "keiyoushi.en.decadencescans",
+      "displayName": "Decadence Scans",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwatop.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.decadencescans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.s2manga",
-      "displayName": "S2Read",
+      "sourceId": "keiyoushi.en.erosscans",
+      "displayName": "Scythe Scans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.erosscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.kensscan",
+      "displayName": "Kensscan",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.s2manga.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
-    },
-    {
-      "sourceId": "asurascans",
-      "displayName": "Asura Scans",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/asurascans.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.mangareadorg",
-      "displayName": "MangaRead.org",
-      "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangareadorg.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kensscan.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
       "sourceId": "keiyoushi.en.kingofshojo",
       "displayName": "King of Shojo",
       "connectorEngine": "manga_themesia",
       "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kingofshojo.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.lhtranslation",
-      "displayName": "LHTranslation",
+      "sourceId": "keiyoushi.en.kissmangain",
+      "displayName": "Kissmanga.in",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.lhtranslation.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kissmangain.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.ksgroupscans",
+      "displayName": "KSGroupScans",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.ksgroupscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.kuramanga",
+      "displayName": "KuraManga",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.kuramanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangadistrict",
+      "displayName": "Manga District",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangadistrict.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangakatana",
+      "displayName": "MangaKatana",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangakatana.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaowlio",
+      "displayName": "MangaOwl.io (unoriginal)",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangaowlio.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangapill",
+      "displayName": "MangaPill",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangapill.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangareadorg",
+      "displayName": "MangaRead.org",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangareadorg.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
       "sourceId": "keiyoushi.en.mangasushi",
       "displayName": "Mangasushi",
       "connectorEngine": "madara",
       "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangasushi.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.galaxydegenscans",
-      "displayName": "GalaxyDegenScans",
+      "sourceId": "keiyoushi.en.manhuanext",
+      "displayName": "Manhuanext",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.galaxydegenscans.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhuanext.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.likemangain",
-      "displayName": "LikeManga",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.likemangain.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
-    },
-    {
-      "sourceId": "keiyoushi.en.manhwatoon",
-      "displayName": "Manhwa Toon",
+      "sourceId": "keiyoushi.en.manhuaplus",
+      "displayName": "Manhua Plus",
       "connectorEngine": "madara",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwatoon.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhuaplus.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "yomira.en.chikari",
-      "displayName": "Chikari",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.chikari.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "sourceId": "keiyoushi.en.manhwaden",
+      "displayName": "ManhwaDen",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwaden.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "yomira.en.swarm",
-      "displayName": "Swarm",
-      "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/yomira.en.swarm.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "sourceId": "keiyoushi.en.manhwareads",
+      "displayName": "Manhwa Reads",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwareads.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.xcomic",
-      "displayName": "XComic",
+      "sourceId": "keiyoushi.en.novatoon",
+      "displayName": "Novatoon",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.novatoon.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.pmscans",
+      "displayName": "Rackus",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.pmscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.rokaricomics",
+      "displayName": "RokariComics",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.rokaricomics.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.sleepytranslations",
+      "displayName": "Sleepy Translations",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.sleepytranslations.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.toonizy",
+      "displayName": "Toonizy",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.toonizy.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.topmanhua",
+      "displayName": "Top Manhua",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.topmanhua.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.tritiniascans",
+      "displayName": "TritiniaScans",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.tritiniascans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.vymanga",
+      "displayName": "VyManga",
       "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.xcomic.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.vymanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.weebcentral",
+      "displayName": "Weeb Central",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.weebcentral.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.yakshacomics",
+      "displayName": "YakshaComics",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.yakshacomics.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.lilymanga",
+      "displayName": "Lily Manga",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.lilymanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.linkmanga",
+      "displayName": "LinkManga",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.linkmanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.mangadex",
+      "displayName": "MangaDex",
+      "connectorEngine": "mangadex",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.mangadex.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.mangaeclipse",
+      "displayName": "Manga Eclipse",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.mangaeclipse.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.mangataro",
+      "displayName": "MangaTaro",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.mangataro.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.manhuausunoriginal",
+      "displayName": "ManhuaUS (Unoriginal)",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.manhuausunoriginal.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
       "sourceId": "yomira.en.toonverse",
       "displayName": "ToonVerse",
       "connectorEngine": "selector",
       "definitionPath": "extensions/source-master/definitions/yomira.en.toonverse.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "kagane",
-      "displayName": "Kagane",
+      "sourceId": "yomira.en.webtoons",
+      "displayName": "WEBTOON",
       "connectorEngine": "selector",
-      "definitionPath": "extensions/source-master/definitions/kagane.json",
-      "status": "ready_for_device_validation",
-      "notes": [
-        "Promoted into existing Curated and Expanded identities in2026.10.17.1.",
-        "Bounded reader evidence: releases/2026.10.15.1; physical-device acceptance remains separate."
-      ]
-    }
-  ],
-  "alreadyCoveredByGeneratedPack": [
-    {
-      "sourceId": "keiyoushi.en.manhwatop",
-      "displayName": "Manhwatop",
-      "connectorEngine": "madara"
+      "definitionPath": "extensions/source-master/definitions/yomira.en.webtoons.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.mangakakalotfun",
-      "displayName": "Mangakakalot.fun",
-      "connectorEngine": "mangahub"
+      "sourceId": "keiyoushi.all.grabberzone",
+      "displayName": "Grabber Zone",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.all.grabberzone.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.manhwaclan",
-      "displayName": "ManhwaClan",
-      "connectorEngine": "madara"
+      "sourceId": "keiyoushi.ar.mangalink",
+      "displayName": "Mangalink",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.ar.mangalink.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.lhtranslation",
-      "displayName": "LHTranslation",
-      "connectorEngine": "madara"
+      "sourceId": "keiyoushi.es.cerberusseries",
+      "displayName": "Cerberus Series",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.cerberusseries.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.toonilyme",
-      "displayName": "Toonily.me",
-      "connectorEngine": "madtheme"
+      "sourceId": "keiyoushi.es.hadesnofansub",
+      "displayName": "Hades no Fansub",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.hadesnofansub.json",
+      "packId": "yomira-curated",
+      "status": "verified"
     },
     {
-      "sourceId": "keiyoushi.en.zinmanganet",
-      "displayName": "Zinmanga.net",
-      "connectorEngine": "madara"
+      "sourceId": "keiyoushi.es.inventariooculto",
+      "displayName": "Inventario Oculto",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.inventariooculto.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.kazokuden",
+      "displayName": "Kazoku Den",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.kazokuden.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.monopolyscan",
+      "displayName": "Monopoly Scan",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.monopolyscan.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.nekoscans",
+      "displayName": "NekoScans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.nekoscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.rakuentranslations",
+      "displayName": "Rakuen Translations",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.rakuentranslations.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.richtoscan",
+      "displayName": "RichtoScan",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.richtoscan.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.uchuujinprojects",
+      "displayName": "Uchuujin Projects",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.uchuujinprojects.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.undertranslations",
+      "displayName": "UnderTranslations",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.undertranslations.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.fr.mangascantrad",
+      "displayName": "Manga-Scantrad",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.fr.mangascantrad.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.ngomik",
+      "displayName": "Ngomik",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.ngomik.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.noromax",
+      "displayName": "Noromax",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.noromax.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.rosyscans",
+      "displayName": "Rosyscans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.rosyscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.it.animeshinigami",
+      "displayName": "AnimeShinigami",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.it.animeshinigami.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.it.shinobiscans",
+      "displayName": "Shinobi Scans",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.it.shinobiscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.ja.kmansin09",
+      "displayName": "Kmansin09",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.ja.kmansin09.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doodmanga",
+      "displayName": "Doodmanga",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doodmanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.mangaisekaithai",
+      "displayName": "MangaIsekaiThai",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.mangaisekaithai.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.mangakimi",
+      "displayName": "MangaKimi",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.mangakimi.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.mangalc",
+      "displayName": "Manga-Lc",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.mangalc.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.manganeko",
+      "displayName": "Manga-Neko",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.manganeko.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.mangastep",
+      "displayName": "Mangastep",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.mangastep.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.manhuabug",
+      "displayName": "ManhuaBug",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.manhuabug.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.manhwabreakup",
+      "displayName": "ManhwaBreakup",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.manhwabreakup.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.nanomanga",
+      "displayName": "Nano-Manga",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.nanomanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.singmanga",
+      "displayName": "Singmanga",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.singmanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.sodsaime",
+      "displayName": "Sodsaime",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.sodsaime.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.toomtammanga",
+      "displayName": "ToomTam-Manga",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.toomtammanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.ghosthentai",
+      "displayName": "GhosToon",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.ghosthentai.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.koreliscans",
+      "displayName": "Koreli Scans",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.koreliscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.ruyamanga",
+      "displayName": "Rüya Manga",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.ruyamanga.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.sereinscan",
+      "displayName": "Serein Scan",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.sereinscan.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.tarotscans",
+      "displayName": "Tarot Scans",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.tarotscans.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.tonizutoon",
+      "displayName": "TonizuToon",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.tonizutoon.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.tortugaceviri",
+      "displayName": "Tortuga Ceviri",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.tortugaceviri.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.turkcemangaoku",
+      "displayName": "Türkçe Manga Oku",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.turkcemangaoku.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.vi.ruahapchanhday",
+      "displayName": "Rùa Hấp Chanh Dây",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.vi.ruahapchanhday.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.vi.truyentuoitho",
+      "displayName": "TruyenTuoiTho",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.vi.truyentuoitho.json",
+      "packId": "yomira-curated",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.allporncomicio",
+      "displayName": "AllPornComic.io",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.allporncomicio.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.apcomics",
+      "displayName": "AP Comics",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.apcomics.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentai1io",
+      "displayName": "Hentai1.io",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hentai1io.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaideck",
+      "displayName": "HentaiDeck",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hentaideck.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaidesi",
+      "displayName": "Hentai Desi",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hentaidesi.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaixcomic",
+      "displayName": "HentaiXComic",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hentaixcomic.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaixdickgirl",
+      "displayName": "HentaiXDickgirl",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hentaixdickgirl.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.hm2d",
+      "displayName": "HM2D",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.hm2d.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaforfreecom",
+      "displayName": "Mangaforfree.com",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangaforfreecom.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangamaniacs",
+      "displayName": "MangaManiacs",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangamaniacs.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaparktv",
+      "displayName": "MangaPark.tv",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.mangaparktv.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwahubto",
+      "displayName": "ManhwaHub.to",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.manhwahubto.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.orchisasia",
+      "displayName": "Orchisasia",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.orchisasia.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.paritehaber",
+      "displayName": "Paritehaber",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.paritehaber.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.petrotechsociety",
+      "displayName": "Petrotechsociety",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.petrotechsociety.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.en.webtoonscan",
+      "displayName": "WebtoonScan",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.en.webtoonscan.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.comicland",
+      "displayName": "ComicLand",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.comicland.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.hentai20",
+      "displayName": "Hentai20",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.hentai20.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.pornhwadbreader",
+      "displayName": "PornhwaDB Reader",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.pornhwadbreader.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.pornhwaz",
+      "displayName": "Pornhwaz",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.pornhwaz.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.toonily",
+      "displayName": "Toonily",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.toonily.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.all.allporncomicsco",
+      "displayName": "AllPornComics.co",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.all.allporncomicsco.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.all.manhwaclubnet",
+      "displayName": "ManhwaClub.net",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.all.manhwaclubnet.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.all.nhentaiyaoi",
+      "displayName": "nHentai Yaoi",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.all.nhentaiyaoi.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.ar.arabtaku",
+      "displayName": "Arabtaku",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.ar.arabtaku.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.ar.arbxcomix",
+      "displayName": "ArbxComix",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.ar.arbxcomix.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.asialotus",
+      "displayName": "Asia Lotus",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.asialotus.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.bymichiscan",
+      "displayName": "Bymichi Scan",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.bymichiscan.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.es.doujinshell",
+      "displayName": "DoujinsHell",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.es.doujinshell.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.dojingnet",
+      "displayName": "Dojing.net",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.dojingnet.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.kanzenin",
+      "displayName": "Kanzenin",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.kanzenin.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.komikindo",
+      "displayName": "Komikindo",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.komikindo.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.komikmu",
+      "displayName": "Komikmu",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.komikmu.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.komiktap",
+      "displayName": "Komiktap",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.komiktap.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.mangasusu",
+      "displayName": "Mangasusu",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.mangasusu.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.mihentai",
+      "displayName": "Mihentai",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.mihentai.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.id.sasangeyou",
+      "displayName": "Sasangeyou",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.id.sasangeyou.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.ko.manga24",
+      "displayName": "Manga24",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.ko.manga24.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.cat300",
+      "displayName": "Cat300",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.cat300.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doujin69",
+      "displayName": "Doujin69",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doujin69.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinlc",
+      "displayName": "Doujin-Lc",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doujinlc.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinmoon",
+      "displayName": "Doujin Moon",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doujinmoon.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinxh",
+      "displayName": "Doujinx-H",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doujinxh.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.doujinza",
+      "displayName": "DoujinZa",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.doujinza.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.ecchidoujin",
+      "displayName": "Ecchi-Doujin",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.ecchidoujin.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.goddoujin",
+      "displayName": "God-Doujin",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.goddoujin.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.godhman",
+      "displayName": "GodhMan",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.godhman.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.ntrmanga",
+      "displayName": "NTR-Manga",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.ntrmanga.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.one08read",
+      "displayName": "108Read",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.one08read.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.th.toonhunter",
+      "displayName": "ToonHunter",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.th.toonhunter.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.outcatsscans",
+      "displayName": "Outcats Scans",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.outcatsscans.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.tr.strayfansub",
+      "displayName": "Stray Fansub",
+      "connectorEngine": "manga_themesia",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.tr.strayfansub.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "keiyoushi.vi.truyentranhdammy",
+      "displayName": "Truyen tranh dam my",
+      "connectorEngine": "madara",
+      "definitionPath": "extensions/source-master/definitions/keiyoushi.vi.truyentranhdammy.json",
+      "packId": "yomira-nsfw",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.novelbuddy",
+      "displayName": "NovelBuddy",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.novelbuddy.json",
+      "packId": "yomira-novels",
+      "status": "verified"
+    },
+    {
+      "sourceId": "yomira.en.novelfull",
+      "displayName": "NovelFull",
+      "connectorEngine": "selector",
+      "definitionPath": "extensions/source-master/definitions/yomira.en.novelfull.json",
+      "packId": "yomira-novels",
+      "status": "verified"
     }
   ],
   "needsConnectorOrSelectorValidation": [
@@ -663,10 +1129,27 @@
       "displayName": "Comix",
       "status": "blocked",
       "reason": "Higher-ranked EverythingMoe candidate requires image descrambling in a compiled connector."
+    },
+    {
+      "sourceKey": "keiyoushi.en.yaoiscan",
+      "recommendedSourceId": "keiyoushi.en.yaoiscan",
+      "displayName": "YaoiScan",
+      "currentHandConfig": "extensions/source-master/definitions/keiyoushi.en.yaoiscan.json",
+      "status": "blocked",
+      "reason": "Requires a current native reader check before inclusion."
+    },
+    {
+      "sourceKey": "keiyoushi.fr.yaoiscan",
+      "recommendedSourceId": "keiyoushi.fr.yaoiscan",
+      "displayName": "YaoiScan",
+      "currentHandConfig": "extensions/source-master/definitions/keiyoushi.fr.yaoiscan.json",
+      "status": "blocked",
+      "reason": "Requires a current native reader check before inclusion."
     }
   ],
   "recommendedNextIteration": [
-    "Device-validate Mangakakalot, Manganato, MangaKatana, Hiperdex, Hentai20, and Weeb Central search/detail/chapter/page routes after importing the curated source-master preview pack.",
-    "Review MangaFire separately because its maintained Keiyoushi implementation is broken after the site redesign and needs current upstream reader-protocol investigation."
-  ]
+    "Recheck held sources and require both live reader and contract evidence before restoring them."
+  ],
+  "priorityIndex": "source-master/everythingmoe-2026-12-26.json",
+  "readerHolds": "source-master/reader-holds.json"
 }

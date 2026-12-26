@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "keiyoushi.en.manhuanext",
+  "sourceId": "keiyoushi.en.manhuanext",
+  "name": "Manhuanext",
+  "displayName": "Manhuanext",
+  "version": "1.0.1",
+  "connectorEngine": "madara",
+  "sourceType": "madara",
+  "base_url": "https://manhuanext.com",
+  "baseUrl": "https://manhuanext.com",
+  "language": "en",
+  "region": "en",
+  "nsfw": false,
+  "adultContent": false,
+  "tags": [
+    "Curated",
+    "Manhua"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "extends": "madara",
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/en/manhuanext",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "manhuanext",
+    "originalVersion": "1",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manga/page/{page}/?m_orderby=views",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/manga/page/{page}/?m_orderby=latest",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    }
+  }
+}

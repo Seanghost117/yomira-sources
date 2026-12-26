@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "keiyoushi.id.dojingnet",
+  "sourceId": "keiyoushi.id.dojingnet",
+  "name": "Dojing.net",
+  "displayName": "Dojing.net",
+  "version": "1.0.0",
+  "connectorEngine": "manga_themesia",
+  "sourceType": "manga_themesia",
+  "extends": "manga_themesia",
+  "baseUrl": "https://dojing.net",
+  "base_url": "https://dojing.net",
+  "language": "id",
+  "region": "id",
+  "nsfw": true,
+  "adultContent": true,
+  "tags": [
+    "Curated",
+    "Manga",
+    "NSFW",
+    "Adult"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": false,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/id/dojingnet",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "id",
+    "originalSourceName": "dojingnet",
+    "originalVersion": "1",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manga/?order=popular",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".listupd .bsx, .listo .bsx, .utao .uta .imgu, .listupd .bs:not(:has(.bsx)), .listupd .series, .listupd .bixbox .bs",
+      "title": "a@title || .tt@text || h3 a@text || img@alt",
+      "cover": "img@data-src || img@data-lazy-src || img@src",
+      "link": "a@href"
+    }
+  }
+}

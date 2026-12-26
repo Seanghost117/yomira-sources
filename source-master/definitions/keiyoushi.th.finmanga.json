@@ -1,0 +1,68 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://www.fin-manga.com",
+  "base_url": "https://www.fin-manga.com",
+  "connectorEngine": "manga_themesia",
+  "description": "Draft MangaThemesia source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Fin Manga",
+  "extends": "manga_themesia",
+  "flags": {
+    "isMadara": false
+  },
+  "id": "keiyoushi.th.finmanga",
+  "language": "th",
+  "name": "Fin Manga",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".FinManga",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "th",
+    "originalSourceName": "finmanga",
+    "originalSourcePath": "src/th/finmanga",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "th",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.th.finmanga",
+  "sourceType": "manga_themesia",
+  "tags": [
+    "Curated",
+    "Manga",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://manhwaclub.net",
+  "base_url": "https://manhwaclub.net",
+  "connectorEngine": "madara",
+  "connectorProfile": {
+    "connectorEngine": "madara",
+    "domains": {
+      "canonicalDomain": "manhwaclub.net"
+    },
+    "profileVersion": "0.1",
+    "supportedFields": [
+      "domains"
+    ]
+  },
+  "description": "Draft Madara source definition with connector profile converted from Keiyoushi metadata. Review before use.",
+  "displayName": "ManhwaClub.net",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.all.manhwaclubnet",
+  "language": "all",
+  "name": "ManhwaClub.net",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".ManhwaClubNetFactory",
+    "originalFamily": "Madara",
+    "originalLanguage": "all",
+    "originalSourceName": "manhwaclubnet",
+    "originalSourcePath": "src/all/manhwaclubnet",
+    "originalVersion": "0",
+    "profileOverride": true
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "all",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.all.manhwaclubnet",
+  "sourceType": "madara",
+  "tags": [
+    "Curated",
+    "Manga",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}

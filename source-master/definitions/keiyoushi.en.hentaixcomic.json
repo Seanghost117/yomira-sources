@@ -1,0 +1,43 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://hentaixcomic.com",
+  "base_url": "https://hentaixcomic.com",
+  "connectorEngine": "madara",
+  "description": "Draft Madara source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "HentaiXComic",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.en.hentaixcomic",
+  "language": "en",
+  "name": "HentaiXComic",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "direct_multisrc_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".HentaiXComic",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "hentaixcomic",
+    "originalSourcePath": "src/en/hentaixcomic",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "en",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi",
+  "sourceId": "keiyoushi.en.hentaixcomic",
+  "sourceType": "madara",
+  "tags": [
+    "Keiyoushi",
+    "Madara",
+    "Converted"
+  ],
+  "version": "1.0.0"
+}

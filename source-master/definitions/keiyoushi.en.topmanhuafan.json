@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "keiyoushi.en.topmanhuafan",
+  "sourceId": "keiyoushi.en.topmanhuafan",
+  "name": "TopManhua.fan",
+  "displayName": "TopManhua.fan",
+  "version": "1.0.1",
+  "connectorEngine": "madara",
+  "sourceType": "madara",
+  "base_url": "https://www.topmanhua.fan",
+  "baseUrl": "https://www.topmanhua.fan",
+  "language": "en",
+  "region": "en",
+  "nsfw": true,
+  "adultContent": true,
+  "tags": [
+    "Curated",
+    "Manhua"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "extends": "madara",
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "popular",
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/en/topmanhuafan",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "topmanhuafan",
+    "originalVersion": "1",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}&post_type=wp-manga&page={page}",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manhua/page/{page}/?m_orderby=views",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/manhua/page/{page}/?m_orderby=latest",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manhua/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manhua/{id}/",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "chapter_list": {
+      "container": "div.wp-manga-chapter, li.wp-manga-chapter",
+      "title": "a@text",
+      "link": "a@href"
+    }
+  }
+}

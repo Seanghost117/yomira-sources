@@ -1,0 +1,76 @@
+{
+  "adultContent": true,
+  "appStoreSafe": true,
+  "baseUrl": "https://ecchi-doujin.com",
+  "base_url": "https://ecchi-doujin.com",
+  "connectorEngine": "manga_themesia",
+  "description": "Draft MangaThemesia source definition converted from Keiyoushi metadata. Review before use.",
+  "displayName": "Ecchi-Doujin",
+  "extends": "manga_themesia",
+  "flags": {
+    "isMadara": false
+  },
+  "id": "keiyoushi.th.ecchidoujin",
+  "language": "th",
+  "name": "Ecchi-Doujin",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "direct_multisrc_candidate",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".EcchiDoujin",
+    "originalFamily": "MangaThemesia",
+    "originalLanguage": "th",
+    "originalSourceName": "ecchidoujin",
+    "originalSourcePath": "src/th/ecchidoujin",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "th",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "converted_keiyoushi",
+  "sourceId": "keiyoushi.th.ecchidoujin",
+  "sourceType": "manga_themesia",
+  "tags": [
+    "Keiyoushi",
+    "MangaThemesia",
+    "Converted",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/{id}/",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/doujin/?order=popular",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".listupd .bsx, .listo .bsx, .utao .uta .imgu, .listupd .bs:not(:has(.bsx)), .listupd .series, .listupd .bixbox .bs",
+      "title": "a@title || .tt@text || h3 a@text || img@alt",
+      "cover": "img@data-src || img@data-lazy-src || img@src",
+      "link": "a@href"
+    }
+  }
+}

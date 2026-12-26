@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "id": "keiyoushi.tr.tonizutoon",
+  "sourceId": "keiyoushi.tr.tonizutoon",
+  "name": "TonizuToon",
+  "displayName": "TonizuToon",
+  "version": "1.0.0",
+  "connectorEngine": "madara",
+  "sourceType": "madara",
+  "extends": "madara",
+  "baseUrl": "https://tonizu.top",
+  "base_url": "https://tonizu.top",
+  "language": "tr",
+  "region": "tr",
+  "nsfw": true,
+  "adultContent": true,
+  "tags": [
+    "Curated",
+    "Manga"
+  ],
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "rate_limit_ms": 1200,
+  "rateLimit": {
+    "minDelayMs": 1200,
+    "requestsPerMinute": 50
+  },
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": false,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest"
+    ]
+  },
+  "provenance": {
+    "ecosystem": "keiyoushi",
+    "originalSourcePath": "src/tr/tonizutoon",
+    "originalFamily": "Madara",
+    "originalLanguage": "tr",
+    "originalSourceName": "tonizutoon",
+    "originalVersion": "3",
+    "analyzerBucket": "curated_profile_overlay"
+  },
+  "endpoints": {
+    "search": {
+      "url": "{base}/?s={query}&post_type=wp-manga",
+      "method": "GET"
+    },
+    "latest": {
+      "url": "{base}/",
+      "method": "GET"
+    },
+    "details": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "chapters": {
+      "url": "{base}/manga/{id}/",
+      "method": "GET"
+    },
+    "popular": {
+      "url": "{base}/manga/?m_orderby=views",
+      "method": "GET"
+    }
+  },
+  "selectors": {
+    "manga_list": {
+      "container": ".page-item-detail, .c-tabs-item__content, .c-blog_item, .manga-item, .manga-card, .ember-card, .manga-list-item",
+      "title": ".post-title a@text || h3 a@text || h4 a@text || a[title]@title || img@alt",
+      "link": ".post-title a@href || h3 a@href || h4 a@href || .item-thumb a@href || a@href",
+      "cover": "img@data-src || img@data-lazy-src || img@src"
+    },
+    "chapter_list": {
+      "container": "li.wp-manga-chapter, div.wp-manga-chapter, .chapter-list .chapter-item",
+      "title": "a@text",
+      "link": "a@href"
+    },
+    "page_list": {
+      "container": ".reading-content, #readerarea, .chapter-content, .reader-area",
+      "image": "img@data-src || img@data-lazy-src || img@data-cfsrc || img@data-original || img@src"
+    }
+  }
+}

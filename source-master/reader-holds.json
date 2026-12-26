@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.0",
+  "reviewedAt": "2026-12-26T09:22:25Z",
+  "sources": [
+    {
+      "sourceId": "kagane",
+      "packId": "yomira-curated",
+      "displayName": "Kagane",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.all.ninemanga",
+      "packId": "yomira-curated",
+      "displayName": "NineManga",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.boratscans",
+      "packId": "yomira-curated",
+      "displayName": "Borat Scans",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.boratscans.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.gakamangas",
+      "packId": "yomira-curated",
+      "displayName": "GakaMangas",
+      "lastStep": "pages",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.gakamangas.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.galaxydegenscans",
+      "packId": "yomira-curated",
+      "displayName": "GalaxyDegenScans",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.harimanga",
+      "packId": "yomira-curated",
+      "displayName": "HariManga",
+      "lastStep": "listing",
+      "diagnostic": "HTTP_522",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.hiperdex",
+      "packId": "yomira-curated",
+      "displayName": "Hiperdex",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.kunmanga",
+      "packId": "yomira-curated",
+      "displayName": "Kun Manga",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.lhtranslation",
+      "packId": "yomira-curated",
+      "displayName": "LHTranslation",
+      "lastStep": "pages",
+      "diagnostic": "empty page list",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.likemangain",
+      "packId": "yomira-curated",
+      "displayName": "LikeManga",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.madaradex",
+      "packId": "yomira-curated",
+      "displayName": "MadaraDex",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangaball",
+      "packId": "yomira-curated",
+      "displayName": "MangaBall",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangabuddy",
+      "packId": "yomira-curated",
+      "displayName": "MangaK",
+      "lastStep": "image",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangacloud",
+      "packId": "yomira-curated",
+      "displayName": "MangaCloud",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangagg",
+      "packId": "yomira-curated",
+      "displayName": "MangaGG",
+      "lastStep": "search",
+      "diagnostic": "expected title missing",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangakakalot",
+      "packId": "yomira-curated",
+      "displayName": "Mangakakalot",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manganelo",
+      "packId": "yomira-curated",
+      "displayName": "Manganato",
+      "lastStep": "search",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhuahot",
+      "packId": "yomira-curated",
+      "displayName": "ManhuaHot",
+      "lastStep": "pages",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.manhuahot.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwatoon",
+      "packId": "yomira-curated",
+      "displayName": "Manhwa Toon",
+      "lastStep": "search",
+      "diagnostic": "empty search result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwatop",
+      "packId": "yomira-curated",
+      "displayName": "Manhwatop",
+      "lastStep": "image",
+      "diagnostic": "HTTP_521",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.readallcomicscom",
+      "packId": "yomira-curated",
+      "displayName": "ReadAllComics",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.readcomiconline",
+      "packId": "yomira-curated",
+      "displayName": "ReadComicOnline",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.s2manga",
+      "packId": "yomira-curated",
+      "displayName": "S2Read",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.topmanhuafan",
+      "packId": "yomira-curated",
+      "displayName": "TopManhua.fan",
+      "lastStep": "image",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.topmanhuafan.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.xcomic",
+      "packId": "yomira-curated",
+      "displayName": "XComic",
+      "lastStep": "chapters",
+      "diagnostic": "timeout",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.allmanga",
+      "packId": "yomira-curated",
+      "displayName": "AllManga",
+      "lastStep": "pages",
+      "diagnostic": "HTTP_522",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.baetoon",
+      "packId": "yomira-curated",
+      "displayName": "BaeToon",
+      "lastStep": "image",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/yomira.en.baetoon.json"
+    },
+    {
+      "sourceId": "yomira.en.chikari",
+      "packId": "yomira-curated",
+      "displayName": "Chikari",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.mkissa",
+      "packId": "yomira-curated",
+      "displayName": "MKissa",
+      "lastStep": "pages",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.onisaga",
+      "packId": "yomira-curated",
+      "displayName": "OniSaga",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.scansgg",
+      "packId": "yomira-curated",
+      "displayName": "Scans.gg",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.swarm",
+      "packId": "yomira-curated",
+      "displayName": "Swarm",
+      "lastStep": "pages",
+      "diagnostic": "SOURCE_INVALID_PAYLOAD",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.allporncomic",
+      "packId": "yomira-nsfw",
+      "displayName": "AllPornComic",
+      "lastStep": "search",
+      "diagnostic": "empty search result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.beehentai",
+      "packId": "yomira-nsfw",
+      "displayName": "BeeHentai",
+      "lastStep": "listing",
+      "diagnostic": "timeout",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.cucumbermanga",
+      "packId": "yomira-nsfw",
+      "displayName": "Cucumber Manga",
+      "lastStep": "pages",
+      "diagnostic": "empty page list",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.cucumbermanga.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.ero18x",
+      "packId": "yomira-nsfw",
+      "displayName": "Ero18x",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentai4free",
+      "packId": "yomira-nsfw",
+      "displayName": "Hentai4Free",
+      "lastStep": "search",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaidex",
+      "packId": "yomira-nsfw",
+      "displayName": "HentaiDex",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaisco",
+      "packId": "yomira-nsfw",
+      "displayName": "HentaiSco",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.hentaixyuri",
+      "packId": "yomira-nsfw",
+      "displayName": "HentaiXYuri",
+      "lastStep": "search",
+      "diagnostic": "empty search result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mahouirexnohentaikarte",
+      "packId": "yomira-nsfw",
+      "displayName": "Mahouirexnohentaikarte",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.mangahentai",
+      "packId": "yomira-nsfw",
+      "displayName": "Manga Hentai",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwa68",
+      "packId": "yomira-nsfw",
+      "displayName": "Manhwa68",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.manhwa68.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwacomics",
+      "packId": "yomira-nsfw",
+      "displayName": "Manhwa Comics",
+      "lastStep": "image",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.manhwacomics.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.manhwax",
+      "packId": "yomira-nsfw",
+      "displayName": "Manhwax",
+      "lastStep": "image",
+      "diagnostic": "HTTP_404",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.manhwax.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.toongod",
+      "packId": "yomira-nsfw",
+      "displayName": "ToonGod",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.toongod.json"
+    },
+    {
+      "sourceId": "keiyoushi.en.webtoonxyz",
+      "packId": "yomira-nsfw",
+      "displayName": "WebtoonXYZ",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/keiyoushi.en.webtoonxyz.json"
+    },
+    {
+      "sourceId": "keiyoushi.es.doujinclub",
+      "packId": "yomira-nsfw",
+      "displayName": "Doujinclub",
+      "lastStep": "listing",
+      "diagnostic": "HTTP_404",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.fr.hentaiorigines",
+      "packId": "yomira-nsfw",
+      "displayName": "Hentai Origines",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.fr.hentaiscantrad",
+      "packId": "yomira-nsfw",
+      "displayName": "Hentai-Scantrad",
+      "lastStep": "pages",
+      "diagnostic": "empty page list",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.fr.hentaizone",
+      "packId": "yomira-nsfw",
+      "displayName": "HentaiZone",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.fr.histoiredhentai",
+      "packId": "yomira-nsfw",
+      "displayName": "HistoireDHentai",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.fr.scanhentaimenu",
+      "packId": "yomira-nsfw",
+      "displayName": "X-Manga",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.id.doujinku",
+      "packId": "yomira-nsfw",
+      "displayName": "Doujinku",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "keiyoushi.vi.hentaivnplus",
+      "packId": "yomira-nsfw",
+      "displayName": "HentaiVN.plus",
+      "lastStep": "listing",
+      "diagnostic": "HTTP_530",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-nsfw/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.lightnovelworld",
+      "packId": "yomira-novels",
+      "displayName": "LightNovelWorld",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.lncrawler",
+      "packId": "yomira-novels",
+      "displayName": "LNCrawler",
+      "lastStep": "listing",
+      "diagnostic": "empty listing result",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.novelarchive",
+      "packId": "yomira-novels",
+      "displayName": "NovelArchive",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.novelbin",
+      "packId": "yomira-novels",
+      "displayName": "NovelBin",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.novelcool",
+      "packId": "yomira-novels",
+      "displayName": "NovelCool",
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_NETWORK_UNAVAILABLE",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.novelfire",
+      "packId": "yomira-novels",
+      "displayName": "NovelFire",
+      "lastStep": "listing",
+      "diagnostic": "HTTP_522",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "sourceId": "yomira.en.novelsonline",
+      "packId": "yomira-novels",
+      "displayName": "NovelsOnline",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": true,
+      "previousManifest": "releases/2026.07.13.1/yomira-novels/source-pack.json"
+    },
+    {
+      "packId": "yomira-curated",
+      "displayName": "Niji Translations",
+      "sourceId": "keiyoushi.ar.nijitranslations",
+      "retainIfSaved": false,
+      "lastStep": "listing",
+      "diagnostic": "timeout",
+      "definitionPath": "source-master/definitions/keiyoushi.ar.nijitranslations.json"
+    },
+    {
+      "packId": "yomira-curated",
+      "displayName": "Anikiga",
+      "sourceId": "keiyoushi.tr.anikiga",
+      "retainIfSaved": false,
+      "lastStep": "listing",
+      "diagnostic": "SOURCE_INVALID_PAYLOAD",
+      "definitionPath": "source-master/definitions/keiyoushi.tr.anikiga.json"
+    },
+    {
+      "packId": "yomira-nsfw",
+      "displayName": "Fin Manga",
+      "sourceId": "keiyoushi.th.finmanga",
+      "retainIfSaved": false,
+      "lastStep": "search",
+      "diagnostic": "empty search result",
+      "definitionPath": "source-master/definitions/keiyoushi.th.finmanga.json"
+    }
+  ]
+}

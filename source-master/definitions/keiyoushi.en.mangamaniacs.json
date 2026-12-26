@@ -1,0 +1,68 @@
+{
+  "adultContent": true,
+  "baseUrl": "https://mangamaniacs.org",
+  "base_url": "https://mangamaniacs.org",
+  "connectorEngine": "madara",
+  "description": "English-language comic reader. Adult content requires opt-in.",
+  "displayName": "MangaManiacs",
+  "extends": "madara",
+  "flags": {
+    "isMadara": true
+  },
+  "id": "keiyoushi.en.mangamaniacs",
+  "language": "en",
+  "name": "MangaManiacs",
+  "nsfw": true,
+  "provenance": {
+    "analyzerBucket": "curated_profile_overlay",
+    "baseUrlSource": "build_gradle",
+    "ecosystem": "keiyoushi",
+    "originalExtClass": ".MangaManiacs",
+    "originalFamily": "Madara",
+    "originalLanguage": "en",
+    "originalSourceName": "mangamaniacs",
+    "originalSourcePath": "src/en/mangamaniacs",
+    "originalVersion": "0"
+  },
+  "rateLimit": {
+    "minDelayMs": 1000,
+    "requestsPerMinute": 60
+  },
+  "rate_limit_ms": 1000,
+  "region": "en",
+  "schemaVersion": "1.0",
+  "sourceDefinitionKind": "curated_source_config",
+  "sourceId": "keiyoushi.en.mangamaniacs",
+  "sourceType": "madara",
+  "tags": [
+    "Curated",
+    "Manhwa",
+    "NSFW",
+    "Adult"
+  ],
+  "version": "1.0.1",
+  "appStoreSafe": true,
+  "requiresExternalBridge": false,
+  "containsExecutableCode": false,
+  "downloadPolicy": {
+    "transport": "automatic",
+    "maximumConcurrentPages": 1,
+    "maximumAttempts": 3
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "details": true,
+    "chapters": true,
+    "pages": true,
+    "filters": false,
+    "pagination": true,
+    "imagePages": true,
+    "textPages": false,
+    "browserVerification": false,
+    "listings": [
+      "latest",
+      "popular"
+    ]
+  }
+}
