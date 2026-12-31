@@ -3,15 +3,15 @@
   "packId": "yomira-curated-recovery",
   "displayName": "Curated Recovery",
   "description": "Includes Chikari, MangaBuddy (MangaK), ManhwaTop and S2Read. Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
-  "version": "2026.12.31.2",
+  "version": "2026.12.31.4",
   "releaseChannel": "stable",
   "contractTier": "repository_only",
   "contractStatus": "passed",
-  "publishedAt": "2026-12-31T09:32:00Z",
+  "publishedAt": "2026-12-31T10:10:42Z",
   "releaseNotes": [
-    "19 require Browser Verification. 11 are for migration only.",
-    "4 passed one retest and need further checks.",
-    "Keep existing packs installed. Check your reading position before changing sources."
+    "ManhwaTop is available again. Some chapters on its ftp-s1 image server are unavailable.",
+    "19 require Browser Verification. 10 are for migration only, including S2Read. 4 are being retested.",
+    "Keep your existing packs installed and update Curated Recovery in place."
   ],
   "sourceCount": 34,
   "recoveryFor": "yomira-curated",
@@ -2394,20 +2394,20 @@
       "baseUrl": "https://manhwatop.com",
       "base_url": "https://manhwatop.com",
       "connectorEngine": "madara",
-      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "description": "Reading is enabled. Some chapters on the ftp-s1 image server may fail to load. Keep your saved position if a chapter is unavailable.",
       "downloadPolicy": {
         "transport": "automatic",
         "maximumConcurrentPages": 1,
         "maximumAttempts": 4
       },
-      "displayName": "ManhwaTop · Migration only",
+      "displayName": "ManhwaTop · Limited availability",
       "extends": "madara",
       "flags": {
         "isMadara": true
       },
       "id": "keiyoushi.en.manhwatop",
       "language": "en",
-      "name": "ManhwaTop · Migration only",
+      "name": "ManhwaTop · Limited availability",
       "nsfw": true,
       "provenance": {
         "analyzerBucket": "direct_multisrc_candidate",
@@ -2435,7 +2435,7 @@
         "Madara",
         "Converted"
       ],
-      "version": "1.0.3",
+      "version": "1.0.4",
       "capabilities": {
         "search": true,
         "browse": true,
@@ -2466,11 +2466,13 @@
           "url": "{base}/manga/page/{page}/?m_orderby=latest"
         }
       },
-      "recoveryStatus": "migration_only",
+      "recoveryStatus": "partial",
       "recoveryCheck": {
         "stage": "image",
-        "result": "HTTP_521",
-        "date": "2026-12-31"
+        "result": "PARTIAL",
+        "date": "2026-12-31",
+        "unavailableHost": "ftp-s1.manhwatop.com",
+        "diagnostic": "HTTP_521"
       }
     },
     {

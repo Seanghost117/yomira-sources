@@ -551,7 +551,7 @@
         "conflict": null,
         "connector_engine": "madara",
         "contains_executable_code": false,
-        "display_name": "ManhwaTop · Migration only",
+        "display_name": "ManhwaTop · Limited availability",
         "errors": [],
         "installable": true,
         "language": "en",
@@ -565,7 +565,7 @@
         "source_definition_kind": "converted_keiyoushi",
         "source_id": "keiyoushi.en.manhwatop",
         "state": "valid",
-        "version": "1.0.3",
+        "version": "1.0.4",
         "warnings": []
       },
       {
@@ -850,7 +850,7 @@
     },
     "diagnostics": [],
     "errors": [],
-    "import_trace_id": "spimp_20261231093335_1",
+    "import_trace_id": "spimp_20261231101042_1",
     "installable_count": 34,
     "language_counts": {
       "all": 1,

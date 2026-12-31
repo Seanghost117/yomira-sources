@@ -64,15 +64,37 @@ class ActiveCatalogTests(unittest.TestCase):
                 for key in ['id','sourceId','baseUrl','base_url','nsfw','adultContent','endpoints','connectorEngine','headers']:
                     self.assertEqual(before.get(key), d.get(key), (sid, key))
                 status = d['recoveryStatus']
-                warning = {'browser_verification':'Browser Verification','migration_only':'Migration only','retest':'Retesting'}[status]
+                warning = {
+                    'browser_verification': 'Browser Verification',
+                    'migration_only': 'Migration only',
+                    'retest': 'Retesting',
+                    'partial': 'Limited availability',
+                }[status]
                 self.assertEqual(d['name'], d['displayName'])
                 self.assertTrue(d['name'].endswith(warning))
                 if status == 'browser_verification':
                     self.assertIs(d['browserVerificationRequired'], True)
                     self.assertEqual(d['recoveryCheck']['result'], 'BROWSER_VERIFICATION_REQUIRED')
+                if status == 'partial':
+                    self.assertEqual(d['recoveryCheck']['result'], 'PARTIAL')
+                    self.assertTrue(d['recoveryCheck']['diagnostic'].strip())
+                    self.assertTrue(d['recoveryCheck']['unavailableHost'].endswith('.' + urlsplit(d['baseUrl']).hostname))
                 if status == 'retest':
                     self.assertEqual(d['recoveryCheck']['result'], 'ok')
         self.assertSetEqual(recovered, set(holds))
+
+    def test_manhwatop_recovers_in_place_with_original_library_identity(self):
+        def profiles(path):
+            return {d['sourceId']: d for d in read(path)['definitions']}
+        old = profiles('releases/2026.12.31.2/yomira-curated-recovery/source-pack.json')
+        current = profiles('packs/yomira-curated-recovery/source-pack.json')
+        sid = 'keiyoushi.en.manhwatop'
+        self.assertEqual(old[sid]['recoveryStatus'], 'migration_only')
+        self.assertEqual(current[sid]['recoveryStatus'], 'partial')
+        self.assertEqual(current[sid]['recoveryCheck']['diagnostic'], 'HTTP_521')
+        self.assertGreater(tuple(map(int, current[sid]['version'].split('.'))),
+                           tuple(map(int, old[sid]['version'].split('.'))))
+        self.assertEqual(current['keiyoushi.en.s2manga']['recoveryStatus'], 'migration_only')
 
     def test_chikari_novel_has_a_separate_text_catalog(self):
         novel = next(d for d in read('packs/yomira-novels-recovery/source-pack.json')['definitions']

@@ -28,6 +28,7 @@ let Yomira match local library records without moving titles or changing progres
 - Browser Verification may require a manual check on each device.
 - Migration only marks an unavailable or unreliable reader. Use saved library
   data to select a replacement and review the chapter mapping.
+- Limited availability means verified chapters can be read, but some pages may be unavailable.
 - Retesting marks a reader that passed one follow-up check.
 
 A repository refresh does not synchronize databases or restore deleted data.

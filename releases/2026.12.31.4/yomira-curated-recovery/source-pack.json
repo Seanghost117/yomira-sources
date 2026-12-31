@@ -1,0 +1,4306 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "yomira-curated-recovery",
+  "displayName": "Curated Recovery",
+  "description": "Includes Chikari, MangaBuddy (MangaK), ManhwaTop and S2Read. Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
+  "version": "2026.12.31.4",
+  "releaseChannel": "stable",
+  "contractTier": "repository_only",
+  "contractStatus": "passed",
+  "publishedAt": "2026-12-31T10:10:42Z",
+  "releaseNotes": [
+    "ManhwaTop is available again. Some chapters on its ftp-s1 image server are unavailable.",
+    "19 require Browser Verification. 10 are for migration only, including S2Read. 4 are being retested.",
+    "Keep your existing packs installed and update Curated Recovery in place."
+  ],
+  "sourceCount": 34,
+  "recoveryFor": "yomira-curated",
+  "packKind": "source_pack",
+  "languageScope": [
+    "all",
+    "ar",
+    "en",
+    "tr"
+  ],
+  "generatedFrom": [
+    "source-master/reader-holds.json",
+    "source-master/definitions"
+  ],
+  "definitions": [
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.allmanga",
+      "sourceId": "yomira.en.allmanga",
+      "name": "AllManga · Browser Verification",
+      "displayName": "AllManga · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "allanime_graphql",
+      "base_url": "https://allmanga.to",
+      "baseUrl": "https://allmanga.to",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "GraphQL",
+        "Manga",
+        "Manhwa",
+        "Manhua"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://allmanga.to/manga",
+      "sessionScopeDomain": "allmanga.to",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "requires_js": true,
+        "uses_cloudflare": false,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://allmanga.to",
+            "Referer": "https://allmanga.to/"
+          },
+          "body": "{\"variables\":{\"search\":{\"query\":{query_json},\"sortBy\":null,\"genres\":null,\"excludeGenres\":null,\"isManga\":true,\"allowAdult\":false,\"allowUnknown\":false},\"size\":24,\"page\":{page},\"translationType\":\"sub\",\"countryOrigin\":\"ALL\"},\"query\":\"query ($search: SearchInput, $size: Int, $page: Int, $translationType: VaildTranslationTypeMangaEnumType, $countryOrigin: VaildCountryOriginEnumType) { mangas(search: $search, limit: $size, page: $page, translationType: $translationType, countryOrigin: $countryOrigin) { edges { _id name thumbnail englishName } } }\"}"
+        },
+        "popular": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://allmanga.to",
+            "Referer": "https://allmanga.to/"
+          },
+          "body": "{\"variables\":{\"type\":\"manga\",\"size\":24,\"dateRange\":0,\"page\":{page},\"allowAdult\":false,\"allowUnknown\":false},\"query\":\"query ($type: VaildPopularTypeEnumType!, $size: Int!, $page: Int, $dateRange: Int, $allowAdult: Boolean, $allowUnknown: Boolean) { queryPopular(type: $type, size: $size, dateRange: $dateRange, page: $page, allowAdult: $allowAdult, allowUnknown: $allowUnknown) { recommendations { anyCard { _id name thumbnail englishName } } } }\"}"
+        },
+        "latest": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://allmanga.to",
+            "Referer": "https://allmanga.to/"
+          },
+          "body": "{\"variables\":{\"search\":{\"query\":null,\"sortBy\":null,\"genres\":null,\"excludeGenres\":null,\"isManga\":true,\"allowAdult\":false,\"allowUnknown\":false},\"size\":24,\"page\":{page},\"translationType\":\"sub\",\"countryOrigin\":\"ALL\"},\"query\":\"query ($search: SearchInput, $size: Int, $page: Int, $translationType: VaildTranslationTypeMangaEnumType, $countryOrigin: VaildCountryOriginEnumType) { mangas(search: $search, limit: $size, page: $page, translationType: $translationType, countryOrigin: $countryOrigin) { edges { _id name thumbnail englishName } } }\"}"
+        },
+        "details": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://allmanga.to",
+            "Referer": "https://allmanga.to/"
+          },
+          "body": "{\"variables\":{\"id\":\"{id}\"},\"query\":\"query ($id: String!) { manga(_id: $id) { _id name thumbnail description authors genres tags status altNames englishName nativeName chapterCount availableChapters availableChaptersDetail averageScore rating countryOfOrigin type } }\"}"
+        },
+        "chapters": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://allmanga.to",
+            "Referer": "https://allmanga.to/"
+          },
+          "body": "{\"variables\":{\"id\":\"{id}\",\"showId\":\"{show_id}\"},\"query\":\"query ($id: String!, $showId: String!) { manga(_id: $id) { _id name availableChaptersDetail } episodeInfos(showId: $showId, episodeNumStart: 0, episodeNumEnd: 9999) { episodeIdNum notes uploadDates } }\"}"
+        },
+        "pages": {
+          "url": "{base}/manga/{manga_id}/{manga_slug}/chapter-{chapter_string}-{translation_type}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ],
+        "listingLabels": {
+          "popular": "Popular AllManga Titles",
+          "latest": "Latest AllManga Updates"
+        },
+        "listingStyles": {
+          "popular": "carousel",
+          "latest": "list"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "en",
+        "originalSourceName": "AllManga",
+        "analyzerBucket": "curated_graphql_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "pages",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "adultContent": false,
+      "baseUrl": "https://anikiga.com",
+      "base_url": "https://anikiga.com",
+      "connectorEngine": "madara",
+      "description": "One recent check passed. Reliability is still being tested.",
+      "displayName": "Anikiga · Retesting",
+      "extends": "madara",
+      "flags": {
+        "isMadara": true
+      },
+      "id": "keiyoushi.tr.anikiga",
+      "language": "tr",
+      "name": "Anikiga · Retesting",
+      "nsfw": false,
+      "provenance": {
+        "analyzerBucket": "curated_profile_overlay",
+        "baseUrlSource": "build_gradle",
+        "ecosystem": "keiyoushi",
+        "originalExtClass": ".Anikiga",
+        "originalFamily": "Madara",
+        "originalLanguage": "tr",
+        "originalSourceName": "anikiga",
+        "originalSourcePath": "src/tr/anikiga",
+        "originalVersion": "0"
+      },
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "rate_limit_ms": 1000,
+      "region": "tr",
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "sourceId": "keiyoushi.tr.anikiga",
+      "sourceType": "madara",
+      "tags": [
+        "Curated",
+        "Manga"
+      ],
+      "version": "1.0.2",
+      "appStoreSafe": true,
+      "requiresExternalBridge": false,
+      "containsExecutableCode": false,
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "recoveryStatus": "retest",
+      "recoveryCheck": {
+        "stage": "read",
+        "result": "ok",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.baetoon",
+      "sourceId": "yomira.en.baetoon",
+      "name": "BaeToon · Browser Verification",
+      "displayName": "BaeToon · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://baetoon.com",
+      "baseUrl": "https://baetoon.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "tags": [
+        "Curated",
+        "Manhwa",
+        "Webtoon"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/titles/search?limit=24&page={page}&sort=most-view&text={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/api/titles/search?limit=24&page={page}&sort=most-view",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/api/titles/search?limit=24&page={page}&sort=lastest-updates",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/title-detail/{id}?_rsc",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/title-detail/{id}?_rsc",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{base}/chapter-detail/{chapter_url}?_rsc",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "image",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.boratscans",
+      "sourceId": "keiyoushi.en.boratscans",
+      "name": "Borat Scans · Browser Verification",
+      "displayName": "Borat Scans · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://boratscans.com",
+      "baseUrl": "https://boratscans.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "extends": "madara",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/boratscans",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "boratscans",
+        "originalVersion": "0",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga/page/{page}/?m_orderby=views",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga/page/{page}/?m_orderby=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        }
+      },
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.chikari",
+      "sourceId": "yomira.en.chikari",
+      "name": "Chikari · Browser Verification",
+      "displayName": "Chikari · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://chikari.moe",
+      "baseUrl": "https://chikari.moe",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://chikari.moe/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/series?q={query}&limit=24",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/api/series?sort=popular&limit=24",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/api/series?sort=updated&limit=24",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/api/series/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/api/series/{id}/chapters?order=desc&limit=200",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{base}/api/series/{id}/chapters/{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "pagination": {
+        "param": "offset",
+        "start": 0,
+        "step": 24
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "Chikari",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.gakamangas",
+      "sourceId": "keiyoushi.en.gakamangas",
+      "name": "GakaMangas · Browser Verification",
+      "displayName": "GakaMangas · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://gakamangas.com",
+      "baseUrl": "https://gakamangas.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "extends": "madara",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/gakamangas",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "gakamangas",
+        "originalVersion": "0",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga/page/{page}/?m_orderby=views",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga/page/{page}/?m_orderby=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        }
+      },
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "pages",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "adultContent": true,
+      "baseUrl": "https://gdscans.com",
+      "base_url": "https://gdscans.com",
+      "connectorEngine": "madara",
+      "description": "One recent check passed. Reliability is still being tested.",
+      "displayName": "GalaxyDegenScans · Retesting",
+      "extends": "madara",
+      "flags": {
+        "isMadara": true
+      },
+      "id": "keiyoushi.en.galaxydegenscans",
+      "language": "en",
+      "name": "GalaxyDegenScans · Retesting",
+      "nsfw": true,
+      "provenance": {
+        "analyzerBucket": "direct_multisrc_candidate",
+        "baseUrlSource": "build_gradle",
+        "ecosystem": "keiyoushi",
+        "originalExtClass": ".GalaxyDegenScans",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "galaxydegenscans",
+        "originalSourcePath": "src/en/galaxydegenscans",
+        "originalVersion": "4"
+      },
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "rate_limit_ms": 1000,
+      "region": "en",
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "sourceId": "keiyoushi.en.galaxydegenscans",
+      "sourceType": "madara",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Converted"
+      ],
+      "version": "1.0.2",
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "pagination": true,
+        "filters": false,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "pagination": {
+        "param": "paged",
+        "start": 1
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}&post_type=wp-manga&paged={page}",
+          "method": "GET"
+        }
+      },
+      "recoveryStatus": "retest",
+      "recoveryCheck": {
+        "stage": "read",
+        "result": "ok",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "converted_keiyoushi",
+      "id": "keiyoushi.en.harimanga",
+      "sourceId": "keiyoushi.en.harimanga",
+      "name": "HariManga · Migration only",
+      "displayName": "HariManga · Migration only",
+      "version": "1.0.1",
+      "extends": "madara",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://harimanga.me",
+      "baseUrl": "https://harimanga.me",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "isMadara": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/harimanga",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "harimanga",
+        "originalVersion": "4",
+        "originalExtClass": ".Harimanga",
+        "analyzerBucket": "curated_source_master_overlay",
+        "baseUrlSource": "build_gradle"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "timeout",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.hiperdex",
+      "sourceId": "keiyoushi.en.hiperdex",
+      "name": "Hiperdex · Migration only",
+      "displayName": "Hiperdex · Migration only",
+      "version": "1.0.2",
+      "extends": "madara",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://hiperdex.com",
+      "baseUrl": "https://hiperdex.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Curated",
+        "NSFW",
+        "Adult"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://hiperdex.com",
+      "sessionScopeDomain": "hiperdex.com",
+      "flags": {
+        "is_madara": true,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".page-item-detail",
+          "title": "a[title]@title || .post-title a@text",
+          "cover": "img@src || img@data-src",
+          "link": ".post-title a@href || a@href"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/hiperdex",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "hiperdex",
+        "originalExtClass": ".Hiperdex",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "empty listing result",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "kagane",
+      "sourceId": "kagane",
+      "name": "Kagane · Migration only",
+      "displayName": "Kagane · Migration only",
+      "version": "1.1.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://kagane.si",
+      "baseUrl": "https://kagane.si",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://kagane.si/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/v2/search/series?page={page}&size=24",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"source_type\":[\"Official\",\"Unofficial\",\"Mixed\"],\"content_lang\":[\"en\"],\"title\":{query_json}}"
+        },
+        "popular": {
+          "url": "{base}/api/v2/search/series?page={page}&size=24&sort=total_views,desc",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"source_type\":[\"Official\",\"Unofficial\",\"Mixed\"],\"content_lang\":[\"en\"],\"title\":{query_json}}"
+        },
+        "latest": {
+          "url": "{base}/api/v2/search/series?page={page}&size=24&sort=updated_at,desc",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"source_type\":[\"Official\",\"Unofficial\",\"Mixed\"],\"content_lang\":[\"en\"],\"title\":{query_json}}"
+        },
+        "details": {
+          "url": "{base}/api/v2/series/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/api/v2/series/{id}/books/index?fields=List",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 0
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "Kagane",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "downloadPolicy": {
+        "transport": "foregroundCore",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4,
+        "minimumDelayMs": 1100
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "timeout",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "converted_keiyoushi",
+      "id": "keiyoushi.en.kunmanga",
+      "sourceId": "keiyoushi.en.kunmanga",
+      "name": "Kun Manga · Browser Verification",
+      "displayName": "Kun Manga · Browser Verification",
+      "version": "1.0.1",
+      "extends": "madara",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://kunmanga.com",
+      "baseUrl": "https://kunmanga.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://kunmanga.com",
+      "sessionScopeDomain": "kunmanga.com",
+      "flags": {
+        "isMadara": true,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/kunmanga",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "kunmanga",
+        "originalVersion": "1",
+        "originalExtClass": ".KunManga",
+        "analyzerBucket": "direct_multisrc_candidate",
+        "baseUrlSource": "build_gradle"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "adultContent": false,
+      "baseUrl": "https://lhtranslation.net",
+      "base_url": "https://lhtranslation.net",
+      "connectorEngine": "madara",
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "displayName": "LHTranslation · Migration only",
+      "extends": "madara",
+      "flags": {
+        "isMadara": true
+      },
+      "id": "keiyoushi.en.lhtranslation",
+      "language": "en",
+      "name": "LHTranslation · Migration only",
+      "nsfw": false,
+      "provenance": {
+        "analyzerBucket": "direct_multisrc_candidate",
+        "baseUrlSource": "build_gradle",
+        "ecosystem": "keiyoushi",
+        "originalExtClass": ".LHTranslation",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "lhtranslation",
+        "originalSourcePath": "src/en/lhtranslation",
+        "originalVersion": "2"
+      },
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "rate_limit_ms": 1000,
+      "region": "en",
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "sourceId": "keiyoushi.en.lhtranslation",
+      "sourceType": "madara",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Converted"
+      ],
+      "version": "1.0.2",
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "pagination": true,
+        "filters": false,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "pagination": {
+        "param": "paged",
+        "start": 1
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}&post_type=wp-manga&paged={page}",
+          "method": "GET"
+        }
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "pages",
+        "result": "empty page list",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.likemangain",
+      "sourceId": "keiyoushi.en.likemangain",
+      "name": "LikeManga · Migration only",
+      "displayName": "LikeManga · Migration only",
+      "version": "1.1.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://likemanga.ink",
+      "baseUrl": "https://likemanga.ink",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://likemanga.ink/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/?act=search&f[status]=all&f[sortby]=lastest-chap&f[keyword]={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/?act=search&f[status]=all&f[sortby]=top-manga",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/?act=search&f[status]=all&f[sortby]=lastest-chap",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}/",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".video",
+          "title": ".title-manga a@text",
+          "cover": "img@src",
+          "link": ".title-manga a@href"
+        },
+        "manga_details": {
+          "title": "#title-detail-manga@text",
+          "cover": ".detail-info .col-image img@src",
+          "description": "#summary_shortened@text || meta[name=\"description\"]@content",
+          "authors": ".list-info .author a@text || .list-info .author .col-8@text",
+          "genres": ".list-info .kind a@text",
+          "status": ".list-info .status .col-8@text"
+        },
+        "chapter_list": {
+          "container": "#list_chapter_id_detail li.wp-manga-chapter",
+          "title": "a@text",
+          "link": "a@href",
+          "date": ".chapter-release-date@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".reading-detail",
+          "image": ".page-chapter img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "pagination": {
+        "param": "pageNum",
+        "start": 1
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/likemangain",
+        "originalLanguage": "en",
+        "originalSourceName": "likemangain",
+        "originalFamily": "Madara",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "empty listing result",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.madaradex",
+      "sourceId": "keiyoushi.en.madaradex",
+      "name": "MadaraDex · Browser Verification",
+      "displayName": "MadaraDex · Browser Verification",
+      "version": "1.0.1",
+      "extends": "madara",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://madaradex.org",
+      "baseUrl": "https://madaradex.org",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://madaradex.org",
+      "sessionScopeDomain": "madaradex.org",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "isMadara": true,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/madaradex",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "madaradex",
+        "originalVersion": "3",
+        "originalExtClass": ".MadaraDex",
+        "analyzerBucket": "curated_source_master_overlay",
+        "profileOverride": true
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.mangaball",
+      "sourceId": "keiyoushi.en.mangaball",
+      "name": "MangaBall · Browser Verification",
+      "displayName": "MangaBall · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://mangaball.net",
+      "baseUrl": "https://mangaball.net",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Selector",
+        "Manga",
+        "Manhwa",
+        "NSFW"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://mangaball.net",
+      "sessionScopeDomain": "mangaball.net",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1300,
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search-advanced?search_input={query}&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/recently-updated-chapter/?page={page}",
+          "method": "GET"
+        },
+        "recommended": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "popular_this_season": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "top_viewed": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "highlighted": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/title-detail/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/api/v1/chapter/chapter-listing-by-title-id/?title_id={id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".slider-item || .grid-item-new-chapter || .table-item-new-chapter || .slider-items-table-item || .list-with-tags-item || a[href*='/title-detail/']:has(img)",
+          "title": ".slider-item-title@text || .chapter-title@text || h3@text || h6@text || img@alt || @title",
+          "cover": "img.featured-cover@src || img@data-src || img@src",
+          "link": "@href || a@href || .chapter-title@href"
+        },
+        "manga_details": {
+          "title": "#comicDetail h6@text || h1@text || meta[property='og:title']@content",
+          "cover": "img.featured-cover@src || meta[property='og:image']@content",
+          "description": "#descriptionContent p@text || meta[name='description']@content",
+          "authors": "#comicDetail span[data-person-id]@text || a[href*='/author/']@text",
+          "genres": "#comicDetail span[data-tag-id]@text || a[href*='/tag/']@text",
+          "status": "span.badge-status@text || #comicDetail span.badge@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback || .chapter-list a || a[href*='/chapter-detail/']",
+          "title": "a@text || @text",
+          "link": "a@href || @href",
+          "number_regex": "(?i)(?:chapter|ch\\.?)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": "body",
+          "image": "img@data-src || img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "presentation": {
+        "primaryListing": "highlighted",
+        "sections": [
+          "highlighted",
+          "latest",
+          "popular",
+          "recommended",
+          "popular_this_season",
+          "top_viewed"
+        ],
+        "listingLabels": {
+          "highlighted": "MangaBall Highlights",
+          "latest": "Latest MangaBall Updates",
+          "popular": "Popular MangaBall Titles",
+          "recommended": "Recommended MangaBall Titles",
+          "popular_this_season": "Popular This Season",
+          "top_viewed": "Top Viewed MangaBall Titles"
+        },
+        "listingStyles": {
+          "highlighted": "featured",
+          "latest": "list",
+          "popular": "carousel",
+          "recommended": "carousel",
+          "popular_this_season": "carousel",
+          "top_viewed": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "en",
+        "originalSourceName": "MangaBall",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.mangabuddy",
+      "sourceId": "keiyoushi.en.mangabuddy",
+      "name": "MangaBuddy (MangaK) · Browser Verification",
+      "displayName": "MangaBuddy (MangaK) · Browser Verification",
+      "version": "1.3.2",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://mangak.io",
+      "baseUrl": "https://mangak.io",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Selector",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "is_madara": false,
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search?q={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/top/day",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/latest",
+          "method": "GET"
+        },
+        "trending": {
+          "url": "{base}/trending/manga",
+          "method": "GET"
+        },
+        "hot_week": {
+          "url": "{base}/top/week",
+          "method": "GET"
+        },
+        "ranking": {
+          "url": "{base}/ranking",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".book-item || a[href^='/'][aria-label] || a[href^='/']:has(img)",
+          "title": ".title h3 a@title || .title h3 a@text || .thumb a@title || @aria-label || img@alt",
+          "cover": ".thumb img@data-src || .thumb img@src || img@src || img@data-src",
+          "link": ".title h3 a@href || .thumb a@href || @href"
+        },
+        "manga_details": {
+          "title": "h1@text || meta[property='og:title']@content",
+          "cover": "meta[property='og:image']@content",
+          "description": "meta[name='description']@content || meta[property='og:description']@content",
+          "authors": "a[href*='/authors/']@text",
+          "genres": "a[href*='/genres/']@text",
+          "status": ".status-pill@text"
+        },
+        "chapter_list": {
+          "container": ".__yomira-next-data-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "date": "time@datetime",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".__yomira-next-data-fallback",
+          "image": "img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "headers": {
+        "Referer": "https://mangak.io/"
+      },
+      "presentation": {
+        "primaryListing": "hot_week",
+        "sections": [
+          "hot_week",
+          "latest",
+          "trending",
+          "popular",
+          "ranking"
+        ],
+        "listingLabels": {
+          "hot_week": "Hot This Week",
+          "latest": "Recently Updated",
+          "trending": "Trending MangaK Titles",
+          "popular": "Popular MangaK Titles",
+          "ranking": "MangaK Ranking"
+        },
+        "listingSubtitles": {
+          "hot_week": "Weekly highlights from MangaK",
+          "latest": "Fresh chapter updates from MangaK",
+          "trending": "Titles gaining activity now",
+          "popular": "Popular MangaK titles by day",
+          "ranking": "Ranked titles from MangaK"
+        },
+        "listingIcons": {
+          "hot_week": "flame.fill",
+          "latest": "clock.fill",
+          "trending": "chart.line.uptrend.xyaxis",
+          "popular": "star.fill",
+          "ranking": "number"
+        },
+        "listingStyles": {
+          "hot_week": "featured",
+          "latest": "list",
+          "trending": "carousel",
+          "popular": "carousel",
+          "ranking": "list"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/mangabuddy",
+        "originalFamily": "MadTheme",
+        "originalLanguage": "en",
+        "originalSourceName": "mangak",
+        "originalExtClass": ".MangaBuddy",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "image",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.mangacloud",
+      "sourceId": "keiyoushi.en.mangacloud",
+      "name": "MangaCloud · Browser Verification",
+      "displayName": "MangaCloud · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://api.mangacloud.org",
+      "baseUrl": "https://api.mangacloud.org",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Selector",
+        "Curated",
+        "Browser Verification"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://api.mangacloud.org/",
+      "sessionScopeDomain": "api.mangacloud.org",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "is_madara": false,
+        "requires_js": false,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "imageCdnDomains": [
+          "pika.mangacloud.org"
+        ]
+      },
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/comic/browse",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"title\":\"{query}\",\"page\":{page}}"
+        },
+        "popular": {
+          "url": "{base}/comic-popular-view/week",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/comic-updates",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"page\":{page}}"
+        },
+        "recent_updated": {
+          "url": "{base}/comic-updates",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"page\":{page}}"
+        },
+        "details": {
+          "url": "{base}/comic/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/comic/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{base}/chapter5/{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".__yomira-json-fallback",
+          "title": ".title@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genre@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".__yomira-json-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "date": "time@datetime",
+          "number_regex": "(?i)(?:chapter|ch\\.?)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".__yomira-json-fallback",
+          "image": "img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "Origin": "https://mangacloud.org",
+        "Referer": "https://mangacloud.org/"
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest",
+          "recent_updated"
+        ],
+        "listingLabels": {
+          "popular": "Most Viewed",
+          "latest": "Latest Updates",
+          "recent_updated": "Recent Updated"
+        },
+        "listingSubtitles": {
+          "popular": "Most viewed MangaCloud titles this week",
+          "latest": "Fresh chapter updates from MangaCloud",
+          "recent_updated": "Recently updated MangaCloud titles"
+        },
+        "listingIcons": {
+          "popular": "eye.fill",
+          "latest": "clock.fill",
+          "recent_updated": "arrow.triangle.2.circlepath"
+        },
+        "listingStyles": {
+          "popular": "featured",
+          "latest": "list",
+          "recent_updated": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/mangacloud",
+        "originalFamily": "CustomHttp",
+        "originalLanguage": "en",
+        "originalSourceName": "mangacloud",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "converted_keiyoushi",
+      "id": "keiyoushi.en.mangagg",
+      "sourceId": "keiyoushi.en.mangagg",
+      "name": "MangaGG · Browser Verification",
+      "displayName": "MangaGG · Browser Verification",
+      "version": "1.1.3",
+      "extends": "madara",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://mangagg.com",
+      "baseUrl": "https://mangagg.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://mangagg.com",
+      "sessionScopeDomain": "mangagg.com",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "isMadara": true,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/mangagg",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "mangagg",
+        "originalVersion": "2",
+        "originalExtClass": ".MangaGG",
+        "analyzerBucket": "curated_source_master_overlay",
+        "baseUrlSource": "build_gradle"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.mangakakalot",
+      "sourceId": "keiyoushi.en.mangakakalot",
+      "name": "Mangakakalot · Browser Verification",
+      "displayName": "Mangakakalot · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://www.mangakakalot.gg",
+      "baseUrl": "https://www.mangakakalot.gg",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "MangaBox",
+        "Selector",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://www.mangakakalot.gg",
+      "sessionScopeDomain": "www.mangakakalot.gg",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "is_madara": false,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search/story/{query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga_list?type=topview",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga_list?type=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".list-truyen-item-wrap",
+          "title": "h3 a@text || a@title",
+          "cover": "img@src || img@data-src",
+          "link": "h3 a@href || a@href"
+        },
+        "manga_details": {
+          "title": ".manga-info-text h1@text || ul.manga-info-text li h1@text",
+          "cover": ".manga-info-pic img@src",
+          "description": "#noidungm@text",
+          "authors": ".manga-info-text li:contains('Author(s)') a@text",
+          "genres": ".manga-info-text li:contains('Genres') a@text",
+          "status": ".manga-info-text li:contains('Status')@text"
+        },
+        "chapter_list": {
+          "container": ".chapter-list .row",
+          "title": "a@text",
+          "link": "a@href",
+          "date": "span[title]@title || span@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".container-chapter-reader",
+          "image": "img@src || img@data-src",
+          "exclude": [
+            ".svg",
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "headers": {
+        "Referer": "https://www.mangakakalot.gg/"
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/mangakakalot",
+        "originalFamily": "MangaBox",
+        "originalLanguage": "en",
+        "originalSourceName": "mangakakalot",
+        "originalVersion": "7",
+        "originalExtClass": ".Mangakakalot",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.manganelo",
+      "sourceId": "keiyoushi.en.manganelo",
+      "name": "Manganato · Migration only",
+      "displayName": "Manganato · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://www.natomanga.com",
+      "baseUrl": "https://www.natomanga.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Keiyoushi",
+        "MangaBox",
+        "Selector",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://www.natomanga.com",
+      "sessionScopeDomain": "www.natomanga.com",
+      "flags": {
+        "is_madara": false,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search/story/{query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/genre-all?type=topview",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/genre-all",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".search-story-item, .content-genres-item",
+          "title": "h3 a@text || .item-title a@text || a.item-img@title",
+          "cover": "img@src || a.item-img img@src",
+          "link": "h3 a@href || .item-title a@href || a.item-img@href"
+        },
+        "manga_details": {
+          "title": ".story-info-right h1@text || .panel-story-info .story-info-right h1@text",
+          "cover": ".info-image img@src",
+          "description": ".panel-story-info-description@text || #panel-story-info-description@text",
+          "authors": ".variations-tableInfo tr:contains('Author') a@text",
+          "genres": ".variations-tableInfo tr:contains('Genres') a@text",
+          "status": ".variations-tableInfo tr:contains('Status') td.table-value@text"
+        },
+        "chapter_list": {
+          "container": "li.a-h, .row-content-chapter li",
+          "title": "a@text",
+          "link": "a@href",
+          "date": ".chapter-time@title || span.chapter-time@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".container-chapter-reader",
+          "image": "img@src",
+          "exclude": [
+            ".svg",
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "headers": {
+        "Referer": "https://www.natomanga.com/"
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/manganelo",
+        "originalFamily": "MangaBox",
+        "originalLanguage": "en",
+        "originalSourceName": "manganelo",
+        "originalVersion": "5",
+        "originalExtClass": ".Manganato",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "HTTP_404",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.manhuahot",
+      "sourceId": "keiyoushi.en.manhuahot",
+      "name": "ManhuaHot · Retesting",
+      "displayName": "ManhuaHot · Retesting",
+      "version": "1.0.2",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://manhuahot.com",
+      "baseUrl": "https://manhuahot.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "tags": [
+        "Curated",
+        "Manhua"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "extends": "madara",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/manhuahot",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "manhuahot",
+        "originalVersion": "0",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga/page/{page}/?m_orderby=views",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga/page/{page}/?m_orderby=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        }
+      },
+      "description": "One recent check passed. Reliability is still being tested.",
+      "recoveryStatus": "retest",
+      "recoveryCheck": {
+        "stage": "read",
+        "result": "ok",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.manhwatoon",
+      "sourceId": "keiyoushi.en.manhwatoon",
+      "name": "Manhwa Toon · Migration only",
+      "displayName": "Manhwa Toon · Migration only",
+      "version": "1.1.1",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://www.manhwatoon.me",
+      "baseUrl": "https://www.manhwatoon.me",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false,
+        "is_madara": true
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://www.manhwatoon.me/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "extends": "madara",
+      "endpoints": {
+        "search": {
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga/page/{page}/?m_orderby=views",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga/page/{page}/?m_orderby=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manhwa/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manhwa/{id}/ajax/chapters/",
+          "method": "POST",
+          "body": ""
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".c-tabs-item__content, .page-item-detail",
+          "title": "a[title]@title || .post-title a@text || h3 a@text",
+          "cover": "img@data-src || img@data-lazy-src || img@src",
+          "link": ".post-title a@href || h3 a@href || a@href"
+        },
+        "manga_details": {
+          "title": ".post-title h1@text || h1@text",
+          "cover": ".summary_image img@data-src || .summary_image img@data-lazy-src || .summary_image img@src || .tab-summary img@data-src || .tab-summary img@src",
+          "description": ".summary__content p@text || .manga-excerpt p@text || .description-summary p@text",
+          "authors": ".author-content a@text",
+          "artists": ".artist-content a@text",
+          "genres": ".genres-content a@text",
+          "status": ".post-status .summary-content@text"
+        },
+        "chapter_list": {
+          "container": "li.wp-manga-chapter",
+          "title": "a@text",
+          "link": "a@href",
+          "date": ".chapter-release-date i@title || .chapter-release-date a@title || time@datetime || .chapter-release-date@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".reading-content",
+          "image": "img@data-src || img@data-lazy-src || img@data-cfsrc || img@data-original || img:not([src^='data'])@src",
+          "exclude": [
+            ".svg",
+            "logo",
+            "icon",
+            "avatar",
+            "gravatar"
+          ]
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/manhwatoon",
+        "originalLanguage": "en",
+        "originalSourceName": "manhwatoon",
+        "originalFamily": "Madara",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "timeout",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "adultContent": true,
+      "baseUrl": "https://manhwatop.com",
+      "base_url": "https://manhwatop.com",
+      "connectorEngine": "madara",
+      "description": "Reading is enabled. Some chapters on the ftp-s1 image server may fail to load. Keep your saved position if a chapter is unavailable.",
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4
+      },
+      "displayName": "ManhwaTop · Limited availability",
+      "extends": "madara",
+      "flags": {
+        "isMadara": true
+      },
+      "id": "keiyoushi.en.manhwatop",
+      "language": "en",
+      "name": "ManhwaTop · Limited availability",
+      "nsfw": true,
+      "provenance": {
+        "analyzerBucket": "direct_multisrc_candidate",
+        "baseUrlSource": "build_gradle",
+        "ecosystem": "keiyoushi",
+        "originalExtClass": ".Manhwatop",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "manhwatop",
+        "originalSourcePath": "src/en/manhwatop",
+        "originalVersion": "2"
+      },
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "rate_limit_ms": 1000,
+      "region": "en",
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "converted_keiyoushi",
+      "sourceId": "keiyoushi.en.manhwatop",
+      "sourceType": "madara",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Converted"
+      ],
+      "version": "1.0.4",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "endpoints": {
+        "search": {
+          "method": "GET",
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga"
+        },
+        "popular": {
+          "method": "GET",
+          "url": "{base}/manga/page/{page}/?m_orderby=views"
+        },
+        "latest": {
+          "method": "GET",
+          "url": "{base}/manga/page/{page}/?m_orderby=latest"
+        }
+      },
+      "recoveryStatus": "partial",
+      "recoveryCheck": {
+        "stage": "image",
+        "result": "PARTIAL",
+        "date": "2026-12-31",
+        "unavailableHost": "ftp-s1.manhwatop.com",
+        "diagnostic": "HTTP_521"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.mkissa",
+      "sourceId": "yomira.en.mkissa",
+      "name": "MKissa · Browser Verification",
+      "displayName": "MKissa · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "selector",
+      "sourceType": "allanime_graphql",
+      "base_url": "https://mkissa.to",
+      "baseUrl": "https://mkissa.to",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "GraphQL",
+        "Manga",
+        "Manhwa",
+        "Manhua"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://mkissa.to/manga",
+      "sessionScopeDomain": "mkissa.to",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "requires_js": true,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://mkissa.to",
+            "Referer": "https://mkissa.to/"
+          },
+          "body": "{\"variables\":{\"search\":{\"query\":{query_json},\"sortBy\":null,\"genres\":null,\"excludeGenres\":null,\"isManga\":true,\"allowAdult\":false,\"allowUnknown\":false},\"size\":24,\"page\":{page},\"translationType\":\"sub\",\"countryOrigin\":\"ALL\"},\"query\":\"query ($search: SearchInput, $size: Int, $page: Int, $translationType: VaildTranslationTypeMangaEnumType, $countryOrigin: VaildCountryOriginEnumType) { mangas(search: $search, limit: $size, page: $page, translationType: $translationType, countryOrigin: $countryOrigin) { edges { _id name thumbnail englishName } } }\"}"
+        },
+        "popular": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://mkissa.to",
+            "Referer": "https://mkissa.to/"
+          },
+          "body": "{\"variables\":{\"type\":\"manga\",\"size\":24,\"dateRange\":0,\"page\":{page},\"allowAdult\":false,\"allowUnknown\":false},\"query\":\"query ($type: VaildPopularTypeEnumType!, $size: Int!, $page: Int, $dateRange: Int, $allowAdult: Boolean, $allowUnknown: Boolean) { queryPopular(type: $type, size: $size, dateRange: $dateRange, page: $page, allowAdult: $allowAdult, allowUnknown: $allowUnknown) { recommendations { anyCard { _id name thumbnail englishName } } } }\"}"
+        },
+        "latest": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://mkissa.to",
+            "Referer": "https://mkissa.to/"
+          },
+          "body": "{\"variables\":{\"search\":{\"query\":null,\"sortBy\":null,\"genres\":null,\"excludeGenres\":null,\"isManga\":true,\"allowAdult\":false,\"allowUnknown\":false},\"size\":24,\"page\":{page},\"translationType\":\"sub\",\"countryOrigin\":\"ALL\"},\"query\":\"query ($search: SearchInput, $size: Int, $page: Int, $translationType: VaildTranslationTypeMangaEnumType, $countryOrigin: VaildCountryOriginEnumType) { mangas(search: $search, limit: $size, page: $page, translationType: $translationType, countryOrigin: $countryOrigin) { edges { _id name thumbnail englishName } } }\"}"
+        },
+        "details": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://mkissa.to",
+            "Referer": "https://mkissa.to/"
+          },
+          "body": "{\"variables\":{\"id\":\"{id}\"},\"query\":\"query ($id: String!) { manga(_id: $id) { _id name thumbnail description authors genres tags status altNames englishName nativeName chapterCount availableChapters availableChaptersDetail averageScore rating countryOfOrigin type } }\"}"
+        },
+        "chapters": {
+          "url": "https://api.allanime.day/api",
+          "method": "POST",
+          "content_type": "application/json",
+          "headers": {
+            "Origin": "https://mkissa.to",
+            "Referer": "https://mkissa.to/"
+          },
+          "body": "{\"variables\":{\"id\":\"{id}\",\"showId\":\"{show_id}\"},\"query\":\"query ($id: String!, $showId: String!) { manga(_id: $id) { _id name availableChaptersDetail } episodeInfos(showId: $showId, episodeNumStart: 0, episodeNumEnd: 9999) { episodeIdNum notes uploadDates } }\"}"
+        },
+        "pages": {
+          "url": "{base}/manga/{manga_id}/{manga_slug}/chapter-{chapter_string}-{translation_type}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ],
+        "listingLabels": {
+          "popular": "Popular MKissa Titles",
+          "latest": "Latest MKissa Updates"
+        },
+        "listingStyles": {
+          "popular": "carousel",
+          "latest": "list"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "en",
+        "originalSourceName": "AllManga",
+        "analyzerBucket": "curated_graphql_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "pages",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.ar.nijitranslations",
+      "sourceId": "keiyoushi.ar.nijitranslations",
+      "name": "Niji Translations · Retesting",
+      "displayName": "Niji Translations · Retesting",
+      "version": "1.0.1",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "extends": "madara",
+      "baseUrl": "https://niji-translations.com",
+      "base_url": "https://niji-translations.com",
+      "language": "ar",
+      "region": "ar",
+      "nsfw": false,
+      "adultContent": false,
+      "tags": [
+        "Curated",
+        "Manga"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": false,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "latest"
+        ]
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/ar/nijitranslations",
+        "originalFamily": "Madara",
+        "originalLanguage": "ar",
+        "originalSourceName": "nijitranslations",
+        "originalVersion": "0",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}&post_type=wp-manga",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manga/?m_orderby=views",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".page-item-detail, .c-tabs-item__content, .c-blog_item, .manga-item, .manga-card, .ember-card, .manga-list-item",
+          "title": ".post-title a@text || h3 a@text || h4 a@text || a[title]@title || img@alt",
+          "link": ".post-title a@href || h3 a@href || h4 a@href || .item-thumb a@href || a@href",
+          "cover": "img@data-src || img@data-lazy-src || img@src"
+        },
+        "chapter_list": {
+          "container": "li.wp-manga-chapter, div.wp-manga-chapter, .chapter-list .chapter-item",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".reading-content, #readerarea, .chapter-content, .reader-area",
+          "image": "img@data-src || img@data-lazy-src || img@data-cfsrc || img@data-original || img@src"
+        }
+      },
+      "description": "One recent check passed. Reliability is still being tested.",
+      "recoveryStatus": "retest",
+      "recoveryCheck": {
+        "stage": "read",
+        "result": "ok",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.all.ninemanga",
+      "sourceId": "keiyoushi.all.ninemanga",
+      "name": "NineManga · Browser Verification",
+      "displayName": "NineManga · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://www.ninemanga.com",
+      "baseUrl": "https://www.ninemanga.com",
+      "language": "all",
+      "region": "all",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Selector",
+        "Manga",
+        "Multi-language",
+        "NSFW"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://www.ninemanga.com",
+      "sessionScopeDomain": "ninemanga.com",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1300,
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search/?wd={query}&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/category/index_{page}.html",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/list/New-Update/{page}/",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".book_list li || .list_book li || .pic_box || a.bookname",
+          "title": "a.bookname@text || h3 a@text || img@alt || @title",
+          "cover": ".pic_box img.manga_pic@src || img[itemprop=image]@src || img@data-src || img@src",
+          "link": "a.bookname@href || h3 a@href || a@href || @href"
+        },
+        "manga_details": {
+          "title": "h1@text || dl.bookinfo h1@text || meta[property='og:title']@content",
+          "cover": "img[itemprop=image]@src || div.pic_box img.manga_pic@src || meta[property='og:image']@content",
+          "description": "p[itemprop=description]@text || div.bookintro@text || meta[name='description']@content",
+          "authors": "li a[itemprop=author]@text || a[href*='/author/']@text",
+          "genres": "li[itemprop=genre] a@text || a[href*='/category/']@text",
+          "status": ".bookinfo@text || dl.bookinfo@text"
+        },
+        "chapter_list": {
+          "container": "ul.sub_vol_ul > li || .chapter_list li || a.chapter_list_a",
+          "title": "a.chapter_list_a@text || a@text || @text",
+          "link": "a.chapter_list_a@href || a@href || @href",
+          "date": ".time@text || time@datetime",
+          "number_regex": "(?i)(?:chapter|ch\\.?)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": "body",
+          "image": "img@data-src || img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular"
+        ],
+        "listingLabels": {
+          "latest": "Latest NineManga Updates",
+          "popular": "NineManga Catalog"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "grid"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "all",
+        "originalSourceName": "NineManga",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.onisaga",
+      "sourceId": "yomira.en.onisaga",
+      "name": "OniSaga · Browser Verification",
+      "displayName": "OniSaga · Browser Verification",
+      "version": "1.0.3",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://onisaga.com",
+      "baseUrl": "https://onisaga.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://onisaga.com/manga/",
+      "sessionScopeDomain": "onisaga.com",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1300,
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}&post_type=wp-manga&page={page}",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manga/?m_orderby=latest&page={page}",
+          "method": "GET"
+        },
+        "popular_day": {
+          "url": "{base}/manga/?m_orderby=trending&trending=day&page={page}",
+          "method": "GET"
+        },
+        "popular_week": {
+          "url": "{base}/manga/?m_orderby=trending&trending=week&page={page}",
+          "method": "GET"
+        },
+        "popular_month": {
+          "url": "{base}/manga/?m_orderby=trending&trending=month&page={page}",
+          "method": "GET"
+        },
+        "popular_year": {
+          "url": "{base}/manga/?m_orderby=trending&trending=year&page={page}",
+          "method": "GET"
+        },
+        "fan_favorites": {
+          "url": "{base}/manga/?m_orderby=alphabet&page={page}",
+          "method": "GET"
+        },
+        "top_rated": {
+          "url": "{base}/manga/?m_orderby=rating&page={page}",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manga/{id}/",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".page-item-detail || .c-tabs-item__content || .manga-card",
+          "title": ".post-title a@text || h3 a@text || img@alt",
+          "cover": "img@data-src || img@src",
+          "link": ".post-title a@href || h3 a@href || a@href"
+        },
+        "manga_details": {
+          "title": ".post-title h1@text || h1@text || meta[property='og:title']@content",
+          "cover": ".summary_image img@data-src || .summary_image img@src || meta[property='og:image']@content",
+          "description": ".description-summary@text || .summary__content@text || meta[name='description']@content",
+          "authors": ".author-content a@text || a[href*='/manga-author/']@text",
+          "artists": ".artist-content a@text || a[href*='/manga-artist/']@text",
+          "genres": ".genres-content a@text || a[href*='/manga-genre/']@text",
+          "status": ".post-status .summary-content@text || .summary-heading:contains('Status')@text"
+        },
+        "chapter_list": {
+          "container": "li.wp-manga-chapter || .chapter-list a || a[href*='/chapter-']",
+          "title": "a@text",
+          "link": "a@href",
+          "date": ".chapter-release-date@text || time@datetime",
+          "number_regex": "(?i)(?:chapter|ch\\.?)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".reading-content || .chapter-content || body",
+          "image": "img.wp-manga-chapter-img@data-src || img.wp-manga-chapter-img@src || img@data-src || img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "filters": [
+        {
+          "name": "Type",
+          "param": "type",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Manga",
+              "value": "manga"
+            },
+            {
+              "label": "Manhwa",
+              "value": "manhwa"
+            },
+            {
+              "label": "Manhua",
+              "value": "manhua"
+            }
+          ]
+        },
+        {
+          "name": "Status",
+          "param": "status",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Ongoing",
+              "value": "ongoing"
+            },
+            {
+              "label": "Completed",
+              "value": "completed"
+            }
+          ]
+        },
+        {
+          "name": "Genre",
+          "param": "genre",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Action",
+              "value": "action"
+            },
+            {
+              "label": "Romance",
+              "value": "romance"
+            },
+            {
+              "label": "Fantasy",
+              "value": "fantasy"
+            },
+            {
+              "label": "Drama",
+              "value": "drama"
+            }
+          ]
+        }
+      ],
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular_day",
+          "popular_week",
+          "popular_month",
+          "popular_year",
+          "fan_favorites",
+          "top_rated"
+        ],
+        "listingLabels": {
+          "latest": "Latest OniSaga Updates",
+          "popular_day": "Popular Today",
+          "popular_week": "Popular This Week",
+          "popular_month": "Popular This Month",
+          "popular_year": "Popular This Year",
+          "fan_favorites": "Fan Favorites",
+          "top_rated": "Top Rated"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular_day": "carousel",
+          "popular_week": "carousel",
+          "popular_month": "carousel",
+          "popular_year": "carousel",
+          "fan_favorites": "carousel",
+          "top_rated": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "OniSaga",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": true,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "latest",
+          "popular_day",
+          "popular_week",
+          "popular_month",
+          "popular_year",
+          "fan_favorites",
+          "top_rated"
+        ]
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.readallcomicscom",
+      "sourceId": "keiyoushi.en.readallcomicscom",
+      "name": "ReadAllComics · Browser Verification",
+      "displayName": "ReadAllComics · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://readallcomics.com",
+      "baseUrl": "https://readallcomics.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Comics",
+        "Selector",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://readallcomics.com",
+      "sessionScopeDomain": "readallcomics.com",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "is_madara": false,
+        "requires_js": false,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?story={query}&s=&type=comic&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/?paged={page}",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/?paged={page}",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": "ul.list-story.categories li",
+          "title": "a.cat-title@text || a@text",
+          "cover": "img.book-cover@src || img@src",
+          "link": "a.cat-title@href || a@href"
+        },
+        "manga_details": {
+          "title": ".description-archive h1@text || h1@text",
+          "cover": ".description-archive p img@src || img.book-cover@src || img@src",
+          "description": "#hidden-description@text || .description-archive@text",
+          "authors": ".description-archive .b > p strong:last-child@text",
+          "genres": ".description-archive .b > p strong:first-child@text",
+          "status": ""
+        },
+        "chapter_list": {
+          "container": ".list-story a",
+          "title": "a@text || @text",
+          "link": "a@href || @href",
+          "date": "",
+          "number_regex": "(?i)(?:chapter|issue|#)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)|\\(([0-9]{4})\\)"
+        },
+        "page_list": {
+          "container": "body",
+          "image": "body img@src || img@src",
+          "exclude": [
+            "logo",
+            "avatar",
+            "icon",
+            "ads"
+          ]
+        }
+      },
+      "headers": {
+        "Referer": "https://readallcomics.com/"
+      },
+      "pagination": {
+        "param": "paged",
+        "start": 1
+      },
+      "presentation": {
+        "latestLabel": "Recent Comics",
+        "latestStyle": "sliding_list",
+        "popularLabel": "Archive",
+        "popularStyle": "sliding_list",
+        "primaryListing": "popular"
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/readallcomicscom",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "en",
+        "originalSourceName": "readallcomicscom",
+        "originalExtClass": ".ReadAllComics",
+        "analyzerBucket": "curated_selector_profile",
+        "notes": "Selectors are based on local Keiyoushi analysis and current upstream source metadata."
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.readcomiconline",
+      "sourceId": "keiyoushi.en.readcomiconline",
+      "name": "ReadComicOnline · Browser Verification",
+      "displayName": "ReadComicOnline · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://readcomiconline.li",
+      "baseUrl": "https://readcomiconline.li",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Keiyoushi",
+        "Comics",
+        "Manga",
+        "Selector",
+        "Curated"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://readcomiconline.li",
+      "sessionScopeDomain": "readcomiconline.li",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "is_madara": false,
+        "requires_js": false,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/AdvanceSearch?comicName={query}&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/ComicList/MostPopular?page={page}",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/ComicList/LatestUpdate?page={page}",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}?s=&quality=hq&readType=1",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".list-comic > .item",
+          "title": "a:first-child@text || a:first-child@title",
+          "cover": "a:first-child img@src || a:first-child img@data-src || img@src",
+          "link": "a:first-child@href || a@href"
+        },
+        "manga_details": {
+          "title": "div.barContent a.bigChar@text || a.bigChar@text || h1@text",
+          "cover": ".rightBox img@src || .rightBox img@data-src",
+          "description": "p:contains('Summary:')@text || div.barContent p@text",
+          "authors": "p:contains('Writer:') a@text",
+          "artists": "p:contains('Artist:') a@text",
+          "genres": "p:contains('Genres:') a@text",
+          "status": "p:contains('Status:')@text"
+        },
+        "chapter_list": {
+          "container": "table.listing tr",
+          "title": "a@text",
+          "link": "a@href",
+          "date": "td@text",
+          "number_regex": "(?i)(?:chapter|issue|#)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": "body",
+          "image": "img@data-src || img@src",
+          "exclude": [
+            "logo",
+            "avatar",
+            "icon",
+            "ads"
+          ]
+        }
+      },
+      "filters": [
+        {
+          "name": "Genres & Tags",
+          "param": "ig",
+          "field": "genre",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Action",
+              "value": "1"
+            },
+            {
+              "label": "Adventure",
+              "value": "2"
+            },
+            {
+              "label": "Anthology",
+              "value": "38"
+            },
+            {
+              "label": "Anthropomorphic",
+              "value": "46"
+            },
+            {
+              "label": "Biography",
+              "value": "41"
+            },
+            {
+              "label": "Children",
+              "value": "49"
+            },
+            {
+              "label": "Comedy",
+              "value": "3"
+            },
+            {
+              "label": "Crime",
+              "value": "17"
+            },
+            {
+              "label": "Drama",
+              "value": "19"
+            },
+            {
+              "label": "Family",
+              "value": "25"
+            },
+            {
+              "label": "Fantasy",
+              "value": "20"
+            },
+            {
+              "label": "Fighting",
+              "value": "31"
+            },
+            {
+              "label": "Graphic Novels",
+              "value": "5"
+            },
+            {
+              "label": "Historical",
+              "value": "28"
+            },
+            {
+              "label": "Horror",
+              "value": "15"
+            },
+            {
+              "label": "Leading Ladies",
+              "value": "35"
+            },
+            {
+              "label": "LGBTQ",
+              "value": "51"
+            },
+            {
+              "label": "Literature",
+              "value": "44"
+            },
+            {
+              "label": "Manga",
+              "value": "40"
+            },
+            {
+              "label": "Martial Arts",
+              "value": "4"
+            },
+            {
+              "label": "Mature",
+              "value": "8"
+            },
+            {
+              "label": "Military",
+              "value": "33"
+            },
+            {
+              "label": "Mini-Series",
+              "value": "56"
+            },
+            {
+              "label": "Movies & TV",
+              "value": "47"
+            },
+            {
+              "label": "Music",
+              "value": "55"
+            },
+            {
+              "label": "Mystery",
+              "value": "23"
+            },
+            {
+              "label": "Mythology",
+              "value": "21"
+            },
+            {
+              "label": "Political",
+              "value": "42"
+            },
+            {
+              "label": "Post-Apocalyptic",
+              "value": "43"
+            },
+            {
+              "label": "Psychological",
+              "value": "27"
+            },
+            {
+              "label": "Pulp",
+              "value": "39"
+            },
+            {
+              "label": "Robots",
+              "value": "9"
+            },
+            {
+              "label": "Romance",
+              "value": "32"
+            },
+            {
+              "label": "School Life",
+              "value": "52"
+            },
+            {
+              "label": "Sci-Fi",
+              "value": "16"
+            },
+            {
+              "label": "Slice of Life",
+              "value": "50"
+            },
+            {
+              "label": "Sport",
+              "value": "54"
+            },
+            {
+              "label": "Spy",
+              "value": "30"
+            },
+            {
+              "label": "Superhero",
+              "value": "22"
+            },
+            {
+              "label": "Supernatural",
+              "value": "24"
+            },
+            {
+              "label": "Suspense",
+              "value": "29"
+            },
+            {
+              "label": "Thriller",
+              "value": "18"
+            },
+            {
+              "label": "Vampires",
+              "value": "34"
+            },
+            {
+              "label": "Video Games",
+              "value": "37"
+            },
+            {
+              "label": "War",
+              "value": "26"
+            },
+            {
+              "label": "Western",
+              "value": "45"
+            },
+            {
+              "label": "Zombies",
+              "value": "36"
+            }
+          ]
+        },
+        {
+          "name": "Excluded Genres",
+          "param": "eg",
+          "field": "excluded_genre",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Mature",
+              "value": "8"
+            },
+            {
+              "label": "Horror",
+              "value": "15"
+            },
+            {
+              "label": "Thriller",
+              "value": "18"
+            },
+            {
+              "label": "Vampires",
+              "value": "34"
+            },
+            {
+              "label": "Zombies",
+              "value": "36"
+            }
+          ]
+        },
+        {
+          "name": "Status",
+          "param": "status",
+          "field": "status",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Completed",
+              "value": "Completed"
+            },
+            {
+              "label": "Ongoing",
+              "value": "Ongoing"
+            }
+          ]
+        },
+        {
+          "name": "Publish Year",
+          "param": "pubDate",
+          "field": "year",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "2026",
+              "value": "2026"
+            },
+            {
+              "label": "2025",
+              "value": "2025"
+            },
+            {
+              "label": "2024",
+              "value": "2024"
+            },
+            {
+              "label": "2023",
+              "value": "2023"
+            },
+            {
+              "label": "2022",
+              "value": "2022"
+            },
+            {
+              "label": "2021",
+              "value": "2021"
+            },
+            {
+              "label": "2020",
+              "value": "2020"
+            },
+            {
+              "label": "2019",
+              "value": "2019"
+            },
+            {
+              "label": "2018",
+              "value": "2018"
+            },
+            {
+              "label": "2017",
+              "value": "2017"
+            },
+            {
+              "label": "2016",
+              "value": "2016"
+            },
+            {
+              "label": "2015",
+              "value": "2015"
+            },
+            {
+              "label": "2014",
+              "value": "2014"
+            },
+            {
+              "label": "2013",
+              "value": "2013"
+            },
+            {
+              "label": "2012",
+              "value": "2012"
+            },
+            {
+              "label": "2011",
+              "value": "2011"
+            },
+            {
+              "label": "2010",
+              "value": "2010"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Referer": "https://readcomiconline.li/"
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "latestLabel": "Latest Updates",
+        "latestStyle": "sliding_list",
+        "popularLabel": "Most Popular",
+        "popularStyle": "sliding_list",
+        "primaryListing": "latest",
+        "genreLabel": "Genres"
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/readcomiconline",
+        "originalFamily": "HttpSource",
+        "originalLanguage": "en",
+        "originalSourceName": "readcomiconline",
+        "originalExtClass": ".Readcomiconline",
+        "analyzerBucket": "curated_selector_profile",
+        "notes": "Selectors and filter values are based on local Keiyoushi analysis and current upstream source metadata."
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "adultContent": true,
+      "baseUrl": "https://s2read.com",
+      "base_url": "https://s2read.com",
+      "connectorEngine": "madara",
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4
+      },
+      "displayName": "S2Read (S2Manga) · Migration only",
+      "extends": "madara",
+      "flags": {
+        "isMadara": true
+      },
+      "id": "keiyoushi.en.s2manga",
+      "language": "en",
+      "name": "S2Read (S2Manga) · Migration only",
+      "nsfw": true,
+      "provenance": {
+        "analyzerBucket": "direct_multisrc_candidate",
+        "baseUrlSource": "build_gradle",
+        "ecosystem": "keiyoushi",
+        "originalExtClass": ".S2Manga",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "s2manga",
+        "originalSourcePath": "src/en/s2manga",
+        "originalVersion": "3"
+      },
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 60
+      },
+      "rate_limit_ms": 1000,
+      "region": "en",
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "converted_keiyoushi",
+      "sourceId": "keiyoushi.en.s2manga",
+      "sourceType": "madara",
+      "tags": [
+        "Keiyoushi",
+        "Madara",
+        "Converted"
+      ],
+      "version": "1.0.4",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "endpoints": {
+        "search": {
+          "method": "GET",
+          "url": "{base}/page/{page}/?s={query}&post_type=wp-manga"
+        },
+        "popular": {
+          "method": "GET",
+          "url": "{base}/manga/page/{page}/?m_orderby=views"
+        },
+        "latest": {
+          "method": "GET",
+          "url": "{base}/manga/page/{page}/?m_orderby=latest"
+        }
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "SOURCE_NETWORK_UNAVAILABLE",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.scansgg",
+      "sourceId": "yomira.en.scansgg",
+      "name": "Scans.gg · Browser Verification",
+      "displayName": "Scans.gg · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://scans.gg",
+      "baseUrl": "https://scans.gg",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Manga",
+        "Scans"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://scans.gg",
+      "sessionScopeDomain": "scans.gg",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1300,
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/series/",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/series/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/series/{id}/",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".series-list article || .bs || article || a[href*='/series/']",
+          "title": "h3@text || .tt@text || img@alt || @title",
+          "cover": "img@data-src || img@src",
+          "link": "a@href || @href"
+        },
+        "manga_details": {
+          "title": "h1@text || meta[property='og:title']@content",
+          "cover": "meta[property='og:image']@content || img@data-src || img@src",
+          "description": ".entry-content@text || .summary@text || meta[name='description']@content",
+          "authors": "a[href*='/author/']@text",
+          "genres": "a[href*='/genre/']@text || a[href*='/tag/']@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".chapter-list a || .eplister li || a[href*='/chapter-']",
+          "title": "a@text || @text",
+          "link": "a@href || @href",
+          "date": ".date@text || time@datetime",
+          "number_regex": "(?i)(?:chapter|ch\\.?)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".reading-content || .chapter-content || body",
+          "image": "img@data-src || img@src",
+          "exclude": [
+            "logo",
+            "icon",
+            "avatar"
+          ]
+        }
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular"
+        ],
+        "listingLabels": {
+          "latest": "Latest Scans.gg Updates",
+          "popular": "Scans.gg Series"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "grid"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "Scans.gg",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.swarm",
+      "sourceId": "yomira.en.swarm",
+      "name": "Swarm · Migration only",
+      "displayName": "Swarm · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://swarm.ws",
+      "baseUrl": "https://swarm.ws",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://swarm.ws/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/comic/search?title={query}&limit=24&nsfw=false&suggestive=false",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/api/analytics/popular?window=all&limit=24",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/api/manga/filtered?order=last_updated&nsfw=false&limit=24",
+          "method": "GET"
+        },
+        "details": {
+          "url": "https://api.swarm.ws/api/manga/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "https://api.swarm.ws/api/chapter?manga={id}&limit=10000",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "pagination": {
+        "param": "offset",
+        "start": 0,
+        "step": 24
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "Swarm",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "downloadPolicy": {
+        "transport": "foregroundCore",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 4,
+        "minimumDelayMs": 1100
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "chapters",
+        "result": "SOURCE_INVALID_PAYLOAD",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.topmanhuafan",
+      "sourceId": "keiyoushi.en.topmanhuafan",
+      "name": "TopManhua.fan · Browser Verification",
+      "displayName": "TopManhua.fan · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "madara",
+      "sourceType": "madara",
+      "base_url": "https://www.topmanhua.fan",
+      "baseUrl": "https://www.topmanhua.fan",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manhua"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "downloadPolicy": {
+        "transport": "automatic",
+        "maximumConcurrentPages": 1,
+        "maximumAttempts": 3
+      },
+      "extends": "madara",
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalSourcePath": "src/en/topmanhuafan",
+        "originalFamily": "Madara",
+        "originalLanguage": "en",
+        "originalSourceName": "topmanhuafan",
+        "originalVersion": "1",
+        "analyzerBucket": "curated_profile_overlay"
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/?s={query}&post_type=wp-manga&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/manhua/page/{page}/?m_orderby=views",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/manhua/page/{page}/?m_orderby=latest",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/manhua/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/manhua/{id}/",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "chapter_list": {
+          "container": "div.wp-manga-chapter, li.wp-manga-chapter",
+          "title": "a@text",
+          "link": "a@href"
+        }
+      },
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "image",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      },
+      "browserVerificationRequired": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "keiyoushi.en.xcomic",
+      "sourceId": "keiyoushi.en.xcomic",
+      "name": "XComic · Migration only",
+      "displayName": "XComic · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://xcomic.me",
+      "baseUrl": "https://xcomic.me",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Curated",
+        "Manga",
+        "Manhwa"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://xcomic.me/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": true,
+        "textPages": false,
+        "browserVerification": false,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/query/",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"query\":\"query($select:Title_Browse_Select){get_title_browse_items(select:$select){id data{title cover_local_url cover_url}}}\",\"variables\":{\"select\":{\"word\":{query_json},\"page\":{page},\"size\":24,\"where\":\"browse\",\"incTLangs\":[\"en\"]}}}"
+        },
+        "popular": {
+          "url": "{base}/query/",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"query\":\"query($select:Title_Browse_Select){get_title_browse_items(select:$select){id data{title cover_local_url cover_url}}}\",\"variables\":{\"select\":{\"word\":\"\",\"page\":{page},\"size\":24,\"sortby\":\"field_score\",\"where\":\"browse\",\"incTLangs\":[\"en\"]}}}"
+        },
+        "latest": {
+          "url": "{base}/query/",
+          "method": "POST",
+          "content_type": "application/json",
+          "body": "{\"query\":\"query($select:Title_Browse_Select){get_title_browse_items(select:$select){id data{title cover_local_url cover_url}}}\",\"variables\":{\"select\":{\"word\":\"\",\"page\":{page},\"size\":24,\"sortby\":\"field_update\",\"where\":\"browse\",\"incTLangs\":[\"en\"]}}}"
+        },
+        "details": {
+          "url": "{base}/title/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/title/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "image": "img@src"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "Selector",
+        "originalSourcePath": "src/all/xcomic",
+        "originalLanguage": "en",
+        "originalSourceName": "XComic",
+        "analyzerBucket": "curated_selector_profile"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "stage": "chapters",
+        "result": "timeout",
+        "date": "2026-12-31"
+      }
+    }
+  ],
+  "provenance": {
+    "ecosystem": "yomira",
+    "convertedDefinitionSets": [
+      "source-master/definitions"
+    ],
+    "familiesIncluded": [
+      "madara",
+      "selector"
+    ]
+  },
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false
+}
