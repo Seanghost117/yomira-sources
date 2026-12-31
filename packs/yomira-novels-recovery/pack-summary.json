@@ -1,0 +1,23 @@
+{
+  "packId": "yomira-novels-recovery",
+  "displayName": "Novels Recovery",
+  "sourceCount": 7,
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "familyCounts": {
+    "selector": 7
+  },
+  "languageCounts": {
+    "en": 7
+  },
+  "nsfwCount": 3,
+  "sourcePackPath": "extensions/packs/yomira-novels-recovery/source-pack.json",
+  "validationState": "Valid",
+  "installableCount": 7,
+  "blockedCount": 0,
+  "rejectedCount": 0,
+  "warningCount": 0,
+  "errorCount": 0,
+  "importDryRun": true
+}
