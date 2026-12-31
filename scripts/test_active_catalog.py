@@ -18,7 +18,7 @@ def read(path):
 class ActiveCatalogTests(unittest.TestCase):
     def test_active_feeds_do_not_advertise_the_archive(self):
         entries = read('repository.json')['sourcePacks']
-        self.assertCountEqual([p['packId'] for p in entries], ACTIVE | RECOVERY)
+        self.assertCountEqual([p['packId'] for p in entries], ACTIVE)
         previews = read('repository-canary.json')['sourcePacks']
         candidates = [p for p in entries if p['releaseChannel'] == 'canary']
         # A repository with no entries is invalid in the app. Between previews,
@@ -32,17 +32,13 @@ class ActiveCatalogTests(unittest.TestCase):
 
     def test_recovery_profiles_match_their_original_identities_and_show_warnings(self):
         import hashlib
-        live = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions']}
+        live = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions'] if 'recoveryStatus' not in d}
         holds = {h['sourceId']: h for h in read('source-master/reader-holds.json')['sources']}
         recovered = set()
         for entry in read('repository.json')['sourcePacks']:
             pid = entry['packId']
-            if pid in ACTIVE:
-                self.assertEqual(entry['contractTier'], 'live')
-                continue
-            self.assertIn(pid, RECOVERY)
-            self.assertEqual(entry['contractTier'], 'repository_only')
-            self.assertEqual(pid, entry['recoveryFor'] + '-recovery')
+            self.assertIn(pid, ACTIVE)
+            self.assertEqual(entry['contractTier'], 'live')
             path = f"releases/{entry['version']}/{pid}/source-pack.json"
             self.assertEqual(entry['manifestUrl'], 'https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/' + path)
             raw = (ROOT / path).read_bytes()
@@ -52,23 +48,26 @@ class ActiveCatalogTests(unittest.TestCase):
             report = read(f'packs/{pid}/validation-report.json')
             self.assertEqual(report['state'], 'Valid')
             self.assertEqual(report['installableCount'], len(pack['definitions']))
+            self.assertEqual(entry['verifiedSourceCount'], sum(
+                'recoveryStatus' not in d for d in pack['definitions']))
             for d in pack['definitions']:
+                if 'recoveryStatus' not in d:
+                    continue
                 sid = d['sourceId']
                 self.assertNotIn(sid, live | recovered)
                 recovered.add(sid)
                 h = holds[sid]
-                self.assertEqual(h['packId'], entry['recoveryFor'])
                 original = ROOT / f'source-master/definitions/{sid}.json'
                 before = read(original) if original.exists() else next(
                     x for x in read(h['previousManifest'])['definitions'] if x['sourceId'] == sid)
-                for key in ['id','sourceId','baseUrl','base_url','nsfw','adultContent','endpoints','connectorEngine','headers']:
+                for key in ['id','sourceId','baseUrl','base_url','endpoints','connectorEngine','headers']:
                     self.assertEqual(before.get(key), d.get(key), (sid, key))
                 status = d['recoveryStatus']
                 warning = {
-                    'browser_verification': 'Browser Verification',
-                    'migration_only': 'Migration only',
+                    'browser_verification': 'Verify',
+                    'migration_only': 'Offline',
                     'retest': 'Retesting',
-                    'partial': 'Limited availability',
+                    'partial': 'Limited',
                 }[status]
                 self.assertEqual(d['name'], d['displayName'])
                 self.assertTrue(d['name'].endswith(warning))
@@ -87,7 +86,7 @@ class ActiveCatalogTests(unittest.TestCase):
         def profiles(path):
             return {d['sourceId']: d for d in read(path)['definitions']}
         old = profiles('releases/2026.12.31.2/yomira-curated-recovery/source-pack.json')
-        current = profiles('packs/yomira-curated-recovery/source-pack.json')
+        current = profiles('packs/yomira-curated/source-pack.json')
         sid = 'keiyoushi.en.manhwatop'
         self.assertEqual(old[sid]['recoveryStatus'], 'migration_only')
         self.assertEqual(current[sid]['recoveryStatus'], 'partial')
@@ -97,12 +96,13 @@ class ActiveCatalogTests(unittest.TestCase):
         self.assertEqual(current['keiyoushi.en.s2manga']['recoveryStatus'], 'migration_only')
 
     def test_chikari_novel_has_a_separate_text_catalog(self):
-        novel = next(d for d in read('packs/yomira-novels-recovery/source-pack.json')['definitions']
+        novel = next(d for d in read('packs/yomira-novels/source-pack.json')['definitions']
                      if d['sourceId'] == 'yomira.en.chikarinovel')
         self.assertEqual(novel['contentKind'], 'light_novel')
         self.assertTrue(novel['capabilities']['textPages'])
         self.assertFalse(novel['capabilities']['imagePages'])
-        self.assertTrue(novel['adultContent'])
+        self.assertFalse(novel['adultContent'])
+        self.assertTrue(novel['provenance']['mayContainMatureContent'])
         for name in ('popular', 'latest', 'search'):
             url = novel['endpoints'][name]['url']
             self.assertIn('type=novel', urlsplit(url).query.split('&'))
@@ -116,6 +116,8 @@ class ActiveCatalogTests(unittest.TestCase):
             with self.subTest(pack=pack):
                 defs = read(f'packs/{pack}/source-pack.json')['definitions']
                 for source in defs:
+                    if 'recoveryStatus' in source:
+                        continue
                     host = urlsplit(source['baseUrl']).hostname.removeprefix('www.')
                     self.assertNotIn(host, hosts, source['sourceId'])
                     hosts.add(host)
@@ -126,7 +128,7 @@ class ActiveCatalogTests(unittest.TestCase):
                 path = f'contracts/{pack}.json'
                 self.assertTrue((ROOT / path).exists(), path)
                 cases = read(path)['contracts']
-                self.assertCountEqual([c['sourceId'] for c in cases], [d['sourceId'] for d in defs])
+                self.assertCountEqual([c['sourceId'] for c in cases], [d['sourceId'] for d in defs if 'recoveryStatus' not in d])
                 for case in cases:
                     self.assertNotIn(case['sourceId'], ids)
                     ids.add(case['sourceId'])
@@ -138,7 +140,9 @@ class ActiveCatalogTests(unittest.TestCase):
     def test_pending_overlays_are_published_only_as_previews(self):
         packs = {p: read(f'packs/{p}/source-pack.json') for p in ACTIVE}
         master = read('source-master/curation.json')
-        ids = [d['sourceId'] for p in packs.values() for d in p['definitions']]
+        published = {d['sourceId']: (p, d) for p in packs.values() for d in p['definitions']
+                     if 'recoveryStatus' not in d}
+        ids = list(published)
         self.assertCountEqual([d['sourceId'] for d in master['readyDefinitions']], ids)
         holds = read(master['readerHolds'])['sources']
         self.assertEqual(len(holds), len({h['sourceId'] for h in holds}))
@@ -156,7 +160,7 @@ class ActiveCatalogTests(unittest.TestCase):
             self.assertNotIn(hold['diagnostic'], ('', 'passed'))
         for entry in master['readyDefinitions']:
             with self.subTest(source=entry['sourceId']):
-                pack = packs[entry['packId']]
+                pack, definition = published[entry['sourceId']]
                 if entry['status'] == 'verified':
                     self.assertEqual(pack['releaseChannel'], 'stable')
                     self.assertEqual(pack['contractStatus'], 'passed')
@@ -166,11 +170,15 @@ class ActiveCatalogTests(unittest.TestCase):
                     self.assertEqual(pack['contractStatus'], 'pending')
                 overlay = read(entry['definitionPath'].removeprefix('extensions/'))
                 self.assertEqual(overlay['sourceId'], entry['sourceId'])
-                self.assertIn(overlay, pack['definitions'])
+                if overlay.get('nsfw') and not definition['nsfw']:
+                    overlay.setdefault('provenance', {})['mayContainMatureContent'] = True
+                for key in ('nsfw', 'adultContent', 'version'):
+                    overlay[key] = definition[key]
+                self.assertEqual(overlay, definition)
 
     def test_priority_index_tracks_matches_and_holds(self):
         index = read(read('source-master/curation.json')['priorityIndex'])
-        ids = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions']}
+        ids = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions'] if 'recoveryStatus' not in d}
         for section in ['manga', 'manhwa', 'manhuaReview']:
             rows = index[section]
             self.assertEqual(len({r['name'] for r in rows}), 20)
@@ -185,8 +193,24 @@ class ActiveCatalogTests(unittest.TestCase):
                 else:
                     self.assertTrue(row['holdReason'].strip())
 
-    def test_explicit_sources_are_labeled_including_legacy_ids(self):
-        adult = read('packs/yomira-nsfw/source-pack.json')['definitions']
-        curated = read('packs/yomira-curated/source-pack.json')['definitions']
-        for d in adult + [d for d in curated if d['sourceId'] == 'keiyoushi.en.hiperdex']:
-            self.assertTrue(d.get('nsfw') and d.get('adultContent'), d['sourceId'])
+    def test_three_packs_preserve_every_source_once_and_separate_explicit_sites(self):
+        rules = read('source-master/catalog-placement.json')
+        prior = []
+        for pid in ACTIVE:
+            prior.extend(read(f'releases/2026.12.26.8/{pid}/source-pack.json')['definitions'])
+            prior.extend(read(f'packs/{pid}-recovery/source-pack.json')['definitions'])
+        current = []
+        for entry in read('repository.json')['sourcePacks']:
+            pid = entry['packId']
+            pack = read(f'packs/{pid}/source-pack.json')
+            self.assertEqual(pack['displayName'], entry['displayName'])
+            self.assertEqual(entry['nsfw'], pid == 'yomira-nsfw')
+            for d in pack['definitions']:
+                sid = d['sourceId']
+                current.append(sid)
+                self.assertEqual(sid in rules['novels'], pid == 'yomira-novels')
+                self.assertEqual(sid in rules['explicitOnly'], pid == 'yomira-nsfw')
+                self.assertIs(d['nsfw'], entry['nsfw'])
+                self.assertIs(d['adultContent'], entry['nsfw'])
+        self.assertEqual(len(current), len(set(current)))
+        self.assertCountEqual(current, [d['sourceId'] for d in prior])

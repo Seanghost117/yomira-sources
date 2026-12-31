@@ -18,18 +18,15 @@ https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/repository-ca
 ```
 
 The canary index follows stable when there is no newer preview.
-Update Yomira before applying these packs. The matching Built-in Connector
-Engine preserves saved sources on hold for migration. The three primary packs contain verified readers. To reconnect missing
-sources, check the existing repository and install Curated Recovery, NSFW
-Recovery or Novels Recovery as needed. Keep existing packs installed.
-Recovery packs use repository-only validation. Their original source IDs
-let Yomira match local library records without moving titles or changing progress.
+Keep your existing repository and update the packs you use. Each source
+shows its own status, so you never need to install a separate recovery pack.
+Update the app before removing any older packs to preserve saved source choices.
 
-- Browser Verification may require a manual check on each device.
-- Migration only marks an unavailable or unreliable reader. Use saved library
-  data to select a replacement and review the chapter mapping.
-- Limited availability means verified chapters can be read, but some pages may be unavailable.
-- Retesting marks a reader that passed one follow-up check.
+- **Verify** means the site may require a browser check on this device.
+- **Limited** means some chapters work and others may be unavailable.
+- **Retesting** means the site recently responded and still needs more checks.
+- **Offline** keeps the source identity available for migration. Choose a
+  replacement from your library and review the chapter mapping.
 
 A repository refresh does not synchronize databases or restore deleted data.
 
@@ -73,9 +70,13 @@ extensions/
 
 ## Current Packs
 
-- `yomira-curated` contains 83 definitions, including individually flagged mature sources.
-- `yomira-nsfw` contains 53 explicit adult definitions.
-- `yomira-novels` contains 2 light novel definitions.
+- **Manga, Manhwa & Manhua** includes 129 comic sources, including mixed catalogs.
+- **NSFW** includes 65 sites dedicated to explicit comics or hentai.
+- **Novels** includes 10 text sources, including Chikari Novel.
+
+Of these 204 entries, 138 passed reader checks. The other 66 carry status labels.
+The placement list lives in `source-master/catalog-placement.json`. Reader contracts
+cover verified definitions. Import validation covers every definition.
 
 ## Adding a Source
 

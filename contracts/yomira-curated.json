@@ -2,6 +2,208 @@
   "schemaVersion": "1.0",
   "contracts": [
     {
+      "sourceId": "keiyoushi.en.mangaparktv",
+      "searchQuery": "Thrive in Catastrophe",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Thrive in Catastrophe"
+    },
+    {
+      "sourceId": "keiyoushi.en.webtoonscan",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "yomira.en.comicland",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "yomira.en.toonily",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": true
+    },
+    {
+      "sourceId": "keiyoushi.es.asialotus",
+      "searchQuery": "Mi ratoncito es un",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false,
+      "expectedTitleContains": "Mi ratoncito es un"
+    },
+    {
+      "sourceId": "keiyoushi.es.bymichiscan",
+      "searchQuery": "el",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.id.komikindo",
+      "searchQuery": "the",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.outcatsscans",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.tr.strayfansub",
+      "searchQuery": "bir",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
+      "sourceId": "keiyoushi.vi.truyentranhdammy",
+      "searchQuery": "tình",
+      "browseListings": [
+        "latest"
+      ],
+      "minimumResults": 1,
+      "minimumChapters": 1,
+      "minimumPages": 1,
+      "requireCover": true,
+      "requiredCapabilities": [
+        "search",
+        "browse",
+        "details",
+        "chapters",
+        "pages",
+        "imagePages"
+      ],
+      "allowBrowserVerification": false
+    },
+    {
       "sourceId": "asurascans",
       "searchQuery": "solo leveling",
       "minimumResults": 1,
@@ -1562,26 +1764,6 @@
     {
       "sourceId": "keiyoushi.th.toomtammanga",
       "searchQuery": "รัก",
-      "browseListings": [
-        "latest"
-      ],
-      "minimumResults": 1,
-      "minimumChapters": 1,
-      "minimumPages": 1,
-      "requireCover": true,
-      "requiredCapabilities": [
-        "search",
-        "browse",
-        "details",
-        "chapters",
-        "pages",
-        "imagePages"
-      ],
-      "allowBrowserVerification": false
-    },
-    {
-      "sourceId": "keiyoushi.tr.ghosthentai",
-      "searchQuery": "bir",
       "browseListings": [
         "latest"
       ],
