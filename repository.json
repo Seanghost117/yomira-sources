@@ -7,7 +7,7 @@
   "maintainerUrl": "https://github.com/Seanghost117",
   "homepageUrl": "https://github.com/Seanghost117/yomira-sources",
   "termsUrl": "https://github.com/Seanghost117/yomira-sources",
-  "updatedAt": "2026-12-31T09:32:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z",
   "releasePolicy": {
     "channels": [
       "canary",
@@ -171,20 +171,21 @@
     {
       "packId": "yomira-novels-recovery",
       "displayName": "Novels Recovery",
-      "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
-      "version": "2026.12.31.2",
+      "description": "Includes Chikari Novel. Update Yomira for text chapters. Online reading may require Browser Verification.",
+      "version": "2026.12.31.3",
       "releaseChannel": "stable",
       "contractTier": "repository_only",
       "contractStatus": "passed",
-      "publishedAt": "2026-12-31T09:32:00Z",
+      "publishedAt": "2026-12-31T10:00:00Z",
       "releaseNotes": [
-        "3 require Browser Verification. 4 are for migration only.",
+        "Adds Chikari Novel with a separate library identity from Chikari comics.",
+        "4 require Browser Verification. 4 are for migration only.",
         "Keep existing packs installed. Check your reading position before changing sources."
       ],
-      "sourceCount": 7,
+      "sourceCount": 8,
       "recoveryFor": "yomira-novels",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.2/yomira-novels-recovery/source-pack.json",
-      "checksum": "sha256:5caed90b99c2694cd14a6ba36e2a2b9bf139d1f5392467cba91830e521af144f",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.3/yomira-novels-recovery/source-pack.json",
+      "checksum": "sha256:bb4e3c2c2829db5aa3d4f585a107d8fb57ed8458f928eae02db80d781fcb9a80",
       "checksumAlgorithm": "sha256",
       "language": "en",
       "region": "global",
@@ -196,7 +197,7 @@
         "internal"
       ],
       "artifactKind": "source_pack",
-      "updatedAt": "2026-12-31T09:32:00Z"
+      "updatedAt": "2026-12-31T10:00:00Z"
     }
   ]
 }

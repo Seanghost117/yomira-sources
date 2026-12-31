@@ -2,17 +2,18 @@
   "schemaVersion": "1.0",
   "packId": "yomira-novels-recovery",
   "displayName": "Novels Recovery",
-  "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
-  "version": "2026.12.31.2",
+  "description": "Includes Chikari Novel. Update Yomira for text chapters. Online reading may require Browser Verification.",
+  "version": "2026.12.31.3",
   "releaseChannel": "stable",
   "contractTier": "repository_only",
   "contractStatus": "passed",
-  "publishedAt": "2026-12-31T09:32:00Z",
+  "publishedAt": "2026-12-31T10:00:00Z",
   "releaseNotes": [
-    "3 require Browser Verification. 4 are for migration only.",
+    "Adds Chikari Novel with a separate library identity from Chikari comics.",
+    "4 require Browser Verification. 4 are for migration only.",
     "Keep existing packs installed. Check your reading position before changing sources."
   ],
-  "sourceCount": 7,
+  "sourceCount": 8,
   "recoveryFor": "yomira-novels",
   "packKind": "source_pack",
   "languageScope": [
@@ -23,6 +24,141 @@
     "source-master/definitions"
   ],
   "definitions": [
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.chikarinovel",
+      "sourceId": "yomira.en.chikarinovel",
+      "name": "Chikari Novel · Browser Verification",
+      "displayName": "Chikari Novel · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "base_url": "https://chikari.moe",
+      "baseUrl": "https://chikari.moe",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "tags": [
+        "Yomira",
+        "Light Novel",
+        "Novel"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": false
+      },
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "headers": {
+        "Referer": "https://chikari.moe/"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": false,
+        "textPages": true,
+        "browserVerification": true,
+        "listings": [
+          "popular",
+          "latest"
+        ]
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest"
+        ]
+      },
+      "description": "English prose on Chikari. Requires a Yomira build with Chikari Novel support. Open Browser Verification if prompted.",
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/series?q={query}&limit=24&type=novel",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/api/series?sort=popular&limit=24&type=novel",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/api/series?sort=updated&limit=24&type=novel",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/api/novels/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/api/novels/{id}/chapters?order=desc&limit=200",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{base}/api/novels/{id}/chapters/{chapter_url}/read",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href"
+        },
+        "page_list": {
+          "container": "article",
+          "text": ".novel-text p@text",
+          "title": "h1@text || title@text"
+        }
+      },
+      "pagination": {
+        "param": "offset",
+        "start": 0,
+        "step": 24
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "Chikari Novel",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "contentKind": "light_novel",
+      "browserVerificationRequired": true,
+      "sessionScopeDomain": "chikari.moe",
+      "verificationUrl": "https://chikari.moe",
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "stage": "listing",
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "date": "2026-12-31"
+      }
+    },
     {
       "schemaVersion": "1.0",
       "sourceDefinitionKind": "curated_source_config",
