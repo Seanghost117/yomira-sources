@@ -255,6 +255,15 @@
       "previousManifest": "releases/2026.10.17.1/yomira-curated/source-pack.json"
     },
     {
+      "sourceId": "yomira.en.chikarinovel",
+      "packId": "yomira-novels",
+      "displayName": "Chikari Novel",
+      "lastStep": "listing",
+      "diagnostic": "BROWSER_VERIFICATION_REQUIRED",
+      "retainIfSaved": false,
+      "definitionPath": "source-master/definitions/yomira.en.chikarinovel.json"
+    },
+    {
       "sourceId": "yomira.en.mkissa",
       "packId": "yomira-curated",
       "displayName": "MKissa",

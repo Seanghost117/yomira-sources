@@ -74,6 +74,19 @@ class ActiveCatalogTests(unittest.TestCase):
                     self.assertEqual(d['recoveryCheck']['result'], 'ok')
         self.assertSetEqual(recovered, set(holds))
 
+    def test_chikari_novel_has_a_separate_text_catalog(self):
+        novel = next(d for d in read('packs/yomira-novels-recovery/source-pack.json')['definitions']
+                     if d['sourceId'] == 'yomira.en.chikarinovel')
+        self.assertEqual(novel['contentKind'], 'light_novel')
+        self.assertTrue(novel['capabilities']['textPages'])
+        self.assertFalse(novel['capabilities']['imagePages'])
+        self.assertTrue(novel['adultContent'])
+        for name in ('popular', 'latest', 'search'):
+            url = novel['endpoints'][name]['url']
+            self.assertIn('type=novel', urlsplit(url).query.split('&'))
+        self.assertEqual(novel['endpoints']['details']['url'], '{base}/api/novels/{id}')
+        self.assertEqual(novel['endpoints']['pages']['url'], '{base}/api/novels/{id}/chapters/{chapter_url}/read')
+
     def test_each_active_source_has_a_reader_contract(self):
         ids = set()
         hosts = set()

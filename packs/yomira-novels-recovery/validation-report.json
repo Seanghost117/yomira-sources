@@ -1,8 +1,8 @@
 {
   "packId": "yomira-novels-recovery",
   "state": "Valid",
-  "sourceCount": 7,
-  "installableCount": 7,
+  "sourceCount": 8,
+  "installableCount": 8,
   "blockedCount": 0,
   "rejectedCount": 0,
   "duplicateSourceIds": [],
@@ -12,9 +12,33 @@
   "importPreview": {
     "blocked_count": 0,
     "connector_engine_counts": {
-      "selector": 7
+      "selector": 8
     },
     "definitions": [
+      {
+        "app_store_safe": true,
+        "base_profile_id": null,
+        "base_url": "https://chikari.moe",
+        "conflict": null,
+        "connector_engine": "selector",
+        "contains_executable_code": false,
+        "display_name": "Chikari Novel · Browser Verification",
+        "errors": [],
+        "installable": true,
+        "language": "en",
+        "nsfw": true,
+        "region": "en",
+        "requires_external_bridge": false,
+        "runtime_error_code": null,
+        "runtime_error_message": null,
+        "runtime_ready": true,
+        "schema_valid": true,
+        "source_definition_kind": "curated_source_config",
+        "source_id": "yomira.en.chikarinovel",
+        "state": "valid",
+        "version": "1.0.1",
+        "warnings": []
+      },
       {
         "app_store_safe": true,
         "base_profile_id": null,
@@ -191,27 +215,27 @@
       "pack_id": "yomira-novels-recovery",
       "rejected_source_count": 0,
       "runtime_missing_count": 0,
-      "runtime_ready_count": 7,
-      "schema_valid_count": 7,
-      "source_count": 7,
+      "runtime_ready_count": 8,
+      "schema_valid_count": 8,
+      "source_count": 8,
       "unsupported_connector_count": 0,
       "unsupported_source_count": 0,
-      "valid_source_count": 7,
+      "valid_source_count": 8,
       "warning_count": 0
     },
     "diagnostics": [],
     "errors": [],
-    "import_trace_id": "spimp_20261231093335_1",
-    "installable_count": 7,
+    "import_trace_id": "spimp_20261231095023_1",
+    "installable_count": 8,
     "language_counts": {
-      "en": 7
+      "en": 8
     },
-    "nsfw_source_count": 3,
+    "nsfw_source_count": 4,
     "rejected_count": 0,
     "runtime_missing_count": 0,
-    "runtime_ready_count": 7,
-    "schema_valid_count": 7,
-    "source_count": 7,
+    "runtime_ready_count": 8,
+    "schema_valid_count": 8,
+    "source_count": 8,
     "source_pack": {
       "contract_status": null,
       "display_name": "Novels Recovery",
