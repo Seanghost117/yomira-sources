@@ -2,12 +2,12 @@
   "schemaVersion": "1.0",
   "repositoryId": "yomira.sources",
   "displayName": "Yomira Sources",
-  "description": "Curated Yomira-compatible Source Packs maintained outside the app.",
+  "description": "Choose the catalogs you read. Status badges appear on individual sources.",
   "maintainerName": "Yomira",
   "maintainerUrl": "https://github.com/Seanghost117",
   "homepageUrl": "https://github.com/Seanghost117/yomira-sources",
   "termsUrl": "https://github.com/Seanghost117/yomira-sources",
-  "updatedAt": "2026-12-31T10:10:42Z",
+  "updatedAt": "2026-12-31T10:29:26Z",
   "releasePolicy": {
     "channels": [
       "canary",
@@ -22,40 +22,41 @@
   "sourcePacks": [
     {
       "packId": "yomira-curated",
-      "displayName": "Yomira Curated Source Pack",
-      "description": "Curated Yomira-compatible source definitions maintained separately from the app.",
-      "version": "2026.12.26.8",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-curated/source-pack.json",
-      "checksum": "sha256:cb1a13e461bf2cf5aa1653460ac18bc561226755a76a0d5c7ff4ff690221c702",
+      "displayName": "Manga, Manhwa & Manhua",
+      "description": "Manga, manhwa and manhua in one place. Some catalogs include mature titles.",
+      "version": "2026.12.31.5",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.5/yomira-curated/source-pack.json",
+      "checksum": "sha256:d675dabd3fd0ea3e07ee55ba655f964b22a19e9d57ba4bd2084792a0a55630d2",
       "checksumAlgorithm": "sha256",
       "language": "multi",
       "region": "global",
-      "nsfw": true,
+      "nsfw": false,
       "supportedPlatforms": [
         "ios_app_store",
         "desktop",
         "self_hosted",
         "internal"
       ],
-      "sourceCount": 83,
+      "sourceCount": 129,
       "artifactKind": "source_pack",
       "releaseChannel": "stable",
       "contractTier": "live",
       "contractStatus": "passed",
-      "publishedAt": "2026-12-26T09:22:25Z",
+      "publishedAt": "2026-12-31T10:29:26Z",
       "releaseNotes": [
-        "Verified catalog, search, chapter and reading support for the included sources.",
-        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
+        "Source status now appears next to each name. No separate recovery pack is needed.",
+        "Verify means a browser check may be needed. Limited or Retesting means some chapters may fail. Offline keeps saved titles available for migration."
       ],
-      "updatedAt": "2026-12-26T09:22:25Z"
+      "updatedAt": "2026-12-31T10:29:26Z",
+      "verifiedSourceCount": 92
     },
     {
       "packId": "yomira-nsfw",
-      "displayName": "Yomira NSFW Source Pack",
-      "description": "Explicit adult source definitions split out from the main Yomira source packs for clearer user control.",
-      "version": "2026.12.26.8",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-nsfw/source-pack.json",
-      "checksum": "sha256:f7fd69212aa4a1c59f299ce5d4102abc4d90fda28b88a0ae50ac81019318f815",
+      "displayName": "NSFW",
+      "description": "Dedicated adult comics and hentai sites only.",
+      "version": "2026.12.31.5",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.5/yomira-nsfw/source-pack.json",
+      "checksum": "sha256:b7b3f71af2a8c7e903a87ca8889457f0eaa204a857e64f019ae1405570ff4b95",
       "checksumAlgorithm": "sha256",
       "language": "multi",
       "region": "global",
@@ -66,25 +67,26 @@
         "self_hosted",
         "internal"
       ],
-      "sourceCount": 53,
+      "sourceCount": 65,
       "artifactKind": "source_pack",
       "releaseChannel": "stable",
       "contractTier": "live",
       "contractStatus": "passed",
-      "publishedAt": "2026-12-26T09:22:25Z",
+      "publishedAt": "2026-12-31T10:29:26Z",
       "releaseNotes": [
-        "Verified catalog, search, chapter and reading support for the included sources.",
-        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
+        "Source status now appears next to each name. No separate recovery pack is needed.",
+        "Verify means a browser check may be needed. Limited or Retesting means some chapters may fail. Offline keeps saved titles available for migration."
       ],
-      "updatedAt": "2026-12-26T09:22:25Z"
+      "updatedAt": "2026-12-31T10:29:26Z",
+      "verifiedSourceCount": 44
     },
     {
       "packId": "yomira-novels",
-      "displayName": "Yomira Novels Source Pack",
-      "description": "Light novel and web novel source definitions for Yomira prose reading support.",
-      "version": "2026.12.26.8",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.26.8/yomira-novels/source-pack.json",
-      "checksum": "sha256:164d2f2624742d5ff828fa58c2cf12bfab36bc0c3f6ae0d0a1242e1fd1ba6e9f",
+      "displayName": "Novels",
+      "description": "Light novels and web novels with text chapters. Some catalogs include mature titles.",
+      "version": "2026.12.31.5",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.5/yomira-novels/source-pack.json",
+      "checksum": "sha256:6341355edc47f0e1f8c59934e703b3ddf83215f0abb1cd12ae6e3f9f056c8781",
       "checksumAlgorithm": "sha256",
       "language": "en",
       "region": "en",
@@ -95,109 +97,18 @@
         "self_hosted",
         "internal"
       ],
-      "sourceCount": 2,
+      "sourceCount": 10,
       "artifactKind": "source_pack",
       "releaseChannel": "stable",
       "contractTier": "live",
       "contractStatus": "passed",
-      "publishedAt": "2026-12-26T09:22:25Z",
+      "publishedAt": "2026-12-31T10:29:26Z",
       "releaseNotes": [
-        "Verified catalog, search, chapter and reading support for the included sources.",
-        "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
+        "Source status now appears next to each name. No separate recovery pack is needed.",
+        "Verify means a browser check may be needed. Limited or Retesting means some chapters may fail. Offline keeps saved titles available for migration."
       ],
-      "updatedAt": "2026-12-26T09:22:25Z"
-    },
-    {
-      "packId": "yomira-curated-recovery",
-      "displayName": "Curated Recovery",
-      "description": "Includes Chikari, MangaBuddy (MangaK), ManhwaTop and S2Read. Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
-      "version": "2026.12.31.4",
-      "releaseChannel": "stable",
-      "contractTier": "repository_only",
-      "contractStatus": "passed",
-      "publishedAt": "2026-12-31T10:10:42Z",
-      "releaseNotes": [
-        "ManhwaTop is available again. Some chapters on its ftp-s1 image server are unavailable.",
-        "19 require Browser Verification. 10 are for migration only, including S2Read. 4 are being retested.",
-        "Keep your existing packs installed and update Curated Recovery in place."
-      ],
-      "sourceCount": 34,
-      "recoveryFor": "yomira-curated",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.4/yomira-curated-recovery/source-pack.json",
-      "checksum": "sha256:6d08913816bf5c32ae3985b3089da25605963c70e2b00fbbf6272ae8a4ffda91",
-      "checksumAlgorithm": "sha256",
-      "language": "multi",
-      "region": "global",
-      "nsfw": true,
-      "supportedPlatforms": [
-        "ios_app_store",
-        "desktop",
-        "self_hosted",
-        "internal"
-      ],
-      "artifactKind": "source_pack",
-      "updatedAt": "2026-12-31T10:10:42Z"
-    },
-    {
-      "packId": "yomira-nsfw-recovery",
-      "displayName": "NSFW Recovery",
-      "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
-      "version": "2026.12.31.2",
-      "releaseChannel": "stable",
-      "contractTier": "repository_only",
-      "contractStatus": "passed",
-      "publishedAt": "2026-12-31T09:32:00Z",
-      "releaseNotes": [
-        "9 require Browser Verification. 15 are for migration only.",
-        "Keep existing packs installed. Check your reading position before changing sources."
-      ],
-      "sourceCount": 24,
-      "recoveryFor": "yomira-nsfw",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.2/yomira-nsfw-recovery/source-pack.json",
-      "checksum": "sha256:5b179502402ee5c6d9e4816f5aa696e827570d9ebc34b7be74483e573329621b",
-      "checksumAlgorithm": "sha256",
-      "language": "multi",
-      "region": "global",
-      "nsfw": true,
-      "supportedPlatforms": [
-        "ios_app_store",
-        "desktop",
-        "self_hosted",
-        "internal"
-      ],
-      "artifactKind": "source_pack",
-      "updatedAt": "2026-12-31T09:32:00Z"
-    },
-    {
-      "packId": "yomira-novels-recovery",
-      "displayName": "Novels Recovery",
-      "description": "Includes Chikari Novel. Update Yomira for text chapters. Online reading may require Browser Verification.",
-      "version": "2026.12.31.3",
-      "releaseChannel": "stable",
-      "contractTier": "repository_only",
-      "contractStatus": "passed",
-      "publishedAt": "2026-12-31T10:00:00Z",
-      "releaseNotes": [
-        "Adds Chikari Novel with a separate library identity from Chikari comics.",
-        "4 require Browser Verification. 4 are for migration only.",
-        "Keep existing packs installed. Check your reading position before changing sources."
-      ],
-      "sourceCount": 8,
-      "recoveryFor": "yomira-novels",
-      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.3/yomira-novels-recovery/source-pack.json",
-      "checksum": "sha256:bb4e3c2c2829db5aa3d4f585a107d8fb57ed8458f928eae02db80d781fcb9a80",
-      "checksumAlgorithm": "sha256",
-      "language": "en",
-      "region": "global",
-      "nsfw": true,
-      "supportedPlatforms": [
-        "ios_app_store",
-        "desktop",
-        "self_hosted",
-        "internal"
-      ],
-      "artifactKind": "source_pack",
-      "updatedAt": "2026-12-31T10:00:00Z"
+      "updatedAt": "2026-12-31T10:29:26Z",
+      "verifiedSourceCount": 2
     }
   ]
 }

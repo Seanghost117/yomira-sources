@@ -37,12 +37,17 @@ class ReaderCatalogDeliveryTests(unittest.TestCase):
         snapshot = Path('releases') / previous['version'] / pack_id / 'source-pack.json'
         self.assertEqual((ROOT / snapshot).read_bytes(), raw)
         prior = {source_id(d): d for d in previous['definitions']}
+        last = ROOT / 'releases/2026.12.26.8' / pack_id / 'source-pack.json'
+        prior.update({source_id(d): d for d in json.loads(last.read_bytes())['definitions']})
         active = {source_id(d): d for d in pack['definitions']}
         retained = pack['retainInstalledSourceIds']
         self.assertCountEqual(retained, prior.keys() - active.keys())
         holds = json.loads((ROOT / 'source-master/reader-holds.json').read_text())['sources']
         saved = [h for h in holds if h['packId'] == pack_id and h['retainIfSaved']]
-        self.assertCountEqual([h['sourceId'] for h in saved], retained)
+        destinations = {source_id(d) for other in ('yomira-curated', 'yomira-nsfw', 'yomira-novels')
+                        if other != pack_id for d in self.published_pack(other)[1]['definitions']}
+        self.assertTrue(set(retained) <= destinations)
+        self.assertTrue(all(h['sourceId'] in active or h['sourceId'] in retained for h in saved))
         for row in saved:
             self.assertEqual(row['previousManifest'], snapshot.as_posix())
             self.assertTrue(row['diagnostic'] and row['diagnostic'] != 'passed')
