@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTIVE = {'yomira-curated', 'yomira-nsfw', 'yomira-novels'}
 
 
+RECOVERY = {name + '-recovery' for name in ACTIVE}
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -15,7 +18,7 @@ def read(path):
 class ActiveCatalogTests(unittest.TestCase):
     def test_active_feeds_do_not_advertise_the_archive(self):
         entries = read('repository.json')['sourcePacks']
-        self.assertCountEqual([p['packId'] for p in entries], ACTIVE)
+        self.assertCountEqual([p['packId'] for p in entries], ACTIVE | RECOVERY)
         previews = read('repository-canary.json')['sourcePacks']
         candidates = [p for p in entries if p['releaseChannel'] == 'canary']
         # A repository with no entries is invalid in the app. Between previews,
@@ -25,7 +28,51 @@ class ActiveCatalogTests(unittest.TestCase):
             self.assertIn('stable', read('repository-canary.json')['releasePolicy']['channels'])
             self.assertTrue(all(p['releaseChannel'] == 'stable' and p['contractStatus'] == 'passed'
                                 for p in entries))
-        self.assertEqual({p.parent.name for p in ROOT.glob('packs/*/source-pack.json')}, ACTIVE)
+        self.assertEqual({p.parent.name for p in ROOT.glob('packs/*/source-pack.json')}, ACTIVE | RECOVERY)
+
+    def test_recovery_profiles_match_their_original_identities_and_show_warnings(self):
+        import hashlib
+        live = {d['sourceId'] for p in ACTIVE for d in read(f'packs/{p}/source-pack.json')['definitions']}
+        holds = {h['sourceId']: h for h in read('source-master/reader-holds.json')['sources']}
+        recovered = set()
+        for entry in read('repository.json')['sourcePacks']:
+            pid = entry['packId']
+            if pid in ACTIVE:
+                self.assertEqual(entry['contractTier'], 'live')
+                continue
+            self.assertIn(pid, RECOVERY)
+            self.assertEqual(entry['contractTier'], 'repository_only')
+            self.assertEqual(pid, entry['recoveryFor'] + '-recovery')
+            path = f"releases/{entry['version']}/{pid}/source-pack.json"
+            self.assertEqual(entry['manifestUrl'], 'https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/' + path)
+            raw = (ROOT / path).read_bytes()
+            self.assertEqual(raw, (ROOT / f'packs/{pid}/source-pack.json').read_bytes())
+            self.assertEqual('sha256:' + hashlib.sha256(raw).hexdigest(), entry['checksum'])
+            pack = read(path)
+            report = read(f'packs/{pid}/validation-report.json')
+            self.assertEqual(report['state'], 'Valid')
+            self.assertEqual(report['installableCount'], len(pack['definitions']))
+            for d in pack['definitions']:
+                sid = d['sourceId']
+                self.assertNotIn(sid, live | recovered)
+                recovered.add(sid)
+                h = holds[sid]
+                self.assertEqual(h['packId'], entry['recoveryFor'])
+                original = ROOT / f'source-master/definitions/{sid}.json'
+                before = read(original) if original.exists() else next(
+                    x for x in read(h['previousManifest'])['definitions'] if x['sourceId'] == sid)
+                for key in ['id','sourceId','baseUrl','base_url','nsfw','adultContent','endpoints','connectorEngine','headers']:
+                    self.assertEqual(before.get(key), d.get(key), (sid, key))
+                status = d['recoveryStatus']
+                warning = {'browser_verification':'Browser Verification','migration_only':'Migration only','retest':'Retesting'}[status]
+                self.assertEqual(d['name'], d['displayName'])
+                self.assertTrue(d['name'].endswith(warning))
+                if status == 'browser_verification':
+                    self.assertIs(d['browserVerificationRequired'], True)
+                    self.assertEqual(d['recoveryCheck']['result'], 'BROWSER_VERIFICATION_REQUIRED')
+                if status == 'retest':
+                    self.assertEqual(d['recoveryCheck']['result'], 'ok')
+        self.assertSetEqual(recovered, set(holds))
 
     def test_each_active_source_has_a_reader_contract(self):
         ids = set()

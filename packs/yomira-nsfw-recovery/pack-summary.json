@@ -1,0 +1,31 @@
+{
+  "packId": "yomira-nsfw-recovery",
+  "displayName": "NSFW Recovery",
+  "sourceCount": 24,
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "familyCounts": {
+    "madara": 18,
+    "madtheme": 1,
+    "lectormoe": 1,
+    "manga_themesia": 4
+  },
+  "languageCounts": {
+    "en": 15,
+    "es": 1,
+    "id": 1,
+    "th": 1,
+    "fr": 5,
+    "vi": 1
+  },
+  "nsfwCount": 24,
+  "sourcePackPath": "extensions/packs/yomira-nsfw-recovery/source-pack.json",
+  "validationState": "Valid",
+  "installableCount": 24,
+  "blockedCount": 0,
+  "rejectedCount": 0,
+  "warningCount": 0,
+  "errorCount": 0,
+  "importDryRun": true
+}

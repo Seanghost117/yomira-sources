@@ -1,0 +1,27 @@
+{
+  "packId": "yomira-curated-recovery",
+  "displayName": "Curated Recovery",
+  "sourceCount": 34,
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false,
+  "familyCounts": {
+    "selector": 18,
+    "madara": 16
+  },
+  "languageCounts": {
+    "en": 31,
+    "tr": 1,
+    "ar": 1,
+    "all": 1
+  },
+  "nsfwCount": 19,
+  "sourcePackPath": "extensions/packs/yomira-curated-recovery/source-pack.json",
+  "validationState": "Valid",
+  "installableCount": 34,
+  "blockedCount": 0,
+  "rejectedCount": 0,
+  "warningCount": 0,
+  "errorCount": 0,
+  "importDryRun": true
+}

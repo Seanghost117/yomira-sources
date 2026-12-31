@@ -19,7 +19,18 @@ https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/repository-ca
 
 The canary index follows stable when there is no newer preview.
 Update Yomira before applying these packs. The matching Built-in Connector
-Engine preserves saved sources on hold for migration. New imports omit them.
+Engine preserves saved sources on hold for migration. The three primary packs contain verified readers. To reconnect missing
+sources, check the existing repository and install Curated Recovery, NSFW
+Recovery or Novels Recovery as needed. Keep existing packs installed.
+Recovery packs use repository-only validation. Their original source IDs
+let Yomira match local library records without moving titles or changing progress.
+
+- Browser Verification may require a manual check on each device.
+- Migration only marks an unavailable or unreliable reader. Use saved library
+  data to select a replacement and review the chapter mapping.
+- Retesting marks a reader that passed one follow-up check.
+
+A repository refresh does not synchronize databases or restore deleted data.
 
 Internal reader beta candidate: see [release notes and acceptance status](releases/2026.09.07.1/README.md).
 `repository-beta.json` uses a separate repository identity and versioned pack

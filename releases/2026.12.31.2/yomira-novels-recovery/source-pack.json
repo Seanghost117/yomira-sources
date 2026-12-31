@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "yomira-novels-recovery",
+  "displayName": "Novels Recovery",
+  "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
+  "version": "2026.12.31.2",
+  "releaseChannel": "stable",
+  "contractTier": "repository_only",
+  "contractStatus": "passed",
+  "publishedAt": "2026-12-31T09:32:00Z",
+  "releaseNotes": [
+    "3 require Browser Verification. 4 are for migration only.",
+    "Keep existing packs installed. Check your reading position before changing sources."
+  ],
+  "sourceCount": 7,
+  "recoveryFor": "yomira-novels",
+  "packKind": "source_pack",
+  "languageScope": [
+    "en"
+  ],
+  "generatedFrom": [
+    "source-master/reader-holds.json",
+    "source-master/definitions"
+  ],
+  "definitions": [
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.lightnovelworld",
+      "sourceId": "yomira.en.lightnovelworld",
+      "name": "LightNovelWorld · Migration only",
+      "displayName": "LightNovelWorld · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://lightnovelworld.org",
+      "baseUrl": "https://lightnovelworld.org",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search/?q={query}&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/ranking/?page={page}",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/updates/?page={page}",
+          "method": "GET"
+        },
+        "advanced": {
+          "url": "{base}/advanced-search/?page={page}",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/novel/{id}/",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/novel/{id}/chapters/",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".novel-item || .book-item || .card-container || a.card-cover-link",
+          "title": ".card-title@text || .novel-title@text || h3 a@text || img@alt || @title || @text",
+          "cover": "img@data-src || img@src",
+          "link": "a.card-cover-link@href || h3 a@href || a@href || @href"
+        },
+        "manga_details": {
+          "title": ".novel-title@text || h1@text || meta[property='og:title']@content",
+          "cover": ".novel-cover img@data-src || .novel-cover img@src || meta[property='og:image']@content",
+          "description": ".summary-content@text || .description-text@text || meta[name='description']@content",
+          "authors": ".novel-author a@text || a[href*='/author/']@text",
+          "genres": ".genre-tag@text || a[href*='/genre/']@text",
+          "status": ".status-badge@text || .novel-status@text"
+        },
+        "chapter_list": {
+          "container": ".chapter-list li || .chapter-item || a[href*='/chapter/']",
+          "title": "a@text || @text",
+          "link": "a@href || @href",
+          "date": "time@datetime || .chapter-update@text || .date@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".chapter-content || .reader-content || article",
+          "text": "p@text || div@text",
+          "html": ".chapter-content || .reader-content || article"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "filters": [
+        {
+          "name": "Status",
+          "param": "status",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Ongoing",
+              "value": "ongoing"
+            },
+            {
+              "label": "Completed",
+              "value": "completed"
+            }
+          ]
+        }
+      ],
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "popular",
+          "latest",
+          "advanced"
+        ],
+        "listingLabels": {
+          "popular": "LightNovelWorld Rankings",
+          "latest": "Latest LightNovelWorld Updates",
+          "advanced": "Browse LightNovelWorld"
+        },
+        "listingStyles": {
+          "popular": "carousel",
+          "latest": "list",
+          "advanced": "grid"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "LightNovelWorld",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "result": "SOURCE_NETWORK_UNAVAILABLE",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.lncrawler",
+      "sourceId": "yomira.en.lncrawler",
+      "name": "LNCrawler · Migration only",
+      "displayName": "LNCrawler · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://api.lncrawler.monster",
+      "baseUrl": "https://api.lncrawler.monster",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel",
+        "JSON"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1100,
+      "rateLimit": {
+        "minDelayMs": 1100,
+        "requestsPerMinute": 50
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/novels/search?q={query}&page={page}&sort_by=popularity&sort_order=desc",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/novels/search?page={page}&sort_by=popularity&sort_order=desc",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/novels/search?page={page}&sort_by=last_chapter_update&sort_order=desc",
+          "method": "GET"
+        },
+        "home": {
+          "url": "{base}/novels/home/",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/novels/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/novels/{id}/chapters",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)|([0-9]+(?:\\.[0-9]+)?)\\s*$"
+        },
+        "page_list": {
+          "container": "#chapter-content || .chapter-content || .chr-c || .chapter-c || article",
+          "text": "p@text || div@text",
+          "html": "#chapter-content || .chapter-content || .chr-c || .chapter-c || article"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "primaryListing": "popular",
+        "sections": [
+          "popular",
+          "latest",
+          "home"
+        ],
+        "listingLabels": {
+          "popular": "Popular LNCrawler Novels",
+          "latest": "Latest Indexed Novel Updates",
+          "home": "LNCrawler Highlights"
+        },
+        "listingStyles": {
+          "popular": "carousel",
+          "latest": "list",
+          "home": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "SelectorJson",
+        "originalLanguage": "en",
+        "originalSourceName": "LNCrawler",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "result": "empty listing result",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.novelarchive",
+      "sourceId": "yomira.en.novelarchive",
+      "name": "NovelArchive · Browser Verification",
+      "displayName": "NovelArchive · Browser Verification",
+      "version": "1.0.2",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://novelarchive.cc",
+      "baseUrl": "https://novelarchive.cc",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel",
+        "JSON"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://novelarchive.cc",
+      "sessionScopeDomain": "novelarchive.cc",
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1000,
+      "rateLimit": {
+        "minDelayMs": 1000,
+        "requestsPerMinute": 55
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/api/novels?search={query}&limit=24&page={page}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/api/novels/trending?limit=24&page={page}",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/api/novels/recently-updated?limit=24&page={page}",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/api/novels/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/api/novels/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{base}/api/novels/{id}/chapters/{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".yomira-json-list-fallback",
+          "title": "a@text",
+          "cover": "img@src",
+          "link": "a@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": "img@src",
+          "description": ".description@text",
+          "authors": ".author@text",
+          "genres": ".genres@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": ".yomira-json-chapter-fallback",
+          "title": "a@text",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)|([0-9]+(?:\\.[0-9]+)?)\\s*$"
+        },
+        "page_list": {
+          "container": ".yomira-json-page-fallback",
+          "title": "h1@text",
+          "text": "p@text",
+          "html": ".chapter-content"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "filters": [
+        {
+          "name": "Status",
+          "param": "status",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Ongoing",
+              "value": "ongoing"
+            },
+            {
+              "label": "Completed",
+              "value": "completed"
+            }
+          ]
+        },
+        {
+          "name": "Genre",
+          "param": "genre",
+          "filter_type": "select",
+          "options": [
+            {
+              "label": "Any",
+              "value": ""
+            },
+            {
+              "label": "Fantasy",
+              "value": "Fantasy"
+            },
+            {
+              "label": "Romance",
+              "value": "Romance"
+            },
+            {
+              "label": "Slice of Life",
+              "value": "Slice of Life"
+            },
+            {
+              "label": "Martial Arts",
+              "value": "Martial Arts"
+            },
+            {
+              "label": "Supernatural",
+              "value": "Supernatural"
+            }
+          ]
+        }
+      ],
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular"
+        ],
+        "listingLabels": {
+          "latest": "Latest NovelArchive Updates",
+          "popular": "Trending NovelArchive Novels"
+        },
+        "listingSubtitles": {
+          "latest": "Fresh prose chapters from NovelArchive",
+          "popular": "Popular web novels from NovelArchive"
+        },
+        "listingIcons": {
+          "latest": "text.book.closed.fill",
+          "popular": "flame.fill"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelArchive",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": true,
+        "pagination": true,
+        "imagePages": false,
+        "textPages": true,
+        "browserVerification": true,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.novelbin",
+      "sourceId": "yomira.en.novelbin",
+      "name": "NovelBin · Browser Verification",
+      "displayName": "NovelBin · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://novelbin.com",
+      "baseUrl": "https://novelbin.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "sourceSessionRequired": true,
+      "verificationUrl": "https://novelbin.com",
+      "sessionScopeDomain": "novelbin.com",
+      "userAgentPolicy": "browser_session",
+      "flags": {
+        "browserVerificationRequired": true,
+        "sourceSessionRequired": true,
+        "uses_cloudflare": true
+      },
+      "rate_limit_ms": 1300,
+      "rateLimit": {
+        "minDelayMs": 1300,
+        "requestsPerMinute": 40
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search?keyword={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/novel-list/hot",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/novel-list/latest",
+          "method": "GET"
+        },
+        "list": {
+          "url": "{base}/novel-list",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".list.list-novel .row || .list-truyen .row || .novel-item",
+          "title": ".truyen-title a@text || h3 a@text || a@title",
+          "cover": ".book img@src || img@data-src || img@src",
+          "link": ".truyen-title a@href || h3 a@href || a@href"
+        },
+        "manga_details": {
+          "title": ".novel h3.title@text || h1@text || meta[property='og:title']@content",
+          "cover": ".book img@src || meta[property='og:image']@content",
+          "description": ".desc-text@text || .desc@text || meta[name='description']@content",
+          "authors": ".info a[href*='/author/']@text || a[href*='/author/']@text",
+          "genres": ".info a[href*='/genre/']@text || a[href*='/genre/']@text",
+          "status": ".text-primary@text || .info@text"
+        },
+        "chapter_list": {
+          "container": ".list-chapter li || ul.list-chapter li || .chapter-list li",
+          "title": "a@text",
+          "link": "a@href",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": "#chr-content || .chr-c || .chapter-content",
+          "text": "p@text || div@text",
+          "html": "#chr-content || .chr-c || .chapter-content"
+        }
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular",
+          "list"
+        ],
+        "listingStyles": {
+          "latest": "list",
+          "popular": "carousel",
+          "list": "grid"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelBin",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.novelcool",
+      "sourceId": "yomira.en.novelcool",
+      "name": "NovelCool · Migration only",
+      "displayName": "NovelCool · Migration only",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://en.novelcool.com",
+      "baseUrl": "https://en.novelcool.com",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel",
+        "Keiyoushi"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search/?keyword={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/category/popular.html",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/category/latest.html",
+          "method": "GET"
+        },
+        "new": {
+          "url": "{base}/category/new_list.html",
+          "method": "GET"
+        },
+        "original": {
+          "url": "{base}/category/original.html",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".book-list .book-item || .book-item || li.book-item",
+          "title": ".bookinfo-title a@text || .bookinfo-title@text || .book-pic a@title || img@alt",
+          "cover": ".book-pic img@data-src || .book-pic img@src || img@data-src || img@src",
+          "link": ".bookinfo-title a@href || .book-pic a@href || a@href"
+        },
+        "manga_details": {
+          "title": "h1.bookinfo-title@text || h1@text || meta[property='og:title']@content",
+          "cover": ".bookinfo-pic-img img@src || .bookinfo-pic-img@src || meta[property='og:image']@content",
+          "description": "div.bk-summary-txt@text || .summary@text || meta[name='description']@content",
+          "authors": ".bookinfo-author a@text || a[href*='/author/']@text",
+          "genres": ".bookinfo-category-list a@text || a[href*='/category/']@text",
+          "status": ".bookinfo-status@text || .bookinfo-meta@text"
+        },
+        "chapter_list": {
+          "container": ".chapter-item-list a || .chapter-list a || a[href*='/chapter']",
+          "title": "@text || a@text",
+          "link": "@href || a@href",
+          "date": ".chapter-item-time@text || time@datetime",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".mangaread-main || .chapter-content || article",
+          "text": "p@text || div@text",
+          "html": ".mangaread-main || .chapter-content || article",
+          "image": ".mangaread-manga-pic img@data-src || .mangaread-manga-pic img@src || img@src"
+        }
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "popular",
+          "latest",
+          "new",
+          "original"
+        ],
+        "listingLabels": {
+          "popular": "Popular NovelCool Titles",
+          "latest": "Latest NovelCool Updates",
+          "new": "New NovelCool Titles",
+          "original": "Original NovelCool Titles"
+        },
+        "listingStyles": {
+          "popular": "carousel",
+          "latest": "list",
+          "new": "carousel",
+          "original": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "keiyoushi",
+        "originalFamily": "NovelCool",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelCool",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "result": "SOURCE_NETWORK_UNAVAILABLE",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.novelfire",
+      "sourceId": "yomira.en.novelfire",
+      "name": "NovelFire · Migration only",
+      "displayName": "NovelFire · Migration only",
+      "version": "1.0.2",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://novelfire.net",
+      "baseUrl": "https://novelfire.net",
+      "language": "en",
+      "region": "en",
+      "nsfw": false,
+      "adultContent": false,
+      "description": "Use saved titles and reading progress to migrate to another source. Online reading is unavailable or unreliable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "browserVerificationRequired": true,
+      "verificationUrl": "https://novelfire.net",
+      "sessionScopeDomain": "novelfire.net",
+      "flags": {
+        "requires_js": false,
+        "uses_cloudflare": true,
+        "browserVerificationRequired": true
+      },
+      "rate_limit_ms": 1200,
+      "capabilities": {
+        "search": true,
+        "browse": true,
+        "details": true,
+        "chapters": true,
+        "pages": true,
+        "filters": false,
+        "pagination": true,
+        "imagePages": false,
+        "textPages": true,
+        "browserVerification": true,
+        "listings": [
+          "latest",
+          "popular"
+        ]
+      },
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 50
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search?keyword={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/genre-all/sort-popular/status-all/all-novel",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/latest-release-novels",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/book/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/book/{id}/chapters",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".novel-list .novel-item || .novel-item || .book-list .book-item || .row .novel-title || .list .item",
+          "title": ".novel-title a@text || a[title]@title || a[href*='/book/']@title || a[href*='/book/']@text",
+          "cover": ".cover img@data-src || .cover img@src || img@data-src || img@src",
+          "link": ".novel-title a@href || a[title]@href || a[href*='/book/']@href"
+        },
+        "manga_details": {
+          "title": "h1@text",
+          "cover": ".cover img@data-src || .cover img@src || img@data-src || img@src",
+          "description": ".description@text || .summary@text || .novel-detail .desc@text || [itemprop='description']@text",
+          "authors": "span[itemprop='author']@text || .author a@text || a[href*='/author/']@text",
+          "genres": "a[href*='/genre/']@text || .genres a@text || .categories a@text",
+          "status": ".status@text || span[itemprop='bookFormat']@text"
+        },
+        "chapter_list": {
+          "container": "ul.chapter-list li || .chapter-list li || .list-chapter li",
+          "title": "a@title || a@text",
+          "link": "a@href",
+          "date": ".time@text || time@datetime || time@text",
+          "number_regex": "(?i)chapter[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)|([0-9]+(?:\\.[0-9]+)?)\\s*$"
+        },
+        "page_list": {
+          "container": "div#content || #content || .chapter-content || .reading-content",
+          "title": "h1@text || h2@text || h3@text || h4@text",
+          "text": "div#content p@text || #content p@text || .chapter-content p@text || .reading-content p@text",
+          "html": "div#content || #content || .chapter-content || .reading-content"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular"
+        ],
+        "listingLabels": {
+          "latest": "Latest Novel Updates",
+          "popular": "Popular Novels"
+        },
+        "listingSubtitles": {
+          "latest": "Freshly updated light novel chapters from NovelFire",
+          "popular": "Popular web novels from NovelFire"
+        },
+        "listingIcons": {
+          "latest": "text.book.closed.fill",
+          "popular": "flame.fill"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "carousel"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelFire",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "migration_only",
+      "recoveryCheck": {
+        "result": "HTTP_522",
+        "stage": "listing",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "sourceDefinitionKind": "curated_source_config",
+      "id": "yomira.en.novelsonline",
+      "sourceId": "yomira.en.novelsonline",
+      "name": "NovelsOnline · Browser Verification",
+      "displayName": "NovelsOnline · Browser Verification",
+      "version": "1.0.1",
+      "connectorEngine": "selector",
+      "sourceType": "selector",
+      "contentKind": "light_novel",
+      "base_url": "https://novelsonline.org",
+      "baseUrl": "https://novelsonline.org",
+      "language": "en",
+      "region": "en",
+      "nsfw": true,
+      "adultContent": true,
+      "description": "Open Browser Verification if prompted. Reading may still be unavailable.",
+      "tags": [
+        "Yomira",
+        "Selector",
+        "Light Novel",
+        "Novel"
+      ],
+      "appStoreSafe": true,
+      "containsExecutableCode": false,
+      "requiresExternalBridge": false,
+      "rate_limit_ms": 1200,
+      "rateLimit": {
+        "minDelayMs": 1200,
+        "requestsPerMinute": 45
+      },
+      "endpoints": {
+        "search": {
+          "url": "{base}/search?keyword={query}",
+          "method": "GET"
+        },
+        "popular": {
+          "url": "{base}/top-novel",
+          "method": "GET"
+        },
+        "latest": {
+          "url": "{base}/latest-updates",
+          "method": "GET"
+        },
+        "list": {
+          "url": "{base}/novel-list",
+          "method": "GET"
+        },
+        "details": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "chapters": {
+          "url": "{base}/{id}",
+          "method": "GET"
+        },
+        "pages": {
+          "url": "{chapter_url}",
+          "method": "GET"
+        }
+      },
+      "selectors": {
+        "manga_list": {
+          "container": ".novel || article || .post || .hot-novel-list li || .list-novel .row",
+          "title": "h1 a@text || h3 a@text || a@title || img@alt",
+          "cover": ".novel-cover img@src || img@src || img@data-src",
+          "link": "h1 a@href || h3 a@href || a@href"
+        },
+        "manga_details": {
+          "title": ".novel h1@text || h1@text || meta[property='og:title']@content",
+          "cover": ".novel-cover img@src || meta[property='og:image']@content",
+          "description": ".novel-description@text || .entry-content p@text || meta[name='description']@content",
+          "authors": "a[href*='/author/']@text",
+          "genres": "a[href*='/category/']@text",
+          "status": ".status@text"
+        },
+        "chapter_list": {
+          "container": "select option || .chapter-list li || a[href*='/chapter-'] || a[href*='/chapter/']",
+          "title": "@text || a@text",
+          "link": "@value || a@href || @href",
+          "number_regex": "(?i)(?:ch|chapter)[\\s/\\-_]*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "page_list": {
+          "container": ".chapter-content3 || .chapter-content || article",
+          "text": "p@text || div@text",
+          "html": ".chapter-content3 || .chapter-content || article"
+        }
+      },
+      "pagination": {
+        "param": "page",
+        "start": 1
+      },
+      "presentation": {
+        "primaryListing": "latest",
+        "sections": [
+          "latest",
+          "popular",
+          "list"
+        ],
+        "listingLabels": {
+          "latest": "Latest NovelsOnline Updates",
+          "popular": "Top NovelsOnline Novels",
+          "list": "NovelsOnline Library"
+        },
+        "listingStyles": {
+          "latest": "list",
+          "popular": "carousel",
+          "list": "grid"
+        }
+      },
+      "provenance": {
+        "ecosystem": "yomira",
+        "originalFamily": "Selector",
+        "originalLanguage": "en",
+        "originalSourceName": "NovelsOnline",
+        "analyzerBucket": "curated_light_novel_source"
+      },
+      "recoveryStatus": "browser_verification",
+      "recoveryCheck": {
+        "result": "BROWSER_VERIFICATION_REQUIRED",
+        "stage": "listing",
+        "date": "2026-12-26"
+      },
+      "browserVerificationRequired": true
+    }
+  ],
+  "provenance": {
+    "ecosystem": "yomira",
+    "convertedDefinitionSets": [
+      "source-master/definitions"
+    ],
+    "familiesIncluded": [
+      "selector"
+    ]
+  },
+  "appStoreSafe": true,
+  "containsExecutableCode": false,
+  "requiresExternalBridge": false
+}

@@ -7,7 +7,7 @@
   "maintainerUrl": "https://github.com/Seanghost117",
   "homepageUrl": "https://github.com/Seanghost117/yomira-sources",
   "termsUrl": "https://github.com/Seanghost117/yomira-sources",
-  "updatedAt": "2026-12-26T09:22:25Z",
+  "updatedAt": "2026-12-31T09:32:00Z",
   "releasePolicy": {
     "channels": [
       "canary",
@@ -106,6 +106,97 @@
         "Update Yomira before applying this pack. The updated reader keeps saved sources on hold for migration."
       ],
       "updatedAt": "2026-12-26T09:22:25Z"
+    },
+    {
+      "packId": "yomira-curated-recovery",
+      "displayName": "Curated Recovery",
+      "description": "Includes Chikari, MangaBuddy (MangaK), ManhwaTop and S2Read. Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
+      "version": "2026.12.31.2",
+      "releaseChannel": "stable",
+      "contractTier": "repository_only",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-31T09:32:00Z",
+      "releaseNotes": [
+        "19 require Browser Verification. 11 are for migration only.",
+        "4 passed one retest and need further checks.",
+        "Keep existing packs installed. Check your reading position before changing sources."
+      ],
+      "sourceCount": 34,
+      "recoveryFor": "yomira-curated",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.2/yomira-curated-recovery/source-pack.json",
+      "checksum": "sha256:44e34bda58dd97b945709766711dd816dbc994a55a04444e5fc0795045c63001",
+      "checksumAlgorithm": "sha256",
+      "language": "multi",
+      "region": "global",
+      "nsfw": true,
+      "supportedPlatforms": [
+        "ios_app_store",
+        "desktop",
+        "self_hosted",
+        "internal"
+      ],
+      "artifactKind": "source_pack",
+      "updatedAt": "2026-12-31T09:32:00Z"
+    },
+    {
+      "packId": "yomira-nsfw-recovery",
+      "displayName": "NSFW Recovery",
+      "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
+      "version": "2026.12.31.2",
+      "releaseChannel": "stable",
+      "contractTier": "repository_only",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-31T09:32:00Z",
+      "releaseNotes": [
+        "9 require Browser Verification. 15 are for migration only.",
+        "Keep existing packs installed. Check your reading position before changing sources."
+      ],
+      "sourceCount": 24,
+      "recoveryFor": "yomira-nsfw",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.2/yomira-nsfw-recovery/source-pack.json",
+      "checksum": "sha256:5b179502402ee5c6d9e4816f5aa696e827570d9ebc34b7be74483e573329621b",
+      "checksumAlgorithm": "sha256",
+      "language": "multi",
+      "region": "global",
+      "nsfw": true,
+      "supportedPlatforms": [
+        "ios_app_store",
+        "desktop",
+        "self_hosted",
+        "internal"
+      ],
+      "artifactKind": "source_pack",
+      "updatedAt": "2026-12-31T09:32:00Z"
+    },
+    {
+      "packId": "yomira-novels-recovery",
+      "displayName": "Novels Recovery",
+      "description": "Optional profiles for Browser Verification and migration. Online reading is not guaranteed.",
+      "version": "2026.12.31.2",
+      "releaseChannel": "stable",
+      "contractTier": "repository_only",
+      "contractStatus": "passed",
+      "publishedAt": "2026-12-31T09:32:00Z",
+      "releaseNotes": [
+        "3 require Browser Verification. 4 are for migration only.",
+        "Keep existing packs installed. Check your reading position before changing sources."
+      ],
+      "sourceCount": 7,
+      "recoveryFor": "yomira-novels",
+      "manifestUrl": "https://raw.githubusercontent.com/Seanghost117/yomira-sources/main/releases/2026.12.31.2/yomira-novels-recovery/source-pack.json",
+      "checksum": "sha256:5caed90b99c2694cd14a6ba36e2a2b9bf139d1f5392467cba91830e521af144f",
+      "checksumAlgorithm": "sha256",
+      "language": "en",
+      "region": "global",
+      "nsfw": true,
+      "supportedPlatforms": [
+        "ios_app_store",
+        "desktop",
+        "self_hosted",
+        "internal"
+      ],
+      "artifactKind": "source_pack",
+      "updatedAt": "2026-12-31T09:32:00Z"
     }
   ]
 }
